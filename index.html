@@ -1,0 +1,3021 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو Liquid Glass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+  <style>
+    * {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #090a0d;
+      color: #f4f4f6;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .checker-bg {
+      background-color: #0b0c10;
+      background-image:
+        linear-gradient(45deg, #111319 25%, transparent 25%),
+        linear-gradient(-45deg, #111319 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #111319 75%),
+        linear-gradient(-45deg, transparent 75%, #111319 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- هدر مینیمال -->
+  <header class="bg-[#0d0f14] border-b border-white/[0.07] px-5 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg bg-white text-black flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h1 class="text-sm font-semibold text-white">Liquid Glass</h1>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="btnUndo" type="button" title="بازگشت به مرحله قبل (Ctrl+Z)" class="px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 14L4 9l5-5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20 20v-7a4 4 0 0 0-4-4H4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>بازگشت</span>
+      </button>
+      <button id="btnResetDemo" type="button" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-white/[0.06] transition">
+        بازنشانی
+      </button>
+      <button id="btnOpenExportModal" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-zinc-200 transition">
+        خروجی MP4
+      </button>
+    </div>
+  </header>
+
+  <!-- پیام‌های وضعیت -->
+  <div id="toastContainer" class="fixed top-14 left-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+  <!-- چیدمان سه‌ستونه تمیز -->
+  <div class="flex-1 flex flex-col lg:grid lg:grid-cols-12 min-h-[calc(100vh-53px)]">
+
+    <!-- پنل راست: فایل‌ها، سایز کادر و لایه‌ها -->
+    <aside class="lg:col-span-3 bg-[#0d0f14] border-b lg:border-b-0 lg:border-l border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-6 order-2 lg:order-1">
+
+      <!-- فایل‌ها -->
+      <section class="space-y-2.5">
+        <span class="block text-[11px] font-medium text-zinc-400">فایل‌ها</span>
+
+        <div id="animDropZone">
+          <input type="file" id="animInput" accept=".svg,image/svg+xml,.json,application/json,.lottie,application/zip" class="hidden" />
+          <label for="animInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-zinc-200">فایل SVG / Lottie</div>
+              <div id="animFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">پیش‌فرض</div>
+            </div>
+            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+          </label>
+        </div>
+
+        <div id="bgDropZone">
+          <input type="file" id="bgInput" accept="video/*,image/*" class="hidden" />
+          <label for="bgInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-zinc-200">ویدیو یا تصویر پس‌زمینه</div>
+              <div id="bgFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">شبکه پیش‌فرض</div>
+            </div>
+            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+          </label>
+        </div>
+
+        <button id="btnResetBgOnly" type="button" class="hidden w-full py-1.5 text-[11px] text-zinc-400 hover:text-white transition text-right">
+          × حذف پس‌زمینه آپلودی
+        </button>
+
+        <label id="videoPingPongOption" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] cursor-pointer hover:bg-white/[0.05] transition">
+          <span class="text-xs text-zinc-300">پخش رفت‌وبرگشتی (برعکس در انتها)</span>
+          <input type="checkbox" id="chkVideoPingPong" class="w-4 h-4 accent-white rounded cursor-pointer" />
+        </label>
+      </section>
+
+      <!-- سایز کادر -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-medium text-zinc-400">ابعاد کادر</span>
+          <span id="resolutionBadge" class="text-[11px] font-mono text-zinc-500">1080×1440</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5" id="aspectPresets">
+          <button type="button" data-ratio="3:4" data-w="1080" data-h="1440" class="aspect-btn active py-1.5 rounded-lg text-[11px] font-medium bg-white text-black transition">3:4</button>
+          <button type="button" data-ratio="9:16" data-w="1080" data-h="1920" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">9:16</button>
+          <button type="button" data-ratio="16:9" data-w="1920" data-h="1080" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">16:9</button>
+          <button type="button" data-ratio="1:1" data-w="1080" data-h="1080" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">1:1</button>
+          <button type="button" data-ratio="4:5" data-w="1080" data-h="1350" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">4:5</button>
+          <button type="button" data-ratio="original" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">اصلی</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-white/[0.03] border border-white/[0.07] rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="text-[10px] text-zinc-500">عرض</span>
+            <input type="number" id="customWidth" value="1080" min="240" max="3840" step="2" class="w-16 bg-transparent text-xs font-mono text-white text-left focus:outline-none" />
+          </div>
+          <div class="bg-white/[0.03] border border-white/[0.07] rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+            <span class="text-[10px] text-zinc-500">ارتفاع</span>
+            <input type="number" id="customHeight" value="1440" min="240" max="3840" step="2" class="w-16 bg-transparent text-xs font-mono text-white text-left focus:outline-none" />
+          </div>
+        </div>
+      </section>
+
+      <!-- لایه‌ها -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-medium text-zinc-400">لایه‌ها</span>
+          <button type="button" id="btnCenterSelected" class="text-[11px] text-zinc-400 hover:text-white transition">مرکزچین</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <button type="button" id="selectGlassLayerBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition">
+            <span>لایه شیشه مایع</span>
+            <span id="glassDimTag" class="font-mono text-[10px] text-zinc-400">690×920</span>
+          </button>
+
+          <button type="button" id="selectBgLayerBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
+            <span>لایه پس‌زمینه</span>
+            <span id="bgDimTag" class="font-mono text-[10px] text-zinc-500">1080×1440</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="btnFitBgToCanvas" class="flex-1 py-1.5 rounded-lg text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] transition">
+            پر کردن کادر
+          </button>
+          <button type="button" id="btnResetGlassTransform" class="flex-1 py-1.5 rounded-lg text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] transition">
+            اندازه اولیه شیشه
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ستون میانی: پیش‌نمایش و تایم‌لاین -->
+    <div class="lg:col-span-6 flex flex-col order-1 lg:order-2 min-h-[520px] lg:h-[calc(100vh-53px)]">
+
+      <!-- بوم پیش‌نمایش -->
+      <section class="checker-bg relative flex-1 flex items-center justify-center p-5 overflow-hidden">
+        <span id="selectionHintText" class="hidden"></span>
+
+        <button type="button" id="btnToggleRawMask" class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-black/60 hover:bg-black/80 text-[11px] text-zinc-300 border border-white/10 transition flex items-center gap-1.5">
+          <span id="dotRawMask" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+          <span id="txtRawMask">نمایش: شیشه مایع</span>
+        </button>
+
+        <div id="viewportStage" class="relative flex items-center justify-center w-full h-full max-h-[58vh] lg:max-h-[62vh]">
+          <div id="canvasWrapper" class="relative inline-flex items-center justify-center shadow-2xl rounded-lg overflow-hidden border border-white/10">
+            <canvas id="glCanvas" class="block max-w-full max-h-[57vh] lg:max-h-[61vh] w-auto h-auto"></canvas>
+            <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full cursor-default touch-none"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- تایم‌لاین مینیمال -->
+      <section class="bg-[#0d0f14] border-t border-white/[0.07] px-4 py-3 flex flex-col gap-2.5 z-20">
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnPlayPause" class="px-3 py-1 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition">
+              <svg id="iconPause" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg id="iconPlay" class="w-3 h-3 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span id="txtPlayPause">توقف</span>
+            </button>
+
+            <button type="button" id="btnSeekStart" title="ابتدا" class="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="19 20 9 12 19 4 19 20" />
+                <line x1="5" y1="19" x2="5" y2="5" />
+              </svg>
+            </button>
+
+            <div class="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.07] font-mono text-xs text-zinc-300 flex items-center gap-1.5" dir="ltr">
+              <span id="timeCurrentDisplay" class="text-white">00:00.0</span>
+              <span class="text-zinc-600">/</span>
+              <input type="number" id="timelineDurationInput" value="10.0" min="1" max="600" step="0.5" title="مدت تایم‌لاین (ثانیه)" class="w-12 bg-white/[0.06] rounded px-1 py-0.5 text-center text-xs font-mono text-white focus:outline-none" />
+              <span class="text-[10px] text-zinc-500">s</span>
+            </div>
+          </div>
+
+          <!-- تنظیم دقیق زمان ترک انتخابی و صدا -->
+          <div class="flex items-center gap-2">
+            <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-400" dir="ltr">
+              <span id="activeTrackTimingBadge" class="hidden"></span>
+              <span>Start:</span>
+              <input type="number" id="trackStartInput" value="0.0" min="0" max="599" step="0.1" class="w-12 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
+              <span>Dur:</span>
+              <input type="number" id="trackDurInput" value="10.0" min="0.2" max="600" step="0.1" class="w-12 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
+              <button type="button" id="btnResetTracksTiming" class="px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-[10px] text-zinc-400 transition">Reset</button>
+            </div>
+
+            <button type="button" id="btnToggleMute" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 text-xs flex items-center gap-1 transition">
+              <svg id="iconSoundOn" class="w-3.5 h-3.5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <svg id="iconSoundOff" class="w-3.5 h-3.5 text-zinc-500 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+              <span id="txtMuteStatus" class="text-[11px]">صدا</span>
+            </button>
+            <input type="range" id="ctrlVolume" min="0" max="100" value="100" class="hidden" />
+          </div>
+        </div>
+
+        <!-- خط زمان و ترک‌ها -->
+        <div id="timelineContainer" dir="ltr" class="relative bg-[#08090c] border border-white/[0.07] rounded-xl p-2 cursor-pointer select-none">
+          <div id="timelineRuler" class="h-3.5 flex items-center justify-between px-1 text-[9px] font-mono text-zinc-600 mb-1">
+            <span>0.0s</span>
+            <span id="rulerTick25">2.5s</span>
+            <span id="rulerTick50">5.0s</span>
+            <span id="rulerTick75">7.5s</span>
+            <span id="rulerTick100">10.0s</span>
+          </div>
+
+          <div id="timelineTracksArea" class="space-y-1.5 relative">
+            <div class="h-6 rounded-md bg-white/[0.02] relative overflow-hidden">
+              <div id="glassTrackBar" data-track="glass" class="absolute top-0 bottom-0 rounded-md bg-sky-500/20 border border-sky-400/60 flex items-center justify-between px-2 text-[10px] text-sky-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
+                <div data-trim="left" data-track="glass" class="w-2 h-full -ml-1.5 cursor-ew-resize"></div>
+                <span class="truncate pointer-events-none">Glass Layer</span>
+                <span id="glassTrackTimeTag" class="font-mono text-[9px] opacity-80 pointer-events-none">0.0s - 10.0s</span>
+                <div data-trim="right" data-track="glass" class="w-2 h-full -mr-1.5 cursor-ew-resize"></div>
+              </div>
+            </div>
+
+            <div class="h-6 rounded-md bg-white/[0.02] relative overflow-hidden">
+              <div id="bgTrackBar" data-track="bg" class="absolute top-0 bottom-0 rounded-md bg-zinc-500/20 border border-zinc-400/50 flex items-center justify-between px-2 text-[10px] text-zinc-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
+                <div data-trim="left" data-track="bg" class="w-2 h-full -ml-1.5 cursor-ew-resize"></div>
+                <span id="timelineVideoTrackLabel" class="truncate pointer-events-none">Background</span>
+                <span id="timelineVideoDurTag" class="font-mono text-[9px] opacity-80 pointer-events-none">0.0s - 10.0s</span>
+                <div data-trim="right" data-track="bg" class="w-2 h-full -mr-1.5 cursor-ew-resize"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="timelinePlayhead" class="absolute top-0 bottom-0 w-[1.5px] bg-white pointer-events-none z-10" style="left: 8px;">
+            <div class="w-2.5 h-2.5 -ml-[4.5px] rounded-full bg-white"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- پنل چپ: اسلایدرهای مینیمال افکت -->
+    <aside class="lg:col-span-3 bg-[#0d0f14] border-t lg:border-t-0 lg:border-r border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-5 order-3">
+      <span class="block text-[11px] font-medium text-zinc-400">تنظیمات افکت</span>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">انحنای لبه (Bevel)</span>
+          <span id="valThickness" class="font-mono text-zinc-400">68%</span>
+        </div>
+        <input type="range" id="ctrlThickness" min="15" max="100" value="68" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">شکست نور (Refraction)</span>
+          <span id="valIor" class="font-mono text-zinc-400">1.52</span>
+        </div>
+        <input type="range" id="ctrlIor" min="105" max="230" value="152" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">پاشش منشوری</span>
+          <span id="valDispersion" class="font-mono text-zinc-400">45%</span>
+        </div>
+        <input type="range" id="ctrlDispersion" min="0" max="100" value="45" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">زاویه نور</span>
+          <span id="valLightAngle" class="font-mono text-zinc-400">315°</span>
+        </div>
+        <input type="range" id="ctrlLightAngle" min="0" max="360" value="315" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">شدت نور</span>
+          <span id="valLightIntensity" class="font-mono text-zinc-400">55%</span>
+        </div>
+        <input type="range" id="ctrlLightIntensity" min="0" max="100" value="55" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">سایه</span>
+          <span id="valShadow" class="font-mono text-zinc-400">35%</span>
+        </div>
+        <input type="range" id="ctrlShadow" min="0" max="100" value="35" />
+      </div>
+    </aside>
+  </div>
+
+  <!-- مودال مینیمال خروجی MP4 -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#12141b] w-full max-w-sm rounded-2xl p-5 border border-white/10 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">خروجی MP4</h3>
+        <button id="btnCloseModal" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+      </div>
+
+      <div id="exportForm" class="space-y-3.5">
+        <div class="space-y-1">
+          <label class="block text-[11px] text-zinc-400">مدت خروجی</label>
+          <select id="exportDurationMode" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="timeline" selected>کل مدت تایم‌لاین</option>
+            <option value="5">۵ ثانیه</option>
+            <option value="10">۱۰ ثانیه</option>
+            <option value="15">۱۵ ثانیه</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label class="block text-[11px] text-zinc-400">فریم‌ریت</label>
+            <select id="exportFps" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="30" selected>30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="block text-[11px] text-zinc-400">کیفیت</label>
+            <select id="exportBitrate" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="12000000">12 Mbps</option>
+              <option value="20000000" selected>20 Mbps</option>
+              <option value="30000000">30 Mbps</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-zinc-400 flex justify-between pt-1">
+          <span>ابعاد خروجی:</span>
+          <span id="modalResInfo" class="font-mono text-zinc-200">1080×1440</span>
+        </div>
+
+        <button id="btnStartRender" type="button" class="w-full py-2.5 rounded-xl font-semibold text-xs bg-white text-black hover:bg-zinc-200 transition">
+          ساخت فایل MP4
+        </button>
+      </div>
+
+      <div id="exportProgressBox" class="hidden space-y-3 py-2">
+        <div class="flex items-center justify-between text-xs">
+          <span id="exportStatusText" class="text-zinc-300">در حال پردازش...</span>
+          <span id="exportPercentText" class="font-mono text-white">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="exportProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%"></div>
+        </div>
+        <button id="btnCancelRender" type="button" class="w-full py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white bg-white/[0.04] transition">
+          لغو
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ویدیو پس‌زمینه بدون crossorigin تا در حالت آفلاین (file://) بدون مسدودسازی مرورگر اجرا شود -->
+  <video id="bgVideo" playsinline loop preload="auto" class="hidden"></video>
+
+  <!-- کانتینر زنده SVG -->
+  <div id="svgLiveHost" aria-hidden="true" style="position:fixed; top:0; left:0; width:750px; height:1000px; opacity:0.005; pointer-events:none; z-index:-1; overflow:hidden;"></div>
+
+  <!-- بوم رندر Lottie -->
+  <canvas id="lottieCanvas" width="750" height="1000" aria-hidden="true" style="position:fixed; top:0; left:0; width:750px; height:1000px; opacity:0.005; pointer-events:none; z-index:-1;"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script>
+    // بارگذاری اختیاری DotLottie به صورت غیرمسدودکننده
+    let DotLottieClass = null;
+    try {
+      import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web/+esm')
+        .then((mod) => { DotLottieClass = mod.DotLottie || null; })
+        .catch(() => {});
+    } catch (e) {}
+
+    const DEFAULT_ANIMATED_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" width="750" height="1000">
+        <defs>
+          <style>
+            @keyframes lensFloat1 {
+              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+              50% { transform: translate(8px, -10px) rotate(1.5deg); }
+            }
+            @keyframes lensFloat2 {
+              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+              50% { transform: translate(-10px, 8px) rotate(-1.2deg); }
+            }
+            @keyframes lensFloat3 {
+              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+              50% { transform: translate(7px, -7px) rotate(0.8deg); }
+            }
+            .drop-top { transform-origin: 365px 225px; animation: lensFloat1 7s ease-in-out infinite; }
+            .drop-mid { transform-origin: 365px 480px; animation: lensFloat2 8.2s ease-in-out infinite; }
+            .drop-bot { transform-origin: 375px 755px; animation: lensFloat3 9.4s ease-in-out infinite; }
+          </style>
+        </defs>
+        <g class="drop-top">
+          <path d="M 355 102 C 425 100, 456 175, 464 258 C 471 325, 434 356, 384 356 C 326 356, 276 284, 271 212 C 266 144, 304 104, 355 102 Z" fill="#ffffff" />
+        </g>
+        <g class="drop-mid">
+          <path d="M 305 366 C 415 364, 542 438, 554 508 C 564 568, 492 604, 382 602 C 254 600, 182 554, 184 480 C 186 408, 236 368, 305 366 Z" fill="#ffffff" />
+        </g>
+        <g class="drop-bot">
+          <path d="M 426 624 C 556 624, 628 692, 628 764 C 628 844, 514 880, 366 880 C 212 880, 112 842, 112 772 C 112 694, 238 624, 426 624 Z" fill="#ffffff" />
+        </g>
+      </svg>
+    `.trim();
+
+    const state = {
+      width: 1080,
+      height: 1440,
+      bgType: 'grid',
+      animType: 'svg',
+      animNaturalW: 750,
+      animNaturalH: 1000,
+      glassLayer: { x: 540, y: 720, w: 690, h: 920 },
+      bgLayer: { x: 540, y: 720, w: 1080, h: 1440 },
+      selectedLayer: 'glass',
+      snapGuideX: false,
+      snapGuideY: false,
+      thickness: 0.68,
+      ior: 1.52,
+      dispersion: 0.45,
+      lightAngle: 315,
+      lightIntensity: 0.55,
+      shadowIntensity: 0.35,
+      viewMode: 0,
+      isPlaying: true,
+      currentTime: 0,
+      duration: 10.0,
+      glassTrack: { start: 0.0, duration: 10.0 },
+      bgTrack: { start: 0.0, duration: 10.0 },
+      activeTimelineTrack: 'glass',
+      isMuted: false,
+      volume: 1.0,
+      videoPingPong: false,
+      isRendering: false,
+      cancelRenderFlag: false
+    };
+
+    // سیستم تاریخچه تغییرات (Undo Stack با پشتیبانی از Ctrl+Z)
+    const undoStack = [];
+    const MAX_UNDO_STEPS = 40;
+
+    function createSnapshot() {
+      return {
+        width: state.width,
+        height: state.height,
+        glassLayer: { ...state.glassLayer },
+        bgLayer: { ...state.bgLayer },
+        thickness: state.thickness,
+        ior: state.ior,
+        dispersion: state.dispersion,
+        lightAngle: state.lightAngle,
+        lightIntensity: state.lightIntensity,
+        shadowIntensity: state.shadowIntensity,
+        duration: state.duration,
+        glassTrack: { ...state.glassTrack },
+        bgTrack: { ...state.bgTrack },
+        videoPingPong: state.videoPingPong
+      };
+    }
+
+    function updateUndoButtonUI() {
+      const btn = document.getElementById('btnUndo');
+      if (btn) btn.disabled = undoStack.length === 0;
+    }
+
+    function pushUndoSnapshot() {
+      const snap = createSnapshot();
+      const prev = undoStack[undoStack.length - 1];
+      if (prev && JSON.stringify(prev) === JSON.stringify(snap)) return;
+      undoStack.push(snap);
+      if (undoStack.length > MAX_UNDO_STEPS) undoStack.shift();
+      updateUndoButtonUI();
+    }
+
+    function performUndo() {
+      if (undoStack.length === 0) return;
+      const snap = undoStack.pop();
+      updateUndoButtonUI();
+
+      if (snap.width !== state.width || snap.height !== state.height) {
+        setOutputResolution(snap.width, snap.height);
+      }
+      state.glassLayer = { ...snap.glassLayer };
+      state.bgLayer = { ...snap.bgLayer };
+      state.thickness = snap.thickness;
+      state.ior = snap.ior;
+      state.dispersion = snap.dispersion;
+      state.lightAngle = snap.lightAngle;
+      state.lightIntensity = snap.lightIntensity;
+      state.shadowIntensity = snap.shadowIntensity;
+      state.duration = snap.duration;
+      state.glassTrack = { ...snap.glassTrack };
+      state.bgTrack = { ...snap.bgTrack };
+      state.videoPingPong = Boolean(snap.videoPingPong);
+
+      document.getElementById('ctrlThickness').value = Math.round(state.thickness * 100);
+      document.getElementById('ctrlIor').value = Math.round(state.ior * 100);
+      document.getElementById('ctrlDispersion').value = Math.round(state.dispersion * 100);
+      document.getElementById('ctrlLightAngle').value = Math.round(state.lightAngle);
+      document.getElementById('ctrlLightIntensity').value = Math.round(state.lightIntensity * 100);
+      document.getElementById('ctrlShadow').value = Math.round(state.shadowIntensity * 100);
+      document.getElementById('chkVideoPingPong').checked = state.videoPingPong;
+
+      syncPhysicsLabels();
+      syncTimelineRulerLabels();
+      syncLayerUIStats();
+      syncMediaToTimelineTime(state.currentTime, true);
+      updateTimelinePlayheadUI();
+      showToast('مرحله قبل بازگردانی شد (Ctrl+Z)', 'info');
+    }
+
+    const glCanvas = document.getElementById('glCanvas');
+    const overlayCanvas = document.getElementById('overlayCanvas');
+    const overlayCtx = overlayCanvas.getContext('2d');
+    const bgVideo = document.getElementById('bgVideo');
+    const animInput = document.getElementById('animInput');
+    const bgInput = document.getElementById('bgInput');
+    const svgLiveHost = document.getElementById('svgLiveHost');
+    const lottieCanvas = document.getElementById('lottieCanvas');
+
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = 750;
+    maskCanvas.height = 1000;
+    const maskCtx = maskCanvas.getContext('2d');
+
+    const gridBgCanvas = document.createElement('canvas');
+    gridBgCanvas.width = 1080;
+    gridBgCanvas.height = 1440;
+    const gridBgCtx = gridBgCanvas.getContext('2d');
+    let customBgImage = null;
+
+    function renderCreamGridBackground(w, h) {
+      gridBgCanvas.width = w;
+      gridBgCanvas.height = h;
+      gridBgCtx.fillStyle = '#fbf6ee';
+      gridBgCtx.fillRect(0, 0, w, h);
+
+      const cellSize = Math.max(36, Math.round(w / 15));
+      gridBgCtx.strokeStyle = 'rgba(28, 25, 23, 0.72)';
+      gridBgCtx.lineWidth = Math.max(1.25, w / 680);
+
+      gridBgCtx.beginPath();
+      const offsetX = (w % cellSize) * 0.5;
+      const offsetY = (h % cellSize) * 0.5;
+
+      for (let x = offsetX; x <= w; x += cellSize) {
+        const px = Math.round(x) + 0.5;
+        gridBgCtx.moveTo(px, 0);
+        gridBgCtx.lineTo(px, h);
+      }
+      for (let y = offsetY; y <= h; y += cellSize) {
+        const py = Math.round(y) + 0.5;
+        gridBgCtx.moveTo(0, py);
+        gridBgCtx.lineTo(w, py);
+      }
+      gridBgCtx.stroke();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = {
+        success: 'border-white/15 bg-zinc-900/95 text-white',
+        error: 'border-red-500/40 bg-red-950/95 text-red-200',
+        info: 'border-white/10 bg-zinc-900/95 text-zinc-200'
+      };
+      el.className = `pointer-events-auto px-3.5 py-2 rounded-xl border text-xs shadow-lg transition-all duration-200 ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const secs = Math.floor(s % 60);
+      const tenths = Math.floor((s % 1) * 10);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+    }
+
+    function syncTimelineRulerLabels() {
+      const d = state.duration;
+      const durInput = document.getElementById('timelineDurationInput');
+      if (durInput && document.activeElement !== durInput) {
+        durInput.value = d.toFixed(1);
+      }
+      document.getElementById('rulerTick25').textContent = `${(d * 0.25).toFixed(1)}s`;
+      document.getElementById('rulerTick50').textContent = `${(d * 0.5).toFixed(1)}s`;
+      document.getElementById('rulerTick75').textContent = `${(d * 0.75).toFixed(1)}s`;
+      document.getElementById('rulerTick100').textContent = `${d.toFixed(1)}s`;
+      syncTimelineTrackBarsUI();
+    }
+
+    function syncTimelineTrackBarsUI() {
+      const total = Math.max(0.5, state.duration);
+
+      const gStart = Math.max(0, Math.min(total - 0.1, state.glassTrack.start));
+      const gDur = Math.max(0.2, Math.min(total - gStart, state.glassTrack.duration));
+      state.glassTrack.start = gStart;
+      state.glassTrack.duration = gDur;
+
+      const bStart = Math.max(0, Math.min(total - 0.1, state.bgTrack.start));
+      const bDur = Math.max(0.2, Math.min(total - bStart, state.bgTrack.duration));
+      state.bgTrack.start = bStart;
+      state.bgTrack.duration = bDur;
+
+      const glassBar = document.getElementById('glassTrackBar');
+      const bgBar = document.getElementById('bgTrackBar');
+      if (glassBar) {
+        glassBar.style.left = `${(gStart / total) * 100}%`;
+        glassBar.style.width = `${(gDur / total) * 100}%`;
+        glassBar.classList.toggle('ring-1', state.activeTimelineTrack === 'glass');
+        glassBar.classList.toggle('ring-white/80', state.activeTimelineTrack === 'glass');
+      }
+      if (bgBar) {
+        bgBar.style.left = `${(bStart / total) * 100}%`;
+        bgBar.style.width = `${(bDur / total) * 100}%`;
+        bgBar.classList.toggle('ring-1', state.activeTimelineTrack === 'bg');
+        bgBar.classList.toggle('ring-white/80', state.activeTimelineTrack === 'bg');
+      }
+
+      const gTag = document.getElementById('glassTrackTimeTag');
+      if (gTag) gTag.textContent = `${gStart.toFixed(1)}s - ${(gStart + gDur).toFixed(1)}s`;
+
+      const bTag = document.getElementById('timelineVideoDurTag');
+      if (bTag) bTag.textContent = `${bStart.toFixed(1)}s - ${(bStart + bDur).toFixed(1)}s`;
+
+      const activeTrack = state.activeTimelineTrack === 'bg' ? state.bgTrack : state.glassTrack;
+      const sInp = document.getElementById('trackStartInput');
+      const dInp = document.getElementById('trackDurInput');
+      if (sInp && document.activeElement !== sInp) sInp.value = activeTrack.start.toFixed(1);
+      if (dInp && document.activeElement !== dInp) dInp.value = activeTrack.duration.toFixed(1);
+    }
+
+    function setTotalTimelineDuration(newDurSec, stretchTracks = false) {
+      const clamped = Math.max(1.0, Math.min(600.0, Number(newDurSec) || 10.0));
+      state.duration = clamped;
+
+      if (stretchTracks) {
+        state.glassTrack.start = Math.min(state.glassTrack.start, Math.max(0, clamped - 0.2));
+        state.glassTrack.duration = Math.max(0.2, clamped - state.glassTrack.start);
+        state.bgTrack.start = Math.min(state.bgTrack.start, Math.max(0, clamped - 0.2));
+        state.bgTrack.duration = Math.max(0.2, clamped - state.bgTrack.start);
+      } else {
+        state.glassTrack.start = Math.min(state.glassTrack.start, Math.max(0, clamped - 0.2));
+        state.glassTrack.duration = Math.min(state.glassTrack.duration, Math.max(0.2, clamped - state.glassTrack.start));
+        state.bgTrack.start = Math.min(state.bgTrack.start, Math.max(0, clamped - 0.2));
+        state.bgTrack.duration = Math.min(state.bgTrack.duration, Math.max(0.2, clamped - state.bgTrack.start));
+      }
+
+      if (state.currentTime > clamped) {
+        state.currentTime = 0;
+      }
+      syncTimelineRulerLabels();
+      updateTimelinePlayheadUI();
+    }
+
+    function isTrackVisibleAtTime(track, t) {
+      return t >= (track.start - 0.001) && t <= (track.start + track.duration + 0.001);
+    }
+
+    function syncLayerUIStats() {
+      document.getElementById('glassDimTag').textContent = `${Math.round(state.glassLayer.w)}×${Math.round(state.glassLayer.h)}`;
+      document.getElementById('bgDimTag').textContent = `${Math.round(state.bgLayer.w)}×${Math.round(state.bgLayer.h)}`;
+
+      const btnGlass = document.getElementById('selectGlassLayerBtn');
+      const btnBg = document.getElementById('selectBgLayerBtn');
+
+      if (state.selectedLayer === 'glass') {
+        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
+        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+      } else if (state.selectedLayer === 'bg') {
+        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
+        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+      } else {
+        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+      }
+    }
+
+    let jfaWidth = 750;
+    let jfaHeight = 1000;
+    let jfaBuffersDirty = true;
+
+    function syncMaskAndGlassLayerDimensions(natW, natH, resetPlacement = true) {
+      const safeW = Math.max(1, Number(natW) || 1);
+      const safeH = Math.max(1, Number(natH) || 1);
+      const aspect = safeW / safeH;
+
+      state.animNaturalW = safeW;
+      state.animNaturalH = safeH;
+
+      const maxDim = 960;
+      let targetW, targetH;
+      if (aspect >= 1) {
+        targetW = maxDim;
+        targetH = Math.max(64, Math.round(maxDim / aspect));
+      } else {
+        targetH = maxDim;
+        targetW = Math.max(64, Math.round(maxDim * aspect));
+      }
+
+      if (maskCanvas.width !== targetW || maskCanvas.height !== targetH) {
+        maskCanvas.width = targetW;
+        maskCanvas.height = targetH;
+        jfaWidth = targetW;
+        jfaHeight = targetH;
+        jfaBuffersDirty = true;
+      }
+
+      if (resetPlacement) {
+        const refMin = Math.min(state.width, state.height);
+        let boxW, boxH;
+        if (aspect >= 1) {
+          boxW = Math.round(refMin * 0.68);
+          boxH = Math.round(boxW / aspect);
+        } else {
+          boxH = Math.round(refMin * 0.85);
+          boxW = Math.round(boxH * aspect);
+        }
+        state.glassLayer = {
+          x: state.width * 0.5,
+          y: state.height * 0.5,
+          w: boxW,
+          h: boxH
+        };
+      } else {
+        state.glassLayer.h = Math.round(state.glassLayer.w / aspect);
+      }
+
+      syncLayerUIStats();
+    }
+
+    function fitBgLayerToCanvas(srcW, srcH) {
+      const sW = Math.max(1, Number(srcW) || state.width);
+      const sH = Math.max(1, Number(srcH) || state.height);
+      const srcAspect = sW / sH;
+      const canvasAspect = state.width / state.height;
+
+      let w, h;
+      if (srcAspect > canvasAspect) {
+        h = state.height;
+        w = Math.round(h * srcAspect);
+      } else {
+        w = state.width;
+        h = Math.round(w / srcAspect);
+      }
+      state.bgLayer = {
+        x: state.width * 0.5,
+        y: state.height * 0.5,
+        w,
+        h
+      };
+      syncLayerUIStats();
+    }
+
+    const xmlSerializer = new XMLSerializer();
+    let liveSvgElement = null;
+    let isSerializingSvg = false;
+    let hasFirstSvgFrame = false;
+    let lottieWebAnim = null;
+
+    function destroyLottieInstances() {
+      if (lottieWebAnim) {
+        try { lottieWebAnim.destroy(); } catch (e) {}
+        lottieWebAnim = null;
+      }
+      if (window.__dotLottieInstance && typeof window.__dotLottieInstance.destroy === 'function') {
+        try { window.__dotLottieInstance.destroy(); } catch (e) {}
+      }
+      window.__dotLottieInstance = null;
+    }
+
+    // استخراج مدت زمان انیمیشن‌های SVG (SMIL و CSS @keyframes) و تنظیم خودکار تایم‌لاین
+    function detectSvgAnimationDuration(svgEl) {
+      let maxDur = 0;
+
+      // ۱. بررسی انیمیشن‌های SMIL (<animate>, <animateTransform>, <animateMotion>)
+      const smilNodes = svgEl.querySelectorAll('animate, animateTransform, animateMotion, set');
+      smilNodes.forEach((node) => {
+        const durAttr = (node.getAttribute('dur') || '').trim();
+        const beginAttr = (node.getAttribute('begin') || '0').trim();
+        let durSec = 0;
+        if (durAttr.endsWith('ms')) {
+          durSec = parseFloat(durAttr) / 1000;
+        } else if (durAttr.endsWith('s')) {
+          durSec = parseFloat(durAttr);
+        } else if (!isNaN(parseFloat(durAttr))) {
+          durSec = parseFloat(durAttr);
+        }
+
+        let beginSec = 0;
+        if (beginAttr.endsWith('ms')) {
+          beginSec = parseFloat(beginAttr) / 1000;
+        } else if (beginAttr.endsWith('s')) {
+          beginSec = parseFloat(beginAttr);
+        } else if (!isNaN(parseFloat(beginAttr))) {
+          beginSec = parseFloat(beginAttr);
+        }
+
+        if (isFinite(durSec) && durSec > 0) {
+          maxDur = Math.max(maxDur, beginSec + durSec);
+        }
+      });
+
+      // ۲. بررسی انیمیشن‌های CSS از طریق Web Animations API
+      if (typeof svgEl.getAnimations === 'function') {
+        try {
+          const anims = svgEl.getAnimations({ subtree: true });
+          anims.forEach((anim) => {
+            const timing = anim.effect?.getComputedTiming?.();
+            if (timing) {
+              const delaySec = (Number(timing.delay) || 0) / 1000;
+              const iterDurSec = (Number(timing.duration) || 0) / 1000;
+              const iters = isFinite(timing.iterations) ? Math.max(1, timing.iterations) : 1;
+              if (iterDurSec > 0) {
+                maxDur = Math.max(maxDur, delaySec + iterDurSec * iters);
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      return maxDur > 0.1 ? Math.min(600, Math.round(maxDur * 10) / 10) : 0;
+    }
+
+    function autoAdjustTimelineToLongestObject() {
+      const glassEnd = state.glassTrack.start + state.glassTrack.duration;
+      const bgEnd = state.bgTrack.start + state.bgTrack.duration;
+      const longestEnd = Math.max(1.0, Math.min(600.0, Math.round(Math.max(glassEnd, bgEnd) * 10) / 10));
+
+      state.duration = longestEnd;
+      if (state.currentTime > longestEnd) {
+        state.currentTime = 0;
+      }
+      syncTimelineRulerLabels();
+      updateTimelinePlayheadUI();
+    }
+
+    function loadSvgAnimation(svgText, fileName) {
+      destroyLottieInstances();
+      state.animType = 'svg';
+      hasFirstSvgFrame = false;
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgText, 'image/svg+xml');
+      const parsedSvg = doc.querySelector('svg');
+
+      if (!parsedSvg || doc.querySelector('parsererror')) {
+        showToast('فایل SVG معتبر نیست.', 'error');
+        return;
+      }
+
+      let w = parseFloat(parsedSvg.getAttribute('width'));
+      let h = parseFloat(parsedSvg.getAttribute('height'));
+      const vb = parsedSvg.getAttribute('viewBox');
+
+      if ((!w || !h || isNaN(w) || isNaN(h)) && vb) {
+        const parts = vb.trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+          w = parts[2];
+          h = parts[3];
+        }
+      }
+      if (!w || !h || isNaN(w) || isNaN(h)) {
+        w = 750;
+        h = 1000;
+      }
+      if (!vb) {
+        parsedSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      }
+
+      syncMaskAndGlassLayerDimensions(w, h, true);
+
+      parsedSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      parsedSvg.setAttribute('width', String(maskCanvas.width));
+      parsedSvg.setAttribute('height', String(maskCanvas.height));
+      parsedSvg.style.width = `${maskCanvas.width}px`;
+      parsedSvg.style.height = `${maskCanvas.height}px`;
+      parsedSvg.style.display = 'block';
+
+      svgLiveHost.style.width = `${maskCanvas.width}px`;
+      svgLiveHost.style.height = `${maskCanvas.height}px`;
+      svgLiveHost.innerHTML = '';
+
+      const imported = document.importNode(parsedSvg, true);
+      svgLiveHost.appendChild(imported);
+      liveSvgElement = imported;
+      isSerializingSvg = false;
+
+      // تشخیص مدت زمان واقعی انیمیشن SVG و به‌روزرسانی خودکار تایم‌لاین بر اساس طولانی‌ترین آبجکت
+      const detectedSvgDur = detectSvgAnimationDuration(imported);
+      if (detectedSvgDur > 0.2) {
+        state.glassTrack.duration = detectedSvgDur;
+      } else if (state.bgType === 'grid') {
+        state.glassTrack.duration = 10.0;
+      }
+      autoAdjustTimelineToLongestObject();
+
+      document.getElementById('animFileName').textContent = fileName;
+      rasterizeLiveSvgToMask(state.currentTime, true);
+    }
+
+    function rasterizeLiveSvgToMask(timeSec, force = false) {
+      if (!liveSvgElement) return;
+      if (isSerializingSvg && !force) return;
+
+      // همگام‌سازی کامل زمان انیمیشن‌های SMIL و Web Animations API (CSS @keyframes)
+      if (typeof liveSvgElement.setCurrentTime === 'function') {
+        try { liveSvgElement.setCurrentTime(timeSec); } catch (e) {}
+      }
+      if (typeof liveSvgElement.getAnimations === 'function') {
+        try {
+          const anims = liveSvgElement.getAnimations({ subtree: true });
+          const targetMs = timeSec * 1000;
+          for (let i = 0; i < anims.length; i++) {
+            anims[i].currentTime = targetMs;
+          }
+        } catch (e) {}
+      }
+
+      isSerializingSvg = true;
+
+      try {
+        const clone = liveSvgElement.cloneNode(true);
+        const origNodes = liveSvgElement.querySelectorAll('*');
+        const cloneNodes = clone.querySelectorAll('*');
+
+        for (let i = 0; i < origNodes.length; i++) {
+          const srcEl = origNodes[i];
+          const dstEl = cloneNodes[i];
+          if (!dstEl) continue;
+          const cs = window.getComputedStyle(srcEl);
+          if (cs) {
+            if (cs.transform && cs.transform !== 'none') {
+              dstEl.style.transform = cs.transform;
+              dstEl.style.transformOrigin = cs.transformOrigin;
+            }
+            if (cs.opacity && cs.opacity !== '1') {
+              dstEl.style.opacity = cs.opacity;
+            }
+            if (cs.strokeDashoffset && cs.strokeDashoffset !== '0px') {
+              dstEl.style.strokeDashoffset = cs.strokeDashoffset;
+            }
+          }
+        }
+
+        const serialized = xmlSerializer.serializeToString(clone);
+        const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
+
+        const img = new Image();
+        img.onload = () => {
+          maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+          maskCtx.drawImage(img, 0, 0, maskCanvas.width, maskCanvas.height);
+          hasFirstSvgFrame = true;
+          isSerializingSvg = false;
+        };
+        img.onerror = () => {
+          isSerializingSvg = false;
+        };
+        img.src = dataUrl;
+      } catch (err) {
+        isSerializingSvg = false;
+      }
+    }
+
+    async function loadLottieOrDotLottieFile(file) {
+      liveSvgElement = null;
+      svgLiveHost.innerHTML = '';
+      destroyLottieInstances();
+      state.animType = 'lottie';
+
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      let detectedW = 512;
+      let detectedH = 512;
+
+      // برای فایل‌های Lottie JSON از lottie-web (بوم 2D) استفاده می‌کنیم تا تمام فریم‌ها در پیش‌نمایش و MP4 با دقت ۱۰۰٪ رندر شوند
+      if (ext === 'json' && typeof window.lottie !== 'undefined') {
+        try {
+          const text = await file.text();
+          const animData = JSON.parse(text);
+          if (typeof animData.w === 'number' && animData.w > 0) detectedW = animData.w;
+          if (typeof animData.h === 'number' && animData.h > 0) detectedH = animData.h;
+
+          syncMaskAndGlassLayerDimensions(detectedW, detectedH, true);
+          lottieCanvas.width = maskCanvas.width;
+          lottieCanvas.height = maskCanvas.height;
+          lottieCanvas.style.width = `${maskCanvas.width}px`;
+          lottieCanvas.style.height = `${maskCanvas.height}px`;
+
+          const lCtx = lottieCanvas.getContext('2d');
+          lottieWebAnim = window.lottie.loadAnimation({
+            renderer: 'canvas',
+            loop: true,
+            autoplay: false,
+            animationData: animData,
+            rendererSettings: {
+              context: lCtx,
+              clearCanvas: true,
+              progressiveLoad: false
+            }
+          });
+
+          const totalFrames = Math.max(1, lottieWebAnim.totalFrames || 60);
+          const frameRate = Math.max(1, lottieWebAnim.frameRate || 30);
+          const animDurSec = Math.round((totalFrames / frameRate) * 10) / 10;
+          if (animDurSec > 0.2) {
+            state.glassTrack.duration = animDurSec;
+            autoAdjustTimelineToLongestObject();
+          }
+
+          lottieWebAnim.goToAndStop(0, true);
+          copyLottieToMask();
+          document.getElementById('animFileName').textContent = fileName;
+          showToast('انیمیشن Lottie بارگذاری شد.', 'success');
+          return;
+        } catch (e) {
+          showToast('فایل Lottie JSON معتبر نیست.', 'error');
+          return;
+        }
+      }
+
+      if (!DotLottieClass) {
+        showToast('پشتیبانی dotLottie در حالت آفلاین در دسترس نیست.', 'error');
+        return;
+      }
+
+      syncMaskAndGlassLayerDimensions(detectedW, detectedH, true);
+      lottieCanvas.width = maskCanvas.width;
+      lottieCanvas.height = maskCanvas.height;
+      lottieCanvas.style.width = `${maskCanvas.width}px`;
+      lottieCanvas.style.height = `${maskCanvas.height}px`;
+
+      const fileUrl = URL.createObjectURL(file);
+      const player = new DotLottieClass({
+        canvas: lottieCanvas,
+        src: fileUrl,
+        autoplay: false,
+        loop: true
+      });
+
+      window.__dotLottieInstance = player;
+
+      player.addEventListener('load', () => {
+        try {
+          if (typeof player.getAnimationData === 'function') {
+            const animData = player.getAnimationData();
+            if (animData && animData.w > 0 && animData.h > 0) {
+              syncMaskAndGlassLayerDimensions(animData.w, animData.h, true);
+              lottieCanvas.width = maskCanvas.width;
+              lottieCanvas.height = maskCanvas.height;
+              if (typeof player.resize === 'function') player.resize();
+            }
+          }
+          if (typeof player.setFrame === 'function') player.setFrame(0);
+          if (typeof player.totalFrames === 'number' && player.totalFrames > 0) {
+            const dlDur = Math.round((player.totalFrames / 30) * 10) / 10;
+            if (dlDur > 0.2) {
+              state.glassTrack.duration = dlDur;
+              autoAdjustTimelineToLongestObject();
+            }
+          }
+        } catch (e) {}
+        copyLottieToMask();
+        document.getElementById('animFileName').textContent = fileName;
+        showToast('انیمیشن dotLottie بارگذاری شد.', 'success');
+      });
+    }
+
+    function seekLottieToLocalTime(localSec) {
+      if (lottieWebAnim) {
+        const fps = Math.max(1, lottieWebAnim.frameRate || 30);
+        const total = Math.max(1, lottieWebAnim.totalFrames || 1);
+        const frame = (localSec * fps) % total;
+        lottieWebAnim.goToAndStop(frame, true);
+        copyLottieToMask();
+        return;
+      }
+      if (window.__dotLottieInstance) {
+        try {
+          const p = window.__dotLottieInstance;
+          if (typeof p.setFrame === 'function' && typeof p.totalFrames === 'number') {
+            const fps = 30;
+            const frame = Math.floor((localSec * fps) % Math.max(1, p.totalFrames));
+            p.setFrame(frame);
+            copyLottieToMask();
+          }
+        } catch (e) {}
+      }
+    }
+
+    function copyLottieToMask() {
+      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      maskCtx.drawImage(lottieCanvas, 0, 0, maskCanvas.width, maskCanvas.height);
+    }
+
+    // موتور WebGL
+    const gl = glCanvas.getContext('webgl2', {
+      preserveDrawingBuffer: true,
+      alpha: false,
+      antialias: true
+    }) || glCanvas.getContext('webgl', {
+      preserveDrawingBuffer: true,
+      alpha: false,
+      antialias: true
+    });
+
+    const FULLSCREEN_VERT = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const JFA_SEED_FRAG = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_maskTex;
+      uniform vec4 u_glassRect;
+
+      float sampleGlassMask(vec2 screenUV) {
+        vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+        if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
+          return 0.0;
+        }
+        vec2 texUV = vec2(localUV.x, 1.0 - localUV.y);
+        return texture2D(u_maskTex, texUV).a;
+      }
+
+      void main() {
+        vec2 screenUV = vec2(v_uv.x, 1.0 - v_uv.y);
+        float a = sampleGlassMask(screenUV);
+        vec2 outsideSeed = (a < 0.5) ? screenUV : vec2(-1.0);
+        vec2 insideSeed  = (a >= 0.5) ? screenUV : vec2(-1.0);
+        gl_FragColor = vec4(outsideSeed, insideSeed);
+      }
+    `;
+
+    const JFA_STEP_FRAG = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_seedTex;
+      uniform vec2 u_texelSize;
+      uniform float u_step;
+
+      void main() {
+        vec2 screenUV = vec2(v_uv.x, 1.0 - v_uv.y);
+        vec2 bestOut = vec2(-1.0);
+        float minDistOut = 1e9;
+        vec2 bestIn = vec2(-1.0);
+        float minDistIn = 1e9;
+
+        for (int y = -1; y <= 1; y++) {
+          for (int x = -1; x <= 1; x++) {
+            vec2 sampleTexUV = clamp(v_uv + vec2(float(x), float(y)) * u_step * u_texelSize, 0.0, 1.0);
+            vec4 data = texture2D(u_seedTex, sampleTexUV);
+
+            if (data.x >= 0.0) {
+              vec2 diff = (screenUV - data.xy) / u_texelSize;
+              float d = dot(diff, diff);
+              if (d < minDistOut) {
+                minDistOut = d;
+                bestOut = data.xy;
+              }
+            }
+            if (data.z >= 0.0) {
+              vec2 diff = (screenUV - data.zw) / u_texelSize;
+              float d = dot(diff, diff);
+              if (d < minDistIn) {
+                minDistIn = d;
+                bestIn = data.zw;
+              }
+            }
+          }
+        }
+        gl_FragColor = vec4(bestOut, bestIn);
+      }
+    `;
+
+    const SDF_COMPUTE_FRAG = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_jfaTex;
+      uniform sampler2D u_maskTex;
+      uniform vec4 u_glassRect;
+      uniform vec2 u_texelSize;
+      uniform float u_maxDistPx;
+
+      float sampleGlassMask(vec2 screenUV) {
+        vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+        if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
+          return 0.0;
+        }
+        vec2 texUV = vec2(localUV.x, 1.0 - localUV.y);
+        return texture2D(u_maskTex, texUV).a;
+      }
+
+      void main() {
+        vec2 screenUV = vec2(v_uv.x, 1.0 - v_uv.y);
+        vec4 data = texture2D(u_jfaTex, v_uv);
+        float alpha = sampleGlassMask(screenUV);
+
+        float distIn = (data.x >= 0.0) ? length((screenUV - data.xy) / u_texelSize) : u_maxDistPx;
+        float distOut = (data.z >= 0.0) ? length((screenUV - data.zw) / u_texelSize) : u_maxDistPx;
+
+        float subpixel = alpha - 0.5;
+        float signedDist = (alpha >= 0.5) ? (distIn + subpixel) : (-distOut + subpixel);
+        float normSdf = clamp(0.5 + (signedDist / (2.0 * u_maxDistPx)), 0.0, 1.0);
+        gl_FragColor = vec4(normSdf, normSdf, normSdf, 1.0);
+      }
+    `;
+
+    const SDF_BLUR_FRAG = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_srcTex;
+      uniform vec2 u_dir;
+      uniform float u_radius;
+
+      void main() {
+        float sum = 0.0;
+        float wSum = 0.0;
+        for (int i = -6; i <= 6; i++) {
+          float fi = float(i);
+          float w = exp(-(fi * fi) / 14.0);
+          vec2 uv = clamp(v_uv + u_dir * (fi * u_radius), 0.0, 1.0);
+          sum += texture2D(u_srcTex, uv).r * w;
+          wSum += w;
+        }
+        float val = sum / wSum;
+        gl_FragColor = vec4(val, val, val, 1.0);
+      }
+    `;
+
+    const GLASS_LENS_FRAG = `
+      precision highp float;
+      varying vec2 v_uv;
+
+      uniform sampler2D u_bgTex;
+      uniform sampler2D u_sdfTex;
+      uniform sampler2D u_maskTex;
+
+      uniform vec2 u_canvasSize;
+      uniform vec4 u_bgRect;
+      uniform vec4 u_glassRect;
+      uniform vec2 u_sdfTexelSize;
+      uniform float u_maxDistPx;
+
+      uniform float u_thickness;
+      uniform float u_ior;
+      uniform float u_dispersion;
+      uniform float u_lightAngle;
+      uniform float u_lightIntensity;
+      uniform float u_shadowIntensity;
+      uniform float u_viewMode;
+
+      vec3 sampleBgLayer(vec2 screenUV) {
+        vec2 localUV = (screenUV - u_bgRect.xy) / max(u_bgRect.zw, vec2(0.0001));
+        if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
+          return vec3(0.05, 0.06, 0.08);
+        }
+        vec2 texUV = vec2(localUV.x, 1.0 - localUV.y);
+        return texture2D(u_bgTex, clamp(texUV, 0.001, 0.999)).rgb;
+      }
+
+      float getSignedDistPx(vec2 screenUV) {
+        vec2 texUV = vec2(screenUV.x, 1.0 - screenUV.y);
+        float norm = texture2D(u_sdfTex, clamp(texUV, 0.0, 1.0)).r;
+        return (norm - 0.5) * (2.0 * u_maxDistPx);
+      }
+
+      float lensDomeHeight(float sdPx, float rimWidthPx) {
+        float t = clamp(sdPx / max(rimWidthPx, 1.0), 0.0, 1.0);
+        float u = 1.0 - t;
+        return sqrt(max(0.0, 1.0 - u * u));
+      }
+
+      void main() {
+        vec2 screenUV = vec2(v_uv.x, 1.0 - v_uv.y);
+        vec3 baseBg = sampleBgLayer(screenUV);
+
+        if (u_viewMode > 0.5 && u_viewMode < 1.5) {
+          vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+          float m = 0.0;
+          if (localUV.x >= 0.0 && localUV.x <= 1.0 && localUV.y >= 0.0 && localUV.y <= 1.0) {
+            m = texture2D(u_maskTex, vec2(localUV.x, 1.0 - localUV.y)).a;
+          }
+          gl_FragColor = vec4(mix(baseBg, vec3(0.05, 0.6, 1.0), m), 1.0);
+          return;
+        }
+
+        float sdPx = getSignedDistPx(screenUV);
+
+        if (u_viewMode > 1.5) {
+          float vis = clamp(0.5 + sdPx / (u_maxDistPx * 0.65), 0.0, 1.0);
+          gl_FragColor = vec4(vec3(vis), 1.0);
+          return;
+        }
+
+        float rimWidthPx = mix(16.0, u_maxDistPx * 0.88, clamp(u_thickness, 0.05, 1.0));
+
+        float rad = radians(u_lightAngle);
+        vec2 lightXY = vec2(cos(rad), sin(rad));
+        vec2 shadowSampleUV = screenUV + lightXY * (0.012 * u_shadowIntensity);
+        float shadowSdPx = getSignedDistPx(shadowSampleUV);
+        float shadowMask = smoothstep(-32.0, 4.0, shadowSdPx) * (1.0 - smoothstep(-1.0, 2.0, sdPx));
+        vec3 bgWithShadow = baseBg * (1.0 - shadowMask * 0.34 * u_shadowIntensity);
+
+        float lensAlpha = smoothstep(-1.1, 1.1, sdPx);
+        if (lensAlpha <= 0.001) {
+          gl_FragColor = vec4(bgWithShadow, 1.0);
+          return;
+        }
+
+        vec2 eps = u_sdfTexelSize * 1.4;
+        float hL = lensDomeHeight(getSignedDistPx(screenUV - vec2(eps.x, 0.0)), rimWidthPx);
+        float hR = lensDomeHeight(getSignedDistPx(screenUV + vec2(eps.x, 0.0)), rimWidthPx);
+        float hU = lensDomeHeight(getSignedDistPx(screenUV - vec2(0.0, eps.y)), rimWidthPx);
+        float hD = lensDomeHeight(getSignedDistPx(screenUV + vec2(0.0, eps.y)), rimWidthPx);
+
+        vec2 grad = vec2(hR - hL, hD - hU) / 2.8;
+        float slopeAmplify = mix(8.0, 27.0, clamp(u_thickness, 0.0, 1.0));
+        vec3 N = normalize(vec3(-grad.x * slopeAmplify, -grad.y * slopeAmplify, 1.0));
+        vec3 I = vec3(0.0, 0.0, -1.0);
+
+        float hDome = lensDomeHeight(sdPx, rimWidthPx);
+        float dispSpread = u_dispersion * 0.14 * (1.0 - hDome * 0.6);
+        float iorR = max(1.01, u_ior - dispSpread);
+        float iorG = max(1.01, u_ior);
+        float iorB = max(1.01, u_ior + dispSpread);
+
+        vec3 rayR = refract(I, N, 1.0 / iorR);
+        vec3 rayG = refract(I, N, 1.0 / iorG);
+        vec3 rayB = refract(I, N, 1.0 / iorB);
+
+        float opticalDepth = mix(0.05, 0.165, clamp(u_thickness, 0.0, 1.0)) * (0.45 + 0.55 * hDome);
+        vec2 glassCenter = u_glassRect.xy + u_glassRect.zw * 0.5;
+        vec2 magOffset = (screenUV - glassCenter) * 0.035 * hDome * (u_ior - 1.0);
+        vec2 aspectScale = vec2(u_canvasSize.y / max(u_canvasSize.x, 1.0), 1.0);
+
+        vec2 uvR = screenUV + rayR.xy * opticalDepth * aspectScale - magOffset;
+        vec2 uvG = screenUV + rayG.xy * opticalDepth * aspectScale - magOffset;
+        vec2 uvB = screenUV + rayB.xy * opticalDepth * aspectScale - magOffset;
+
+        vec3 refractedColor = vec3(
+          sampleBgLayer(uvR).r,
+          sampleBgLayer(uvG).g,
+          sampleBgLayer(uvB).b
+        );
+
+        float ndotv = clamp(N.z, 0.0, 1.0);
+        float fresnel = pow(1.0 - ndotv, 2.8);
+
+        vec3 lightDir = normalize(vec3(lightXY.x * 0.72, lightXY.y * 0.72, 0.68));
+        vec3 halfVec = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+        float spec = pow(max(dot(N, halfVec), 0.0), 26.0) * 0.55;
+        float directionalRim = max(dot(normalize(vec3(N.xy, 0.001)), vec3(lightXY, 0.0)), 0.0) * fresnel;
+
+        vec3 glassSurface = refractedColor * mix(1.0, 1.02, hDome);
+        glassSurface += vec3(1.0, 0.995, 0.985) * (fresnel * 0.28 + directionalRim * 0.42 + spec) * (u_lightIntensity * 1.4);
+
+        vec3 finalColor = mix(bgWithShadow, clamp(glassSurface, 0.0, 1.0), lensAlpha);
+        gl_FragColor = vec4(finalColor, 1.0);
+      }
+    `;
+
+    function compileShader(type, source) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, source);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    function buildProgram(fragSource) {
+      const vs = compileShader(gl.VERTEX_SHADER, FULLSCREEN_VERT);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fragSource);
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      return prog;
+    }
+
+    let quadVbo = null;
+    let progSeed = null, progStep = null, progSdf = null, progBlur = null, progMain = null;
+    let texMask = null, texBg = null;
+    let fboJfaA = null, texJfaA = null, fboJfaB = null, texJfaB = null;
+    let fboSdfA = null, texSdfA = null, fboSdfB = null, texSdfB = null;
+
+    function createTexture(w, h) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      return tex;
+    }
+
+    function createFboWithTexture(w, h, isJfaSeed = false) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      const isWebGL2 = (typeof WebGL2RenderingContext !== 'undefined') && (gl instanceof WebGL2RenderingContext);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, isJfaSeed ? gl.NEAREST : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, isJfaSeed ? gl.NEAREST : gl.LINEAR);
+
+      if (isWebGL2) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+      } else {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      }
+
+      const fbo = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      }
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { fbo, tex };
+    }
+
+    function rebuildJfaBuffers() {
+      if (!gl) return;
+      [fboJfaA, fboJfaB, fboSdfA, fboSdfB].forEach((f) => { if (f) gl.deleteFramebuffer(f); });
+      [texJfaA, texJfaB, texSdfA, texSdfB].forEach((t) => { if (t) gl.deleteTexture(t); });
+
+      const outAspect = state.width / Math.max(state.height, 1);
+      const maxJfa = 768;
+      if (outAspect >= 1) {
+        jfaWidth = maxJfa;
+        jfaHeight = Math.max(64, Math.round(maxJfa / outAspect));
+      } else {
+        jfaHeight = maxJfa;
+        jfaWidth = Math.max(64, Math.round(maxJfa * outAspect));
+      }
+
+      const jA = createFboWithTexture(jfaWidth, jfaHeight, true);
+      const jB = createFboWithTexture(jfaWidth, jfaHeight, true);
+      const sA = createFboWithTexture(jfaWidth, jfaHeight, false);
+      const sB = createFboWithTexture(jfaWidth, jfaHeight, false);
+
+      fboJfaA = jA.fbo; texJfaA = jA.tex;
+      fboJfaB = jB.fbo; texJfaB = jB.tex;
+      fboSdfA = sA.fbo; texSdfA = sA.tex;
+      fboSdfB = sB.fbo; texSdfB = sB.tex;
+      jfaBuffersDirty = false;
+    }
+
+    function bindFullscreenQuad(prog) {
+      gl.useProgram(prog);
+      const loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    }
+
+    if (gl) {
+      if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
+        gl.getExtension('EXT_color_buffer_float');
+        gl.getExtension('EXT_color_buffer_half_float');
+      }
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+      quadVbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadVbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1,  1, -1, -1,  1,
+        -1,  1,  1, -1,  1,  1
+      ]), gl.STATIC_DRAW);
+
+      progSeed = buildProgram(JFA_SEED_FRAG);
+      progStep = buildProgram(JFA_STEP_FRAG);
+      progSdf = buildProgram(SDF_COMPUTE_FRAG);
+      progBlur = buildProgram(SDF_BLUR_FRAG);
+      progMain = buildProgram(GLASS_LENS_FRAG);
+
+      texMask = createTexture(maskCanvas.width, maskCanvas.height);
+      texBg = createTexture(state.width, state.height);
+      rebuildJfaBuffers();
+    }
+
+    function getNormalizedGlassRect() {
+      const g = state.glassLayer;
+      return [
+        (g.x - g.w * 0.5) / state.width,
+        (g.y - g.h * 0.5) / state.height,
+        g.w / state.width,
+        g.h / state.height
+      ];
+    }
+
+    function getNormalizedBgRect() {
+      const b = state.bgLayer;
+      return [
+        (b.x - b.w * 0.5) / state.width,
+        (b.y - b.h * 0.5) / state.height,
+        b.w / state.width,
+        b.h / state.height
+      ];
+    }
+
+    function computeSmoothSdfTexture() {
+      if (jfaBuffersDirty) {
+        rebuildJfaBuffers();
+      }
+
+      const w = jfaWidth;
+      const h = jfaHeight;
+      const texelX = 1.0 / w;
+      const texelY = 1.0 / h;
+      const maxDistPx = 110.0;
+      const glassRect = getNormalizedGlassRect();
+
+      gl.viewport(0, 0, w, h);
+
+      bindFullscreenQuad(progSeed);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fboJfaA);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texMask);
+      gl.uniform1i(gl.getUniformLocation(progSeed, 'u_maskTex'), 0);
+      gl.uniform4f(gl.getUniformLocation(progSeed, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      bindFullscreenQuad(progStep);
+      gl.uniform2f(gl.getUniformLocation(progStep, 'u_texelSize'), texelX, texelY);
+      gl.uniform1i(gl.getUniformLocation(progStep, 'u_seedTex'), 0);
+
+      let readTex = texJfaA;
+      let writeFbo = fboJfaB;
+      let writeTex = texJfaB;
+
+      const steps = [64, 32, 16, 8, 4, 2, 1];
+      for (let i = 0; i < steps.length; i++) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, writeFbo);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, readTex);
+        gl.uniform1f(gl.getUniformLocation(progStep, 'u_step'), steps[i]);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        const tmpFbo = (writeFbo === fboJfaB) ? fboJfaA : fboJfaB;
+        const tmpTex = readTex;
+        readTex = writeTex;
+        writeTex = tmpTex;
+        writeFbo = tmpFbo;
+      }
+
+      bindFullscreenQuad(progSdf);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fboSdfA);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, readTex);
+      gl.uniform1i(gl.getUniformLocation(progSdf, 'u_jfaTex'), 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, texMask);
+      gl.uniform1i(gl.getUniformLocation(progSdf, 'u_maskTex'), 1);
+      gl.uniform4f(gl.getUniformLocation(progSdf, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.uniform2f(gl.getUniformLocation(progSdf, 'u_texelSize'), texelX, texelY);
+      gl.uniform1f(gl.getUniformLocation(progSdf, 'u_maxDistPx'), maxDistPx);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      bindFullscreenQuad(progBlur);
+      gl.uniform1f(gl.getUniformLocation(progBlur, 'u_radius'), 1.85);
+      gl.uniform1i(gl.getUniformLocation(progBlur, 'u_srcTex'), 0);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fboSdfB);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texSdfA);
+      gl.uniform2f(gl.getUniformLocation(progBlur, 'u_dir'), texelX, 0.0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fboSdfA);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texSdfB);
+      gl.uniform2f(gl.getUniformLocation(progBlur, 'u_dir'), 0.0, texelY);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { sdfTex: texSdfA, maxDistPx };
+    }
+
+    function drawFigmaSelectionOverlay() {
+      const w = overlayCanvas.width;
+      const h = overlayCanvas.height;
+      overlayCtx.clearRect(0, 0, w, h);
+
+      if (state.isRendering) return;
+
+      if (state.snapGuideX) {
+        overlayCtx.save();
+        overlayCtx.strokeStyle = '#ff2a85';
+        overlayCtx.lineWidth = Math.max(2, w / 480);
+        overlayCtx.setLineDash([8, 6]);
+        overlayCtx.beginPath();
+        overlayCtx.moveTo(w * 0.5, 0);
+        overlayCtx.lineTo(w * 0.5, h);
+        overlayCtx.stroke();
+        overlayCtx.restore();
+      }
+
+      if (state.snapGuideY) {
+        overlayCtx.save();
+        overlayCtx.strokeStyle = '#ff2a85';
+        overlayCtx.lineWidth = Math.max(2, w / 480);
+        overlayCtx.setLineDash([8, 6]);
+        overlayCtx.beginPath();
+        overlayCtx.moveTo(0, h * 0.5);
+        overlayCtx.lineTo(w, h * 0.5);
+        overlayCtx.stroke();
+        overlayCtx.restore();
+      }
+
+      const layer = state.selectedLayer === 'glass'
+        ? state.glassLayer
+        : (state.selectedLayer === 'bg' ? state.bgLayer : null);
+
+      if (!layer) return;
+
+      const left = layer.x - layer.w * 0.5;
+      const top = layer.y - layer.h * 0.5;
+      const boxW = layer.w;
+      const boxH = layer.h;
+
+      const strokeW = Math.max(2, w / 460);
+      const handleSize = Math.max(12, Math.round(w / 72));
+      const halfHandle = handleSize * 0.5;
+
+      overlayCtx.save();
+      overlayCtx.strokeStyle = '#0d99ff';
+      overlayCtx.lineWidth = strokeW;
+      overlayCtx.strokeRect(left, top, boxW, boxH);
+
+      const handles = [
+        { x: left, y: top },
+        { x: left + boxW * 0.5, y: top },
+        { x: left + boxW, y: top },
+        { x: left + boxW, y: top + boxH * 0.5 },
+        { x: left + boxW, y: top + boxH },
+        { x: left + boxW * 0.5, y: top + boxH },
+        { x: left, y: top + boxH },
+        { x: left, y: top + boxH * 0.5 }
+      ];
+
+      overlayCtx.fillStyle = '#ffffff';
+      overlayCtx.strokeStyle = '#0d99ff';
+      overlayCtx.lineWidth = strokeW;
+
+      for (const pt of handles) {
+        overlayCtx.fillRect(pt.x - halfHandle, pt.y - halfHandle, handleSize, handleSize);
+        overlayCtx.strokeRect(pt.x - halfHandle, pt.y - halfHandle, handleSize, handleSize);
+      }
+
+      const badgeText = `${Math.round(boxW)} × ${Math.round(boxH)}`;
+      const fontSize = Math.max(13, Math.round(w / 62));
+      overlayCtx.font = `600 ${fontSize}px monospace`;
+      const textMetrics = overlayCtx.measureText(badgeText);
+      const padX = 10;
+      const padY = 5;
+      const badgeW = textMetrics.width + padX * 2;
+      const badgeH = fontSize + padY * 2;
+      const badgeX = layer.x - badgeW * 0.5;
+      const badgeY = Math.min(h - badgeH - 6, top + boxH + 10);
+
+      overlayCtx.fillStyle = '#0d99ff';
+      overlayCtx.beginPath();
+      overlayCtx.roundRect(badgeX, badgeY, badgeW, badgeH, 6);
+      overlayCtx.fill();
+
+      overlayCtx.fillStyle = '#ffffff';
+      overlayCtx.textAlign = 'center';
+      overlayCtx.textBaseline = 'middle';
+      overlayCtx.fillText(badgeText, layer.x, badgeY + badgeH * 0.5);
+      overlayCtx.restore();
+    }
+
+    function setOutputResolution(w, h) {
+      const prevW = state.width;
+      const prevH = state.height;
+      const safeW = Math.max(240, Math.min(3840, Math.round((Number(w) || 1080) / 2) * 2));
+      const safeH = Math.max(240, Math.min(3840, Math.round((Number(h) || 1440) / 2) * 2));
+
+      state.width = safeW;
+      state.height = safeH;
+      glCanvas.width = safeW;
+      glCanvas.height = safeH;
+      overlayCanvas.width = safeW;
+      overlayCanvas.height = safeH;
+      jfaBuffersDirty = true;
+
+      renderCreamGridBackground(safeW, safeH);
+
+      state.glassLayer.x = (state.glassLayer.x / prevW) * safeW;
+      state.glassLayer.y = (state.glassLayer.y / prevH) * safeH;
+
+      if (state.bgType === 'video' && bgVideo.videoWidth && bgVideo.videoHeight) {
+        fitBgLayerToCanvas(bgVideo.videoWidth, bgVideo.videoHeight);
+      } else if (state.bgType === 'image' && customBgImage && customBgImage.naturalWidth) {
+        fitBgLayerToCanvas(customBgImage.naturalWidth, customBgImage.naturalHeight);
+      } else {
+        fitBgLayerToCanvas(safeW, safeH);
+      }
+
+      document.getElementById('customWidth').value = safeW;
+      document.getElementById('customHeight').value = safeH;
+      document.getElementById('resolutionBadge').textContent = `${safeW}×${safeH}`;
+      document.getElementById('modalResInfo').textContent = `${safeW}×${safeH}`;
+      syncLayerUIStats();
+    }
+
+    function updateTimelinePlayheadUI() {
+      const container = document.getElementById('timelineContainer');
+      const playhead = document.getElementById('timelinePlayhead');
+      const rect = container.getBoundingClientRect();
+      const usableW = Math.max(10, rect.width - 16);
+      const progress = Math.max(0, Math.min(1, state.currentTime / Math.max(0.1, state.duration)));
+      playhead.style.left = `${8 + progress * usableW}px`;
+      document.getElementById('timeCurrentDisplay').textContent = formatTime(state.currentTime);
+    }
+
+    function syncMediaToTimelineTime(timelineSec, exactSeek = false) {
+      if (state.bgType === 'video' && isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+        const bgActive = isTrackVisibleAtTime(state.bgTrack, timelineSec);
+        if (bgActive) {
+          const elapsed = Math.max(0, timelineSec - state.bgTrack.start);
+          const vDur = bgVideo.duration;
+          let localVideoTime = 0;
+
+          if (state.videoPingPong && vDur > 0.05) {
+            // پخش رفت‌وبرگشتی (Ping-Pong): محاسبه زمان رفت و برگشت بدون گیر کردن در فریم انتهایی
+            const safeMaxTime = Math.max(0.01, vDur - 0.03);
+            const cycle = safeMaxTime * 2;
+            const posInCycle = elapsed % cycle;
+            localVideoTime = posInCycle <= safeMaxTime
+              ? posInCycle
+              : Math.max(0, cycle - posInCycle);
+
+            if (!bgVideo.paused) {
+              bgVideo.pause();
+            }
+            if (!bgVideo.seeking && (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.015)) {
+              try {
+                if (typeof bgVideo.fastSeek === 'function' && !exactSeek) {
+                  bgVideo.fastSeek(localVideoTime);
+                } else {
+                  bgVideo.currentTime = localVideoTime;
+                }
+              } catch (e) {}
+            }
+          } else {
+            localVideoTime = elapsed % vDur;
+            if (!bgVideo.seeking && (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.14)) {
+              try { bgVideo.currentTime = localVideoTime; } catch (e) {}
+            }
+            if (state.isPlaying && !state.isRendering && bgVideo.paused) {
+              bgVideo.play().catch(() => {});
+            }
+          }
+        } else if (!bgVideo.paused) {
+          bgVideo.pause();
+        }
+      }
+
+      const glassLocalTime = Math.max(0, timelineSec - state.glassTrack.start);
+      if (state.animType === 'svg') {
+        rasterizeLiveSvgToMask(glassLocalTime, exactSeek);
+      } else if (state.animType === 'lottie') {
+        seekLottieToLocalTime(glassLocalTime);
+      }
+    }
+
+    function seekTimelineToTime(targetSec) {
+      const clamped = Math.max(0, Math.min(state.duration, targetSec));
+      state.currentTime = clamped;
+      syncMediaToTimelineTime(clamped, true);
+      updateTimelinePlayheadUI();
+    }
+
+    let lastFrameStamp = performance.now();
+
+    function renderScene(now) {
+      if (!gl || !progMain) return;
+
+      const dt = Math.min(0.1, (now - lastFrameStamp) / 1000);
+      lastFrameStamp = now;
+
+      if (state.isPlaying && !state.isRendering && !isScrubbingTimeline && !timelineTrackDrag) {
+        let nextTime = state.currentTime + dt;
+        if (nextTime >= state.duration) {
+          nextTime = 0;
+          syncMediaToTimelineTime(0, true);
+        } else {
+          syncMediaToTimelineTime(nextTime, false);
+        }
+        state.currentTime = nextTime;
+        updateTimelinePlayheadUI();
+      }
+
+      const glassVisible = isTrackVisibleAtTime(state.glassTrack, state.currentTime);
+      if (!glassVisible) {
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      } else if (state.animType === 'svg') {
+        if (state.isPlaying || !hasFirstSvgFrame) {
+          const glassLocalTime = Math.max(0, state.currentTime - state.glassTrack.start);
+          rasterizeLiveSvgToMask(glassLocalTime, false);
+        }
+      } else if (state.animType === 'lottie') {
+        const glassLocalTime = Math.max(0, state.currentTime - state.glassTrack.start);
+        seekLottieToLocalTime(glassLocalTime);
+      }
+
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texMask);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
+
+      const { sdfTex, maxDistPx } = computeSmoothSdfTexture();
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texBg);
+
+      const bgVisible = isTrackVisibleAtTime(state.bgTrack, state.currentTime);
+      if (bgVisible && state.bgType === 'video' && bgVideo.readyState >= 2) {
+        try {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgVideo);
+        } catch (err) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gridBgCanvas);
+        }
+      } else if (bgVisible && state.bgType === 'image' && customBgImage) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, customBgImage);
+      } else {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gridBgCanvas);
+      }
+
+      gl.viewport(0, 0, state.width, state.height);
+      bindFullscreenQuad(progMain);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texBg);
+      gl.uniform1i(gl.getUniformLocation(progMain, 'u_bgTex'), 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, sdfTex);
+      gl.uniform1i(gl.getUniformLocation(progMain, 'u_sdfTex'), 1);
+
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, texMask);
+      gl.uniform1i(gl.getUniformLocation(progMain, 'u_maskTex'), 2);
+
+      const bgRect = getNormalizedBgRect();
+      const glassRect = getNormalizedGlassRect();
+
+      gl.uniform2f(gl.getUniformLocation(progMain, 'u_canvasSize'), state.width, state.height);
+      gl.uniform4f(gl.getUniformLocation(progMain, 'u_bgRect'), bgRect[0], bgRect[1], bgRect[2], bgRect[3]);
+      gl.uniform4f(gl.getUniformLocation(progMain, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.uniform2f(gl.getUniformLocation(progMain, 'u_sdfTexelSize'), 1.0 / jfaWidth, 1.0 / jfaHeight);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_maxDistPx'), maxDistPx);
+
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_thickness'), state.thickness);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_ior'), state.ior);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_dispersion'), state.dispersion);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightAngle'), state.lightAngle);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightIntensity'), state.lightIntensity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_shadowIntensity'), state.shadowIntensity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_viewMode'), state.viewMode);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      drawFigmaSelectionOverlay();
+    }
+
+    function mainLoop(now) {
+      if (!state.isRendering) {
+        renderScene(now);
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    // تعامل با لایه‌های روی بوم
+    let pointerAction = null;
+
+    function canvasClientToPixel(clientX, clientY) {
+      const rect = overlayCanvas.getBoundingClientRect();
+      const scaleX = state.width / Math.max(rect.width, 1);
+      const scaleY = state.height / Math.max(rect.height, 1);
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+
+    function getHandleHit(layer, px, py) {
+      const left = layer.x - layer.w * 0.5;
+      const top = layer.y - layer.h * 0.5;
+      const handles = [
+        { x: left, y: top },
+        { x: left + layer.w * 0.5, y: top },
+        { x: left + layer.w, y: top },
+        { x: left + layer.w, y: top + layer.h * 0.5 },
+        { x: left + layer.w, y: top + layer.h },
+        { x: left + layer.w * 0.5, y: top + layer.h },
+        { x: left, y: top + layer.h },
+        { x: left, y: top + layer.h * 0.5 }
+      ];
+      const hitRadius = Math.max(22, state.width / 34);
+      for (let i = 0; i < handles.length; i++) {
+        if (Math.hypot(px - handles[i].x, py - handles[i].y) <= hitRadius) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    function isPointInLayer(layer, px, py) {
+      return (
+        px >= layer.x - layer.w * 0.5 &&
+        px <= layer.x + layer.w * 0.5 &&
+        py >= layer.y - layer.h * 0.5 &&
+        py <= layer.y + layer.h * 0.5
+      );
+    }
+
+    function handleOverlayDown(clientX, clientY) {
+      const pt = canvasClientToPixel(clientX, clientY);
+
+      if (state.selectedLayer) {
+        const activeLayer = state.selectedLayer === 'glass' ? state.glassLayer : state.bgLayer;
+        const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
+        if (hIdx !== -1) {
+          pushUndoSnapshot();
+          pointerAction = {
+            mode: 'resize',
+            handleIndex: hIdx,
+            layerKey: state.selectedLayer,
+            startX: pt.x,
+            startY: pt.y,
+            origLayer: { ...activeLayer }
+          };
+          return;
+        }
+      }
+
+      if (isPointInLayer(state.glassLayer, pt.x, pt.y)) {
+        pushUndoSnapshot();
+        state.selectedLayer = 'glass';
+        syncLayerUIStats();
+        pointerAction = {
+          mode: 'move',
+          layerKey: 'glass',
+          startX: pt.x,
+          startY: pt.y,
+          origLayer: { ...state.glassLayer }
+        };
+      } else if (isPointInLayer(state.bgLayer, pt.x, pt.y)) {
+        pushUndoSnapshot();
+        state.selectedLayer = 'bg';
+        syncLayerUIStats();
+        pointerAction = {
+          mode: 'move',
+          layerKey: 'bg',
+          startX: pt.x,
+          startY: pt.y,
+          origLayer: { ...state.bgLayer }
+        };
+      } else {
+        state.selectedLayer = null;
+        syncLayerUIStats();
+      }
+    }
+
+    function handleOverlayMove(clientX, clientY) {
+      const pt = canvasClientToPixel(clientX, clientY);
+
+      if (!pointerAction) {
+        if (state.selectedLayer) {
+          const activeLayer = state.selectedLayer === 'glass' ? state.glassLayer : state.bgLayer;
+          const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
+          const cursors = ['nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize', 'nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize'];
+          if (hIdx !== -1) {
+            overlayCanvas.style.cursor = cursors[hIdx];
+            return;
+          }
+        }
+        if (isPointInLayer(state.glassLayer, pt.x, pt.y) || isPointInLayer(state.bgLayer, pt.x, pt.y)) {
+          overlayCanvas.style.cursor = 'move';
+        } else {
+          overlayCanvas.style.cursor = 'default';
+        }
+        return;
+      }
+
+      const targetLayer = pointerAction.layerKey === 'glass' ? state.glassLayer : state.bgLayer;
+      const orig = pointerAction.origLayer;
+      const dx = pt.x - pointerAction.startX;
+      const dy = pt.y - pointerAction.startY;
+
+      if (pointerAction.mode === 'move') {
+        let nextX = orig.x + dx;
+        let nextY = orig.y + dy;
+
+        const snapThreshold = Math.max(14, state.width / 65);
+        const centerX = state.width * 0.5;
+        const centerY = state.height * 0.5;
+
+        if (Math.abs(nextX - centerX) <= snapThreshold) {
+          nextX = centerX;
+          state.snapGuideX = true;
+        } else {
+          state.snapGuideX = false;
+        }
+
+        if (Math.abs(nextY - centerY) <= snapThreshold) {
+          nextY = centerY;
+          state.snapGuideY = true;
+        } else {
+          state.snapGuideY = false;
+        }
+
+        targetLayer.x = nextX;
+        targetLayer.y = nextY;
+      } else if (pointerAction.mode === 'resize') {
+        state.snapGuideX = false;
+        state.snapGuideY = false;
+
+        const hIdx = pointerAction.handleIndex;
+        const minSize = 48;
+        let left = orig.x - orig.w * 0.5;
+        let right = orig.x + orig.w * 0.5;
+        let top = orig.y - orig.h * 0.5;
+        let bottom = orig.y + orig.h * 0.5;
+
+        if (hIdx === 0 || hIdx === 6 || hIdx === 7) left = Math.min(right - minSize, left + dx);
+        if (hIdx === 2 || hIdx === 3 || hIdx === 4) right = Math.max(left + minSize, right + dx);
+        if (hIdx === 0 || hIdx === 1 || hIdx === 2) top = Math.min(bottom - minSize, top + dy);
+        if (hIdx === 4 || hIdx === 5 || hIdx === 6) bottom = Math.max(top + minSize, bottom + dy);
+
+        let newW = right - left;
+        let newH = bottom - top;
+
+        if (pointerAction.layerKey === 'glass') {
+          const aspect = state.animNaturalW / Math.max(state.animNaturalH, 1);
+          if (hIdx === 1 || hIdx === 5) {
+            newW = newH * aspect;
+            left = orig.x - newW * 0.5;
+            right = orig.x + newW * 0.5;
+          } else {
+            newH = newW / aspect;
+            if (hIdx === 0 || hIdx === 2) {
+              top = bottom - newH;
+            } else if (hIdx === 4 || hIdx === 6) {
+              bottom = top + newH;
+            } else {
+              top = orig.y - newH * 0.5;
+              bottom = orig.y + newH * 0.5;
+            }
+          }
+        }
+
+        targetLayer.w = Math.max(minSize, newW);
+        targetLayer.h = Math.max(minSize, newH);
+        targetLayer.x = (left + right) * 0.5;
+        targetLayer.y = (top + bottom) * 0.5;
+      }
+
+      syncLayerUIStats();
+    }
+
+    function handleOverlayUp() {
+      pointerAction = null;
+      state.snapGuideX = false;
+      state.snapGuideY = false;
+    }
+
+    overlayCanvas.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      handleOverlayDown(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+      handleOverlayMove(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', handleOverlayUp);
+
+    overlayCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        e.preventDefault();
+        handleOverlayDown(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+    window.addEventListener('touchmove', (e) => {
+      if (pointerAction && e.touches.length > 0) {
+        handleOverlayMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', handleOverlayUp);
+
+    // کنترل‌های تایم‌لاین
+    const timelineContainer = document.getElementById('timelineContainer');
+    let isScrubbingTimeline = false;
+    let timelineTrackDrag = null;
+
+    function scrubFromClientX(clientX) {
+      const rect = timelineContainer.getBoundingClientRect();
+      const usableW = Math.max(10, rect.width - 16);
+      const relX = Math.max(0, Math.min(usableW, clientX - rect.left - 8));
+      const ratio = relX / usableW;
+      seekTimelineToTime(ratio * state.duration);
+    }
+
+    function bindTrackBarInteractions(barEl, trackKey) {
+      barEl.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+        pushUndoSnapshot();
+        state.activeTimelineTrack = trackKey;
+        const trimSide = e.target?.dataset?.trim;
+        const trackObj = trackKey === 'bg' ? state.bgTrack : state.glassTrack;
+        timelineTrackDrag = {
+          trackKey,
+          mode: trimSide === 'left' ? 'left' : (trimSide === 'right' ? 'right' : 'move'),
+          startClientX: e.clientX,
+          origStart: trackObj.start,
+          origDur: trackObj.duration
+        };
+        syncTimelineTrackBarsUI();
+      });
+
+      barEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 0) return;
+        e.stopPropagation();
+        pushUndoSnapshot();
+        state.activeTimelineTrack = trackKey;
+        const trimSide = e.target?.dataset?.trim;
+        const trackObj = trackKey === 'bg' ? state.bgTrack : state.glassTrack;
+        timelineTrackDrag = {
+          trackKey,
+          mode: trimSide === 'left' ? 'left' : (trimSide === 'right' ? 'right' : 'move'),
+          startClientX: e.touches[0].clientX,
+          origStart: trackObj.start,
+          origDur: trackObj.duration
+        };
+        syncTimelineTrackBarsUI();
+      }, { passive: true });
+    }
+
+    bindTrackBarInteractions(document.getElementById('glassTrackBar'), 'glass');
+    bindTrackBarInteractions(document.getElementById('bgTrackBar'), 'bg');
+
+    function handleTimelineTrackDragMove(clientX) {
+      if (!timelineTrackDrag) return;
+      const tracksArea = document.getElementById('timelineTracksArea');
+      const areaWidth = Math.max(40, tracksArea.getBoundingClientRect().width);
+      const deltaSec = ((clientX - timelineTrackDrag.startClientX) / areaWidth) * state.duration;
+      const trackObj = timelineTrackDrag.trackKey === 'bg' ? state.bgTrack : state.glassTrack;
+
+      if (timelineTrackDrag.mode === 'move') {
+        const maxStart = Math.max(0, state.duration - timelineTrackDrag.origDur);
+        const nextStart = Math.max(0, Math.min(maxStart, timelineTrackDrag.origStart + deltaSec));
+        trackObj.start = Math.round(nextStart * 10) / 10;
+      } else if (timelineTrackDrag.mode === 'left') {
+        const origEnd = timelineTrackDrag.origStart + timelineTrackDrag.origDur;
+        const nextStart = Math.max(0, Math.min(origEnd - 0.2, timelineTrackDrag.origStart + deltaSec));
+        trackObj.start = Math.round(nextStart * 10) / 10;
+        trackObj.duration = Math.round((origEnd - trackObj.start) * 10) / 10;
+      } else if (timelineTrackDrag.mode === 'right') {
+        const maxDur = state.duration - timelineTrackDrag.origStart;
+        const nextDur = Math.max(0.2, Math.min(maxDur, timelineTrackDrag.origDur + deltaSec));
+        trackObj.duration = Math.round(nextDur * 10) / 10;
+      }
+
+      syncTimelineTrackBarsUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    }
+
+    timelineContainer.addEventListener('mousedown', (e) => {
+      isScrubbingTimeline = true;
+      scrubFromClientX(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (timelineTrackDrag) {
+        handleTimelineTrackDragMove(e.clientX);
+      } else if (isScrubbingTimeline) {
+        scrubFromClientX(e.clientX);
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      isScrubbingTimeline = false;
+      timelineTrackDrag = null;
+    });
+
+    timelineContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        isScrubbingTimeline = true;
+        scrubFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (timelineTrackDrag && e.touches.length > 0) {
+        handleTimelineTrackDragMove(e.touches[0].clientX);
+      } else if (isScrubbingTimeline && e.touches.length > 0) {
+        scrubFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      isScrubbingTimeline = false;
+      timelineTrackDrag = null;
+    });
+
+    const timelineDurationInput = document.getElementById('timelineDurationInput');
+    timelineDurationInput.addEventListener('focus', pushUndoSnapshot);
+    timelineDurationInput.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 1) {
+        setTotalTimelineDuration(val, false);
+      }
+    });
+    timelineDurationInput.addEventListener('change', (e) => {
+      setTotalTimelineDuration(Number(e.target.value), false);
+    });
+
+    document.getElementById('trackStartInput').addEventListener('focus', pushUndoSnapshot);
+    document.getElementById('trackStartInput').addEventListener('change', (e) => {
+      const trackObj = state.activeTimelineTrack === 'bg' ? state.bgTrack : state.glassTrack;
+      const val = Math.max(0, Math.min(state.duration - 0.2, Number(e.target.value) || 0));
+      trackObj.start = Math.round(val * 10) / 10;
+      trackObj.duration = Math.min(trackObj.duration, Math.round((state.duration - trackObj.start) * 10) / 10);
+      syncTimelineTrackBarsUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('trackDurInput').addEventListener('focus', pushUndoSnapshot);
+    document.getElementById('trackDurInput').addEventListener('change', (e) => {
+      const trackObj = state.activeTimelineTrack === 'bg' ? state.bgTrack : state.glassTrack;
+      const maxDur = Math.max(0.2, state.duration - trackObj.start);
+      const val = Math.max(0.2, Math.min(maxDur, Number(e.target.value) || maxDur));
+      trackObj.duration = Math.round(val * 10) / 10;
+      syncTimelineTrackBarsUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('btnResetTracksTiming').addEventListener('click', () => {
+      pushUndoSnapshot();
+      state.glassTrack = { start: 0.0, duration: state.duration };
+      state.bgTrack = { start: 0.0, duration: state.duration };
+      syncTimelineTrackBarsUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    function syncAudioState() {
+      bgVideo.muted = state.isMuted;
+      bgVideo.volume = state.volume;
+      const iconOn = document.getElementById('iconSoundOn');
+      const iconOff = document.getElementById('iconSoundOff');
+      const txt = document.getElementById('txtMuteStatus');
+
+      if (state.isMuted || state.volume === 0) {
+        iconOn.classList.add('hidden');
+        iconOff.classList.remove('hidden');
+        txt.textContent = 'بی‌صدا';
+      } else {
+        iconOn.classList.remove('hidden');
+        iconOff.classList.add('hidden');
+        txt.textContent = 'صدا';
+      }
+    }
+
+    document.getElementById('btnToggleMute').addEventListener('click', () => {
+      state.isMuted = !state.isMuted;
+      syncAudioState();
+    });
+
+    document.getElementById('btnSeekStart').addEventListener('click', () => {
+      seekTimelineToTime(0);
+    });
+
+    document.getElementById('btnPlayPause').addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      const iconPause = document.getElementById('iconPause');
+      const iconPlay = document.getElementById('iconPlay');
+      const txt = document.getElementById('txtPlayPause');
+
+      if (state.isPlaying) {
+        if (state.bgType === 'video') bgVideo.play().catch(() => {});
+        if (window.__dotLottieInstance && typeof window.__dotLottieInstance.play === 'function') {
+          try { window.__dotLottieInstance.play(); } catch (e) {}
+        }
+        if (liveSvgElement && typeof liveSvgElement.unpauseAnimations === 'function') {
+          try { liveSvgElement.unpauseAnimations(); } catch (e) {}
+        }
+        iconPause.classList.remove('hidden');
+        iconPlay.classList.add('hidden');
+        txt.textContent = 'توقف';
+      } else {
+        if (state.bgType === 'video') bgVideo.pause();
+        if (window.__dotLottieInstance && typeof window.__dotLottieInstance.pause === 'function') {
+          try { window.__dotLottieInstance.pause(); } catch (e) {}
+        }
+        if (liveSvgElement && typeof liveSvgElement.pauseAnimations === 'function') {
+          try { liveSvgElement.pauseAnimations(); } catch (e) {}
+        }
+        iconPause.classList.add('hidden');
+        iconPlay.classList.remove('hidden');
+        txt.textContent = 'پخش';
+      }
+    });
+
+    // آپلود فایل‌های انیمیشن و پس‌زمینه (سازگار کامل با حالت آنلاین و آفلاین file://)
+    function handleAnimationFile(file) {
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+
+      if (ext === 'svg' || file.type === 'image/svg+xml') {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          loadSvgAnimation(e.target.result, file.name);
+          state.selectedLayer = 'glass';
+          syncLayerUIStats();
+          showToast('فایل SVG بارگذاری شد.', 'success');
+        };
+        reader.readAsText(file);
+      } else if (ext === 'json' || ext === 'lottie' || file.type === 'application/json') {
+        loadLottieOrDotLottieFile(file);
+        state.selectedLayer = 'glass';
+        syncLayerUIStats();
+      } else {
+        showToast('فرمت مجاز: SVG یا Lottie', 'error');
+      }
+    }
+
+    let activeBgObjectUrl = null;
+    let activeBgFile = null;
+
+    function handleBackgroundFile(file) {
+      if (!file) return;
+      activeBgFile = file;
+      if (activeBgObjectUrl) {
+        try { URL.revokeObjectURL(activeBgObjectUrl); } catch (e) {}
+      }
+      activeBgObjectUrl = URL.createObjectURL(file);
+
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const isImage = file.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'].includes(ext);
+
+      if (isImage) {
+        const img = new Image();
+        img.onload = () => {
+          bgVideo.pause();
+          customBgImage = img;
+          state.bgType = 'image';
+          fitBgLayerToCanvas(img.naturalWidth, img.naturalHeight);
+          document.getElementById('bgFileName').textContent = file.name;
+          document.getElementById('timelineVideoTrackLabel').textContent = file.name;
+          document.getElementById('btnResetBgOnly').classList.remove('hidden');
+          document.getElementById('videoPingPongOption').classList.add('hidden');
+          showToast('تصویر پس‌زمینه بارگذاری شد.', 'success');
+        };
+        img.src = activeBgObjectUrl;
+      } else {
+        bgVideo.pause();
+        bgVideo.removeAttribute('crossorigin');
+        bgVideo.src = activeBgObjectUrl;
+        bgVideo.muted = state.isMuted;
+        bgVideo.volume = state.volume;
+
+        const onVideoReady = () => {
+          if (!bgVideo.videoWidth || !bgVideo.videoHeight) return;
+          customBgImage = null;
+          state.bgType = 'video';
+          fitBgLayerToCanvas(bgVideo.videoWidth, bgVideo.videoHeight);
+
+          if (isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+            const vidDur = Math.min(600, Math.round(bgVideo.duration * 10) / 10);
+            const effectiveBgDur = state.videoPingPong ? Math.min(600, Math.round(vidDur * 2 * 10) / 10) : vidDur;
+            state.bgTrack = { start: 0.0, duration: effectiveBgDur };
+            autoAdjustTimelineToLongestObject();
+          }
+
+          if (state.isPlaying && !state.videoPingPong) {
+            bgVideo.play().catch(() => {
+              state.isMuted = true;
+              syncAudioState();
+              bgVideo.play().catch(() => {});
+            });
+          }
+
+          document.getElementById('bgFileName').textContent = file.name;
+          document.getElementById('timelineVideoTrackLabel').textContent = file.name;
+          document.getElementById('btnResetBgOnly').classList.remove('hidden');
+          document.getElementById('videoPingPongOption').classList.remove('hidden');
+        };
+
+        bgVideo.onloadedmetadata = onVideoReady;
+        bgVideo.onloadeddata = onVideoReady;
+        bgVideo.onerror = () => {
+          showToast('فرمت ویدیو توسط مرورگر پشتیبانی نمی‌شود.', 'error');
+        };
+        bgVideo.load();
+        showToast('ویدیو بارگذاری شد.', 'success');
+      }
+    }
+
+    animInput.addEventListener('change', (e) => handleAnimationFile(e.target.files?.[0]));
+    bgInput.addEventListener('change', (e) => handleBackgroundFile(e.target.files?.[0]));
+
+    function bindDropZone(el, handler) {
+      ['dragenter', 'dragover'].forEach((ev) => {
+        el.addEventListener(ev, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+      });
+      el.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const f = e.dataTransfer?.files?.[0];
+        if (f) handler(f);
+      });
+    }
+
+    bindDropZone(document.getElementById('animDropZone'), handleAnimationFile);
+    bindDropZone(document.getElementById('bgDropZone'), handleBackgroundFile);
+
+    function resetBackgroundToGrid() {
+      state.bgType = 'grid';
+      activeBgFile = null;
+      customBgImage = null;
+      bgVideo.pause();
+      bgVideo.removeAttribute('src');
+      state.bgTrack = { start: 0.0, duration: Math.max(10.0, state.glassTrack.duration) };
+      autoAdjustTimelineToLongestObject();
+      renderCreamGridBackground(state.width, state.height);
+      fitBgLayerToCanvas(state.width, state.height);
+      document.getElementById('bgFileName').textContent = 'شبکه پیش‌فرض';
+      document.getElementById('timelineVideoTrackLabel').textContent = 'Background';
+      document.getElementById('btnResetBgOnly').classList.add('hidden');
+      document.getElementById('videoPingPongOption').classList.add('hidden');
+    }
+
+    document.getElementById('chkVideoPingPong').addEventListener('change', (e) => {
+      pushUndoSnapshot();
+      state.videoPingPong = e.target.checked;
+      if (state.bgType === 'video' && isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+        const singleDur = Math.round(bgVideo.duration * 10) / 10;
+        if (state.videoPingPong) {
+          bgVideo.pause();
+          const fullBounceDur = Math.min(600, Math.round(singleDur * 2 * 10) / 10);
+          state.bgTrack.duration = Math.max(state.bgTrack.duration, fullBounceDur);
+        } else {
+          state.bgTrack.duration = singleDur;
+          if (state.isPlaying) bgVideo.play().catch(() => {});
+        }
+        autoAdjustTimelineToLongestObject();
+      }
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('btnResetBgOnly').addEventListener('click', () => {
+      pushUndoSnapshot();
+      resetBackgroundToGrid();
+    });
+
+    document.getElementById('btnUndo').addEventListener('click', performUndo);
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        e.preventDefault();
+        performUndo();
+      }
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      pushUndoSnapshot();
+      resetBackgroundToGrid();
+      loadSvgAnimation(DEFAULT_ANIMATED_SVG, 'پیش‌فرض');
+      state.selectedLayer = 'glass';
+      syncLayerUIStats();
+      showToast('بازنشانی شد.', 'info');
+    });
+
+    document.querySelectorAll('.aspect-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pushUndoSnapshot();
+        document.querySelectorAll('.aspect-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-white', 'text-black');
+          b.classList.add('bg-white/[0.04]', 'text-zinc-300');
+        });
+        btn.classList.add('active', 'bg-white', 'text-black');
+        btn.classList.remove('bg-white/[0.04]', 'text-zinc-300');
+
+        const ratio = btn.dataset.ratio;
+        if (ratio === 'original') {
+          if (state.bgType === 'video' && bgVideo.videoWidth && bgVideo.videoHeight) {
+            setOutputResolution(bgVideo.videoWidth, bgVideo.videoHeight);
+          } else if (state.bgType === 'image' && customBgImage && customBgImage.naturalWidth) {
+            setOutputResolution(customBgImage.naturalWidth, customBgImage.naturalHeight);
+          } else {
+            showToast('ابتدا یک ویدیو یا تصویر انتخاب کنید.', 'info');
+          }
+        } else {
+          setOutputResolution(Number(btn.dataset.w), Number(btn.dataset.h));
+        }
+      });
+    });
+
+    document.getElementById('customWidth').addEventListener('focus', pushUndoSnapshot);
+    document.getElementById('customWidth').addEventListener('change', (e) => {
+      setOutputResolution(Number(e.target.value) || 1080, state.height);
+    });
+    document.getElementById('customHeight').addEventListener('focus', pushUndoSnapshot);
+    document.getElementById('customHeight').addEventListener('change', (e) => {
+      setOutputResolution(state.width, Number(e.target.value) || 1440);
+    });
+
+    document.getElementById('selectGlassLayerBtn').addEventListener('click', () => {
+      state.selectedLayer = 'glass';
+      syncLayerUIStats();
+    });
+
+    document.getElementById('selectBgLayerBtn').addEventListener('click', () => {
+      state.selectedLayer = 'bg';
+      syncLayerUIStats();
+    });
+
+    document.getElementById('btnCenterSelected').addEventListener('click', () => {
+      pushUndoSnapshot();
+      if (state.selectedLayer === 'bg') {
+        state.bgLayer.x = state.width * 0.5;
+        state.bgLayer.y = state.height * 0.5;
+      } else {
+        state.glassLayer.x = state.width * 0.5;
+        state.glassLayer.y = state.height * 0.5;
+      }
+      syncLayerUIStats();
+    });
+
+    document.getElementById('btnFitBgToCanvas').addEventListener('click', () => {
+      pushUndoSnapshot();
+      if (state.bgType === 'video' && bgVideo.videoWidth) {
+        fitBgLayerToCanvas(bgVideo.videoWidth, bgVideo.videoHeight);
+      } else if (state.bgType === 'image' && customBgImage) {
+        fitBgLayerToCanvas(customBgImage.naturalWidth, customBgImage.naturalHeight);
+      } else {
+        fitBgLayerToCanvas(state.width, state.height);
+      }
+    });
+
+    document.getElementById('btnResetGlassTransform').addEventListener('click', () => {
+      pushUndoSnapshot();
+      syncMaskAndGlassLayerDimensions(state.animNaturalW, state.animNaturalH, true);
+    });
+
+    const ctrlThickness = document.getElementById('ctrlThickness');
+    const ctrlIor = document.getElementById('ctrlIor');
+    const ctrlDispersion = document.getElementById('ctrlDispersion');
+    const ctrlLightAngle = document.getElementById('ctrlLightAngle');
+    const ctrlLightIntensity = document.getElementById('ctrlLightIntensity');
+    const ctrlShadow = document.getElementById('ctrlShadow');
+
+    function syncPhysicsLabels() {
+      document.getElementById('valThickness').textContent = `${Math.round(state.thickness * 100)}%`;
+      document.getElementById('valIor').textContent = state.ior.toFixed(2);
+      document.getElementById('valDispersion').textContent = `${Math.round(state.dispersion * 100)}%`;
+      document.getElementById('valLightAngle').textContent = `${Math.round(state.lightAngle)}°`;
+      document.getElementById('valLightIntensity').textContent = `${Math.round(state.lightIntensity * 100)}%`;
+      document.getElementById('valShadow').textContent = `${Math.round(state.shadowIntensity * 100)}%`;
+    }
+
+    [ctrlThickness, ctrlIor, ctrlDispersion, ctrlLightAngle, ctrlLightIntensity, ctrlShadow].forEach((slider) => {
+      slider.addEventListener('mousedown', pushUndoSnapshot);
+      slider.addEventListener('touchstart', pushUndoSnapshot, { passive: true });
+    });
+
+    ctrlThickness.addEventListener('input', (e) => { state.thickness = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlIor.addEventListener('input', (e) => { state.ior = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlDispersion.addEventListener('input', (e) => { state.dispersion = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlLightAngle.addEventListener('input', (e) => { state.lightAngle = Number(e.target.value); syncPhysicsLabels(); });
+    ctrlLightIntensity.addEventListener('input', (e) => { state.lightIntensity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlShadow.addEventListener('input', (e) => { state.shadowIntensity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+
+    document.getElementById('btnToggleRawMask').addEventListener('click', () => {
+      state.viewMode = (state.viewMode + 1) % 3;
+      const dot = document.getElementById('dotRawMask');
+      const txt = document.getElementById('txtRawMask');
+      if (state.viewMode === 0) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
+        txt.textContent = 'نمایش: شیشه مایع';
+      } else if (state.viewMode === 1) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
+        txt.textContent = 'نمایش: ماسک';
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        txt.textContent = 'نمایش: نقشه SDF';
+      }
+    });
+
+    // خروجی MP4
+    const exportModal = document.getElementById('exportModal');
+    const exportForm = document.getElementById('exportForm');
+    const exportProgressBox = document.getElementById('exportProgressBox');
+    const exportProgressBar = document.getElementById('exportProgressBar');
+    const exportPercentText = document.getElementById('exportPercentText');
+    const exportStatusText = document.getElementById('exportStatusText');
+
+    document.getElementById('btnOpenExportModal').addEventListener('click', () => {
+      document.getElementById('modalResInfo').textContent = `${state.width}×${state.height}`;
+      exportForm.classList.remove('hidden');
+      exportProgressBox.classList.add('hidden');
+      exportModal.classList.remove('hidden');
+      exportModal.classList.add('flex');
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      if (state.isRendering) state.cancelRenderFlag = true;
+      exportModal.classList.add('hidden');
+      exportModal.classList.remove('flex');
+    });
+
+    document.getElementById('btnCancelRender').addEventListener('click', () => {
+      state.cancelRenderFlag = true;
+    });
+
+    function triggerFileDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function exportMP4Video() {
+      if (typeof VideoEncoder === 'undefined' || typeof window.Mp4Muxer === 'undefined') {
+        showToast('مرورگر از ساخت MP4 پشتیبانی نمی‌کند.', 'error');
+        return;
+      }
+
+      const durationMode = document.getElementById('exportDurationMode').value;
+      const fps = Number(document.getElementById('exportFps').value) || 30;
+      const bitrate = Number(document.getElementById('exportBitrate').value) || 20000000;
+      const durationSec = durationMode === 'timeline' ? state.duration : (Number(durationMode) || 5);
+
+      state.isRendering = true;
+      state.cancelRenderFlag = false;
+      state.isPlaying = false;
+      state.viewMode = 0;
+
+      drawFigmaSelectionOverlay();
+
+      exportForm.classList.add('hidden');
+      exportProgressBox.classList.remove('hidden');
+      exportProgressBar.style.width = '0%';
+      exportPercentText.textContent = '0%';
+      exportStatusText.textContent = 'آماده‌سازی...';
+
+      state.currentTime = 0;
+      updateTimelinePlayheadUI();
+
+      if (state.bgType === 'video') {
+        bgVideo.pause();
+        try { bgVideo.currentTime = 0; } catch (e) {}
+        await new Promise((resolve) => {
+          if (bgVideo.readyState >= 2 && Math.abs(bgVideo.currentTime) < 0.05) {
+            resolve();
+            return;
+          }
+          const onSeeked = () => {
+            bgVideo.removeEventListener('seeked', onSeeked);
+            resolve();
+          };
+          bgVideo.addEventListener('seeked', onSeeked);
+          setTimeout(() => {
+            bgVideo.removeEventListener('seeked', onSeeked);
+            resolve();
+          }, 350);
+        });
+      }
+
+      syncMediaToTimelineTime(0, true);
+      await new Promise((res) => setTimeout(res, 60));
+
+      exportStatusText.textContent = 'در حال ساخت MP4...';
+
+      const width = state.width;
+      const height = state.height;
+
+      // استخراج و کدگذاری صدای ویدیو در صورت وجود صدا و غیرفعال نبودن Mute
+      let decodedAudioBuffer = null;
+      let useAudioTrack = false;
+      if (
+        state.bgType === 'video' &&
+        activeBgFile &&
+        !state.isMuted &&
+        state.volume > 0 &&
+        typeof AudioEncoder !== 'undefined'
+      ) {
+        try {
+          exportStatusText.textContent = 'در حال استخراج صدا...';
+          const arrayBuffer = await activeBgFile.arrayBuffer();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AudioCtx();
+          decodedAudioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+          await audioCtx.close();
+
+          if (decodedAudioBuffer && decodedAudioBuffer.numberOfChannels > 0) {
+            const support = await AudioEncoder.isConfigSupported({
+              codec: 'mp4a.40.2',
+              sampleRate: decodedAudioBuffer.sampleRate,
+              numberOfChannels: Math.min(2, decodedAudioBuffer.numberOfChannels),
+              bitrate: 128000
+            });
+            if (support && support.supported) {
+              useAudioTrack = true;
+            }
+          }
+        } catch (e) {
+          useAudioTrack = false;
+        }
+      }
+
+      const muxerOptions = {
+        target: new window.Mp4Muxer.ArrayBufferTarget(),
+        video: { codec: 'avc', width, height },
+        fastStart: 'in-memory'
+      };
+      if (useAudioTrack && decodedAudioBuffer) {
+        muxerOptions.audio = {
+          codec: 'aac',
+          numberOfChannels: Math.min(2, decodedAudioBuffer.numberOfChannels),
+          sampleRate: decodedAudioBuffer.sampleRate
+        };
+      }
+
+      const muxer = new window.Mp4Muxer.Muxer(muxerOptions);
+
+      let encoderError = null;
+      const encoder = new VideoEncoder({
+        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        error: (err) => { encoderError = err; }
+      });
+
+      const codec = (width * height > 1920 * 1080) ? 'avc1.640033' : 'avc1.640028';
+      encoder.configure({ codec, width, height, bitrate, framerate: fps });
+
+      let audioEncoder = null;
+      if (useAudioTrack && decodedAudioBuffer) {
+        const numChannels = Math.min(2, decodedAudioBuffer.numberOfChannels);
+        const sampleRate = decodedAudioBuffer.sampleRate;
+        audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: () => {}
+        });
+        audioEncoder.configure({
+          codec: 'mp4a.40.2',
+          sampleRate,
+          numberOfChannels: numChannels,
+          bitrate: 128000
+        });
+
+        // ساخت بافر صوتی منطبق بر تایم‌لاین و حالت پخش رفت‌وبرگشتی
+        const totalSamples = Math.ceil(durationSec * sampleRate);
+        const srcLen = decodedAudioBuffer.length;
+        const srcDur = decodedAudioBuffer.duration;
+        const chunkSize = 1024;
+        const planarData = new Float32Array(chunkSize * numChannels);
+
+        for (let offset = 0; offset < totalSamples; offset += chunkSize) {
+          const framesInChunk = Math.min(chunkSize, totalSamples - offset);
+          const chunkBuffer = new Float32Array(framesInChunk * numChannels);
+
+          for (let i = 0; i < framesInChunk; i++) {
+            const timelineTime = (offset + i) / sampleRate;
+            const bgVisible = isTrackVisibleAtTime(state.bgTrack, timelineTime);
+
+            for (let ch = 0; ch < numChannels; ch++) {
+              let sampleVal = 0;
+              if (bgVisible && srcLen > 0 && srcDur > 0) {
+                const elapsed = Math.max(0, timelineTime - state.bgTrack.start);
+                let srcTime = 0;
+                if (state.videoPingPong && srcDur > 0.05) {
+                  const safeMax = Math.max(0.01, srcDur - 0.03);
+                  const cycle = safeMax * 2;
+                  const pos = elapsed % cycle;
+                  srcTime = pos <= safeMax ? pos : Math.max(0, cycle - pos);
+                } else {
+                  srcTime = elapsed % srcDur;
+                }
+                const srcIdx = Math.min(srcLen - 1, Math.max(0, Math.floor(srcTime * sampleRate)));
+                sampleVal = decodedAudioBuffer.getChannelData(ch)[srcIdx] * state.volume;
+              }
+              chunkBuffer[ch * framesInChunk + i] = sampleVal;
+            }
+          }
+
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate,
+            numberOfFrames: framesInChunk,
+            numberOfChannels: numChannels,
+            timestamp: Math.round((offset / sampleRate) * 1_000_000),
+            data: chunkBuffer
+          });
+          audioEncoder.encode(audioData);
+          audioData.close();
+        }
+      }
+
+      const totalFrames = Math.ceil(durationSec * fps);
+
+      for (let i = 0; i < totalFrames; i++) {
+        if (state.cancelRenderFlag || encoderError) break;
+
+        const exactTimelineSec = i / fps;
+        state.currentTime = exactTimelineSec;
+        updateTimelinePlayheadUI();
+
+        if (state.bgType === 'video' && isTrackVisibleAtTime(state.bgTrack, exactTimelineSec) && isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+          const elapsed = Math.max(0, exactTimelineSec - state.bgTrack.start);
+          const vDur = bgVideo.duration;
+          let targetVidSec = 0;
+
+          if (state.videoPingPong && vDur > 0.05) {
+            const safeMaxTime = Math.max(0.01, vDur - 0.03);
+            const cycle = safeMaxTime * 2;
+            const posInCycle = elapsed % cycle;
+            targetVidSec = posInCycle <= safeMaxTime ? posInCycle : Math.max(0, cycle - posInCycle);
+          } else {
+            targetVidSec = elapsed % vDur;
+          }
+
+          if (Math.abs(bgVideo.currentTime - targetVidSec) > (0.4 / fps)) {
+            await new Promise((resolve) => {
+              const onSeeked = () => {
+                bgVideo.removeEventListener('seeked', onSeeked);
+                resolve();
+              };
+              bgVideo.addEventListener('seeked', onSeeked);
+              try { bgVideo.currentTime = targetVidSec; } catch (e) { resolve(); }
+              setTimeout(() => {
+                bgVideo.removeEventListener('seeked', onSeeked);
+                resolve();
+              }, 120);
+            });
+          }
+        }
+
+        const glassLocalTime = Math.max(0, exactTimelineSec - state.glassTrack.start);
+        if (state.animType === 'svg') {
+          rasterizeLiveSvgToMask(glassLocalTime, true);
+          await new Promise((res) => setTimeout(res, 16));
+        } else if (state.animType === 'lottie') {
+          seekLottieToLocalTime(glassLocalTime);
+        }
+
+        renderScene(performance.now());
+
+        const timestamp = Math.round((i / fps) * 1_000_000);
+        const frameDuration = Math.round((1 / fps) * 1_000_000);
+        const videoFrame = new VideoFrame(glCanvas, { timestamp, duration: frameDuration });
+
+        encoder.encode(videoFrame, { keyFrame: i % (fps * 2) === 0 });
+        videoFrame.close();
+
+        const pct = Math.min(99, Math.round(((i + 1) / totalFrames) * 100));
+        exportProgressBar.style.width = `${pct}%`;
+        exportPercentText.textContent = `${pct}%`;
+      }
+
+      if (state.cancelRenderFlag || encoderError) {
+        try { encoder.close(); } catch (e) {}
+        if (audioEncoder) { try { audioEncoder.close(); } catch (e) {} }
+        state.isRendering = false;
+        showToast(state.cancelRenderFlag ? 'لغو شد.' : 'خطا در ساخت ویدیو.', 'error');
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+        return;
+      }
+
+      await encoder.flush();
+      if (audioEncoder) {
+        await audioEncoder.flush();
+        audioEncoder.close();
+      }
+      muxer.finalize();
+      encoder.close();
+
+      const mp4Blob = new Blob([muxer.target.buffer], { type: 'video/mp4' });
+      triggerFileDownload(mp4Blob, `liquid-glass-${width}x${height}.mp4`);
+
+      exportProgressBar.style.width = '100%';
+      exportPercentText.textContent = '100%';
+      state.isRendering = false;
+
+      seekTimelineToTime(0);
+      state.isPlaying = true;
+      document.getElementById('iconPause').classList.remove('hidden');
+      document.getElementById('iconPlay').classList.add('hidden');
+      document.getElementById('txtPlayPause').textContent = 'توقف';
+      if (state.bgType === 'video') bgVideo.play().catch(() => {});
+
+      showToast('فایل MP4 دانلود شد.', 'success');
+      setTimeout(() => {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+      }, 350);
+    }
+
+    document.getElementById('btnStartRender').addEventListener('click', exportMP4Video);
+
+    // راه‌اندازی اولیه
+    setOutputResolution(1080, 1440);
+    syncPhysicsLabels();
+    syncTimelineRulerLabels();
+    syncAudioState();
+    updateUndoButtonUI();
+    loadSvgAnimation(DEFAULT_ANIMATED_SVG, 'پیش‌فرض');
+    syncLayerUIStats();
+    requestAnimationFrame(mainLoop);
+  </script>
+</body>
+</html>
