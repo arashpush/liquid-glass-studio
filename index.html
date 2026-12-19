@@ -320,10 +320,10 @@
     </div>
 
     <!-- پنل چپ: اسلایدرهای مینیمال افکت -->
-    <aside class="lg:col-span-3 bg-[#0d0f14] border-t lg:border-t-0 lg:border-r border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-5 order-3">
-      <span class="block text-[11px] font-medium text-zinc-400">تنظیمات افکت</span>
+    <aside class="lg:col-span-3 bg-[#0d0f14] border-t lg:border-t-0 lg:border-r border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-4 order-3">
+      <span class="block text-[11px] font-medium text-zinc-400">تنظیمات نوری شیشه</span>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">انحنای لبه (Bevel)</span>
           <span id="valThickness" class="font-mono text-zinc-400">68%</span>
@@ -331,7 +331,7 @@
         <input type="range" id="ctrlThickness" min="15" max="100" value="68" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">شکست نور (Refraction)</span>
           <span id="valIor" class="font-mono text-zinc-400">1.52</span>
@@ -339,7 +339,7 @@
         <input type="range" id="ctrlIor" min="105" max="230" value="152" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">پاشش منشوری</span>
           <span id="valDispersion" class="font-mono text-zinc-400">45%</span>
@@ -347,7 +347,26 @@
         <input type="range" id="ctrlDispersion" min="0" max="100" value="45" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">مات‌شدگی (Frosted Blur)</span>
+          <span id="valFrostBlur" class="font-mono text-zinc-400">0%</span>
+        </div>
+        <input type="range" id="ctrlFrostBlur" min="0" max="100" value="0" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">غنای رنگ (Saturation)</span>
+          <span id="valSaturation" class="font-mono text-zinc-400">105%</span>
+        </div>
+        <input type="range" id="ctrlSaturation" min="0" max="200" value="105" />
+      </div>
+
+      <div class="h-px bg-white/[0.06] my-0.5"></div>
+      <span class="block text-[11px] font-medium text-zinc-400">نور، رنگ و لایه گلس</span>
+
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">زاویه نور</span>
           <span id="valLightAngle" class="font-mono text-zinc-400">315°</span>
@@ -355,7 +374,7 @@
         <input type="range" id="ctrlLightAngle" min="0" max="360" value="315" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">شدت نور</span>
           <span id="valLightIntensity" class="font-mono text-zinc-400">55%</span>
@@ -363,12 +382,47 @@
         <input type="range" id="ctrlLightIntensity" min="0" max="100" value="55" />
       </div>
 
-      <div class="space-y-2">
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">درخشش لبه (Edge Glow)</span>
+          <span id="valEdgeGlow" class="font-mono text-zinc-400">35%</span>
+        </div>
+        <input type="range" id="ctrlEdgeGlow" min="0" max="100" value="35" />
+      </div>
+
+      <div class="space-y-1.5">
         <div class="flex justify-between text-xs">
           <span class="text-zinc-300">سایه</span>
           <span id="valShadow" class="font-mono text-zinc-400">35%</span>
         </div>
         <input type="range" id="ctrlShadow" min="0" max="100" value="35" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">شفافیت شیشه (Opacity)</span>
+          <span id="valGlassOpacity" class="font-mono text-zinc-400">100%</span>
+        </div>
+        <input type="range" id="ctrlGlassOpacity" min="0" max="100" value="100" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">چرخش لایه (Rotation)</span>
+          <span id="valGlassRotation" class="font-mono text-zinc-400">0°</span>
+        </div>
+        <input type="range" id="ctrlGlassRotation" min="-180" max="180" value="0" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-zinc-300">ته‌رنگ شیشه (Tint)</span>
+          <div class="flex items-center gap-2">
+            <span id="valTintOpacity" class="font-mono text-zinc-400">0%</span>
+            <input type="color" id="ctrlTintColor" value="#ffffff" class="w-5 h-5 rounded border border-white/15 bg-transparent cursor-pointer p-0" />
+          </div>
+        </div>
+        <input type="range" id="ctrlTintOpacity" min="0" max="80" value="0" />
       </div>
     </aside>
   </div>
@@ -502,15 +556,22 @@
       thickness: 0.68,
       ior: 1.52,
       dispersion: 0.45,
+      frostBlur: 0.0,
+      saturation: 1.05,
       lightAngle: 315,
       lightIntensity: 0.55,
+      edgeGlow: 0.35,
       shadowIntensity: 0.35,
+      glassOpacity: 1.0,
+      glassRotation: 0,
+      tintColor: '#ffffff',
+      tintOpacity: 0.0,
       viewMode: 0,
       isPlaying: true,
       currentTime: 0,
       duration: 10.0,
-      glassTrack: { start: 0.0, duration: 10.0 },
-      bgTrack: { start: 0.0, duration: 10.0 },
+      glassTrack: { start: 0.0, duration: 10.0, userTrimmed: false },
+      bgTrack: { start: 0.0, duration: 10.0, userTrimmed: false },
       activeTimelineTrack: 'glass',
       isMuted: false,
       volume: 1.0,
@@ -532,9 +593,16 @@
         thickness: state.thickness,
         ior: state.ior,
         dispersion: state.dispersion,
+        frostBlur: state.frostBlur,
+        saturation: state.saturation,
         lightAngle: state.lightAngle,
         lightIntensity: state.lightIntensity,
+        edgeGlow: state.edgeGlow,
         shadowIntensity: state.shadowIntensity,
+        glassOpacity: state.glassOpacity,
+        glassRotation: state.glassRotation,
+        tintColor: state.tintColor,
+        tintOpacity: state.tintOpacity,
         duration: state.duration,
         glassTrack: { ...state.glassTrack },
         bgTrack: { ...state.bgTrack },
@@ -569,9 +637,16 @@
       state.thickness = snap.thickness;
       state.ior = snap.ior;
       state.dispersion = snap.dispersion;
+      state.frostBlur = snap.frostBlur ?? 0.0;
+      state.saturation = snap.saturation ?? 1.05;
       state.lightAngle = snap.lightAngle;
       state.lightIntensity = snap.lightIntensity;
+      state.edgeGlow = snap.edgeGlow ?? 0.35;
       state.shadowIntensity = snap.shadowIntensity;
+      state.glassOpacity = snap.glassOpacity ?? 1.0;
+      state.glassRotation = snap.glassRotation ?? 0;
+      state.tintColor = snap.tintColor ?? '#ffffff';
+      state.tintOpacity = snap.tintOpacity ?? 0.0;
       state.duration = snap.duration;
       state.glassTrack = { ...snap.glassTrack };
       state.bgTrack = { ...snap.bgTrack };
@@ -580,9 +655,16 @@
       document.getElementById('ctrlThickness').value = Math.round(state.thickness * 100);
       document.getElementById('ctrlIor').value = Math.round(state.ior * 100);
       document.getElementById('ctrlDispersion').value = Math.round(state.dispersion * 100);
+      document.getElementById('ctrlFrostBlur').value = Math.round(state.frostBlur * 100);
+      document.getElementById('ctrlSaturation').value = Math.round(state.saturation * 100);
       document.getElementById('ctrlLightAngle').value = Math.round(state.lightAngle);
       document.getElementById('ctrlLightIntensity').value = Math.round(state.lightIntensity * 100);
+      document.getElementById('ctrlEdgeGlow').value = Math.round(state.edgeGlow * 100);
       document.getElementById('ctrlShadow').value = Math.round(state.shadowIntensity * 100);
+      document.getElementById('ctrlGlassOpacity').value = Math.round(state.glassOpacity * 100);
+      document.getElementById('ctrlGlassRotation').value = Math.round(state.glassRotation);
+      document.getElementById('ctrlTintColor').value = state.tintColor;
+      document.getElementById('ctrlTintOpacity').value = Math.round(state.tintOpacity * 100);
       document.getElementById('chkVideoPingPong').checked = state.videoPingPong;
 
       syncPhysicsLabels();
@@ -723,15 +805,18 @@
       const clamped = Math.max(1.0, Math.min(600.0, Number(newDurSec) || 10.0));
       state.duration = clamped;
 
-      if (stretchTracks) {
-        state.glassTrack.start = Math.min(state.glassTrack.start, Math.max(0, clamped - 0.2));
+      state.glassTrack.start = Math.min(state.glassTrack.start, Math.max(0, clamped - 0.2));
+      state.bgTrack.start = Math.min(state.bgTrack.start, Math.max(0, clamped - 0.2));
+
+      if (stretchTracks || !state.glassTrack.userTrimmed) {
         state.glassTrack.duration = Math.max(0.2, clamped - state.glassTrack.start);
-        state.bgTrack.start = Math.min(state.bgTrack.start, Math.max(0, clamped - 0.2));
+      } else {
+        state.glassTrack.duration = Math.min(state.glassTrack.duration, Math.max(0.2, clamped - state.glassTrack.start));
+      }
+
+      if (stretchTracks || !state.bgTrack.userTrimmed) {
         state.bgTrack.duration = Math.max(0.2, clamped - state.bgTrack.start);
       } else {
-        state.glassTrack.start = Math.min(state.glassTrack.start, Math.max(0, clamped - 0.2));
-        state.glassTrack.duration = Math.min(state.glassTrack.duration, Math.max(0.2, clamped - state.glassTrack.start));
-        state.bgTrack.start = Math.min(state.bgTrack.start, Math.max(0, clamped - 0.2));
         state.bgTrack.duration = Math.min(state.bgTrack.duration, Math.max(0.2, clamped - state.bgTrack.start));
       }
 
@@ -917,6 +1002,12 @@
       const longestEnd = Math.max(1.0, Math.min(600.0, Math.round(Math.max(glassEnd, bgEnd) * 10) / 10));
 
       state.duration = longestEnd;
+      if (!state.glassTrack.userTrimmed) {
+        state.glassTrack.duration = Math.max(0.2, Math.round((longestEnd - state.glassTrack.start) * 10) / 10);
+      }
+      if (!state.bgTrack.userTrimmed) {
+        state.bgTrack.duration = Math.max(0.2, Math.round((longestEnd - state.bgTrack.start) * 10) / 10);
+      }
       if (state.currentTime > longestEnd) {
         state.currentTime = 0;
       }
@@ -988,9 +1079,20 @@
       rasterizeLiveSvgToMask(state.currentTime, true);
     }
 
+    let pendingSvgTime = null;
+    let pendingSvgResolvers = [];
+
     function rasterizeLiveSvgToMask(timeSec, force = false) {
-      if (!liveSvgElement) return;
-      if (isSerializingSvg && !force) return;
+      if (!liveSvgElement) return Promise.resolve();
+      if (isSerializingSvg) {
+        if (force) {
+          pendingSvgTime = timeSec;
+          return new Promise((resolve) => {
+            pendingSvgResolvers.push(resolve);
+          });
+        }
+        return Promise.resolve();
+      }
 
       // همگام‌سازی کامل زمان انیمیشن‌های SMIL و Web Animations API (CSS @keyframes)
       if (typeof liveSvgElement.setCurrentTime === 'function') {
@@ -1008,47 +1110,64 @@
 
       isSerializingSvg = true;
 
-      try {
-        const clone = liveSvgElement.cloneNode(true);
-        const origNodes = liveSvgElement.querySelectorAll('*');
-        const cloneNodes = clone.querySelectorAll('*');
+      return new Promise((resolve) => {
+        try {
+          const clone = liveSvgElement.cloneNode(true);
+          const origNodes = liveSvgElement.querySelectorAll('*');
+          const cloneNodes = clone.querySelectorAll('*');
 
-        for (let i = 0; i < origNodes.length; i++) {
-          const srcEl = origNodes[i];
-          const dstEl = cloneNodes[i];
-          if (!dstEl) continue;
-          const cs = window.getComputedStyle(srcEl);
-          if (cs) {
-            if (cs.transform && cs.transform !== 'none') {
-              dstEl.style.transform = cs.transform;
-              dstEl.style.transformOrigin = cs.transformOrigin;
-            }
-            if (cs.opacity && cs.opacity !== '1') {
-              dstEl.style.opacity = cs.opacity;
-            }
-            if (cs.strokeDashoffset && cs.strokeDashoffset !== '0px') {
-              dstEl.style.strokeDashoffset = cs.strokeDashoffset;
+          for (let i = 0; i < origNodes.length; i++) {
+            const srcEl = origNodes[i];
+            const dstEl = cloneNodes[i];
+            if (!dstEl) continue;
+            const cs = window.getComputedStyle(srcEl);
+            if (cs) {
+              if (cs.transform && cs.transform !== 'none') {
+                dstEl.style.transform = cs.transform;
+                dstEl.style.transformOrigin = cs.transformOrigin;
+              }
+              if (cs.opacity && cs.opacity !== '1') {
+                dstEl.style.opacity = cs.opacity;
+              }
+              if (cs.strokeDashoffset && cs.strokeDashoffset !== '0px') {
+                dstEl.style.strokeDashoffset = cs.strokeDashoffset;
+              }
             }
           }
+
+          const serialized = xmlSerializer.serializeToString(clone);
+          const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
+
+          const finishCycle = () => {
+            isSerializingSvg = false;
+            resolve();
+            if (pendingSvgTime !== null) {
+              const nextT = pendingSvgTime;
+              const queuedResolvers = pendingSvgResolvers.splice(0, pendingSvgResolvers.length);
+              pendingSvgTime = null;
+              rasterizeLiveSvgToMask(nextT, true).then(() => {
+                for (let j = 0; j < queuedResolvers.length; j++) queuedResolvers[j]();
+              });
+            } else if (pendingSvgResolvers.length > 0) {
+              const queuedResolvers = pendingSvgResolvers.splice(0, pendingSvgResolvers.length);
+              for (let j = 0; j < queuedResolvers.length; j++) queuedResolvers[j]();
+            }
+          };
+
+          const img = new Image();
+          img.onload = () => {
+            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            maskCtx.drawImage(img, 0, 0, maskCanvas.width, maskCanvas.height);
+            hasFirstSvgFrame = true;
+            finishCycle();
+          };
+          img.onerror = finishCycle;
+          img.src = dataUrl;
+        } catch (err) {
+          isSerializingSvg = false;
+          resolve();
         }
-
-        const serialized = xmlSerializer.serializeToString(clone);
-        const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serialized);
-
-        const img = new Image();
-        img.onload = () => {
-          maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-          maskCtx.drawImage(img, 0, 0, maskCanvas.width, maskCanvas.height);
-          hasFirstSvgFrame = true;
-          isSerializingSvg = false;
-        };
-        img.onerror = () => {
-          isSerializingSvg = false;
-        };
-        img.src = dataUrl;
-      } catch (err) {
-        isSerializingSvg = false;
-      }
+      });
     }
 
     async function loadLottieOrDotLottieFile(file) {
@@ -1206,9 +1325,21 @@
       varying vec2 v_uv;
       uniform sampler2D u_maskTex;
       uniform vec4 u_glassRect;
+      uniform vec2 u_canvasSize;
+      uniform float u_glassRotation;
 
       float sampleGlassMask(vec2 screenUV) {
         vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+        if (abs(u_glassRotation) > 0.0001) {
+          vec2 centered = localUV - 0.5;
+          float pxAspect = (u_glassRect.z * u_canvasSize.x) / max(u_glassRect.w * u_canvasSize.y, 0.0001);
+          centered.x *= pxAspect;
+          float c = cos(u_glassRotation);
+          float s = sin(u_glassRotation);
+          vec2 rot = vec2(centered.x * c - centered.y * s, centered.x * s + centered.y * c);
+          rot.x /= max(pxAspect, 0.0001);
+          localUV = rot + 0.5;
+        }
         if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
           return 0.0;
         }
@@ -1272,11 +1403,23 @@
       uniform sampler2D u_jfaTex;
       uniform sampler2D u_maskTex;
       uniform vec4 u_glassRect;
+      uniform vec2 u_canvasSize;
+      uniform float u_glassRotation;
       uniform vec2 u_texelSize;
       uniform float u_maxDistPx;
 
       float sampleGlassMask(vec2 screenUV) {
         vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+        if (abs(u_glassRotation) > 0.0001) {
+          vec2 centered = localUV - 0.5;
+          float pxAspect = (u_glassRect.z * u_canvasSize.x) / max(u_glassRect.w * u_canvasSize.y, 0.0001);
+          centered.x *= pxAspect;
+          float c = cos(u_glassRotation);
+          float s = sin(u_glassRotation);
+          vec2 rot = vec2(centered.x * c - centered.y * s, centered.x * s + centered.y * c);
+          rot.x /= max(pxAspect, 0.0001);
+          localUV = rot + 0.5;
+        }
         if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
           return 0.0;
         }
@@ -1338,9 +1481,16 @@
       uniform float u_thickness;
       uniform float u_ior;
       uniform float u_dispersion;
+      uniform float u_frostBlur;
+      uniform float u_saturation;
       uniform float u_lightAngle;
       uniform float u_lightIntensity;
+      uniform float u_edgeGlow;
       uniform float u_shadowIntensity;
+      uniform float u_glassOpacity;
+      uniform float u_glassRotation;
+      uniform vec3 u_tintColor;
+      uniform float u_tintOpacity;
       uniform float u_viewMode;
 
       vec3 sampleBgLayer(vec2 screenUV) {
@@ -1350,6 +1500,22 @@
         }
         vec2 texUV = vec2(localUV.x, 1.0 - localUV.y);
         return texture2D(u_bgTex, clamp(texUV, 0.001, 0.999)).rgb;
+      }
+
+      vec3 sampleBgFrosted(vec2 screenUV, float blurAmt, vec2 aspectScale) {
+        if (blurAmt <= 0.005) {
+          return sampleBgLayer(screenUV);
+        }
+        float radius = blurAmt * 0.022;
+        vec3 sum = sampleBgLayer(screenUV);
+        for (int i = 0; i < 12; i++) {
+          float fi = float(i);
+          float ang = fi * 2.3999632;
+          float rad = sqrt((fi + 0.5) / 12.0) * radius;
+          vec2 off = vec2(cos(ang), sin(ang)) * rad * aspectScale;
+          sum += sampleBgLayer(screenUV + off);
+        }
+        return sum / 13.0;
       }
 
       float getSignedDistPx(vec2 screenUV) {
@@ -1370,6 +1536,16 @@
 
         if (u_viewMode > 0.5 && u_viewMode < 1.5) {
           vec2 localUV = (screenUV - u_glassRect.xy) / max(u_glassRect.zw, vec2(0.0001));
+          if (abs(u_glassRotation) > 0.0001) {
+            vec2 centered = localUV - 0.5;
+            float pxAspect = (u_glassRect.z * u_canvasSize.x) / max(u_glassRect.w * u_canvasSize.y, 0.0001);
+            centered.x *= pxAspect;
+            float c = cos(u_glassRotation);
+            float s = sin(u_glassRotation);
+            vec2 rot = vec2(centered.x * c - centered.y * s, centered.x * s + centered.y * c);
+            rot.x /= max(pxAspect, 0.0001);
+            localUV = rot + 0.5;
+          }
           float m = 0.0;
           if (localUV.x >= 0.0 && localUV.x <= 1.0 && localUV.y >= 0.0 && localUV.y <= 1.0) {
             m = texture2D(u_maskTex, vec2(localUV.x, 1.0 - localUV.y)).a;
@@ -1432,10 +1608,13 @@
         vec2 uvB = screenUV + rayB.xy * opticalDepth * aspectScale - magOffset;
 
         vec3 refractedColor = vec3(
-          sampleBgLayer(uvR).r,
-          sampleBgLayer(uvG).g,
-          sampleBgLayer(uvB).b
+          sampleBgFrosted(uvR, u_frostBlur, aspectScale).r,
+          sampleBgFrosted(uvG, u_frostBlur, aspectScale).g,
+          sampleBgFrosted(uvB, u_frostBlur, aspectScale).b
         );
+
+        float luma = dot(refractedColor, vec3(0.299, 0.587, 0.114));
+        refractedColor = clamp(mix(vec3(luma), refractedColor, u_saturation), 0.0, 1.0);
 
         float ndotv = clamp(N.z, 0.0, 1.0);
         float fresnel = pow(1.0 - ndotv, 2.8);
@@ -1446,9 +1625,13 @@
         float directionalRim = max(dot(normalize(vec3(N.xy, 0.001)), vec3(lightXY, 0.0)), 0.0) * fresnel;
 
         vec3 glassSurface = refractedColor * mix(1.0, 1.02, hDome);
-        glassSurface += vec3(1.0, 0.995, 0.985) * (fresnel * 0.28 + directionalRim * 0.42 + spec) * (u_lightIntensity * 1.4);
+        glassSurface = mix(glassSurface, u_tintColor, u_tintOpacity);
+        glassSurface += vec3(1.0, 0.995, 0.985) * (
+          fresnel * (0.18 + u_edgeGlow * 0.75) +
+          (directionalRim * 0.42 + spec) * (u_lightIntensity * 1.4)
+        );
 
-        vec3 finalColor = mix(bgWithShadow, clamp(glassSurface, 0.0, 1.0), lensAlpha);
+        vec3 finalColor = mix(bgWithShadow, clamp(glassSurface, 0.0, 1.0), lensAlpha * u_glassOpacity);
         gl_FragColor = vec4(finalColor, 1.0);
       }
     `;
@@ -1612,6 +1795,7 @@
       const texelY = 1.0 / h;
       const maxDistPx = 110.0;
       const glassRect = getNormalizedGlassRect();
+      const glassRotRad = (state.glassRotation || 0) * Math.PI / 180;
 
       gl.viewport(0, 0, w, h);
 
@@ -1621,6 +1805,8 @@
       gl.bindTexture(gl.TEXTURE_2D, texMask);
       gl.uniform1i(gl.getUniformLocation(progSeed, 'u_maskTex'), 0);
       gl.uniform4f(gl.getUniformLocation(progSeed, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.uniform2f(gl.getUniformLocation(progSeed, 'u_canvasSize'), state.width, state.height);
+      gl.uniform1f(gl.getUniformLocation(progSeed, 'u_glassRotation'), glassRotRad);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
       bindFullscreenQuad(progStep);
@@ -1655,6 +1841,8 @@
       gl.bindTexture(gl.TEXTURE_2D, texMask);
       gl.uniform1i(gl.getUniformLocation(progSdf, 'u_maskTex'), 1);
       gl.uniform4f(gl.getUniformLocation(progSdf, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.uniform2f(gl.getUniformLocation(progSdf, 'u_canvasSize'), state.width, state.height);
+      gl.uniform1f(gl.getUniformLocation(progSdf, 'u_glassRotation'), glassRotRad);
       gl.uniform2f(gl.getUniformLocation(progSdf, 'u_texelSize'), texelX, texelY);
       gl.uniform1f(gl.getUniformLocation(progSdf, 'u_maxDistPx'), maxDistPx);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1817,6 +2005,35 @@
       document.getElementById('timeCurrentDisplay').textContent = formatTime(state.currentTime);
     }
 
+    let hasValidVideoTex = false;
+    let pendingVideoSeekTime = null;
+
+    bgVideo.addEventListener('seeked', () => {
+      if (pendingVideoSeekTime !== null && !state.isRendering) {
+        const nextT = pendingVideoSeekTime;
+        pendingVideoSeekTime = null;
+        try {
+          if (typeof bgVideo.fastSeek === 'function' && isScrubbingTimeline) {
+            bgVideo.fastSeek(nextT);
+          } else {
+            bgVideo.currentTime = nextT;
+          }
+        } catch (e) {}
+      }
+    });
+
+    function hexToRgbNorm(hex) {
+      const clean = (hex || '#ffffff').replace('#', '');
+      const num = parseInt(clean.length === 3
+        ? clean.split('').map((c) => c + c).join('')
+        : clean, 16) || 0xffffff;
+      return [
+        ((num >> 16) & 255) / 255,
+        ((num >> 8) & 255) / 255,
+        (num & 255) / 255
+      ];
+    }
+
     function syncMediaToTimelineTime(timelineSec, exactSeek = false) {
       if (state.bgType === 'video' && isFinite(bgVideo.duration) && bgVideo.duration > 0) {
         const bgActive = isTrackVisibleAtTime(state.bgTrack, timelineSec);
@@ -1837,7 +2054,9 @@
             if (!bgVideo.paused) {
               bgVideo.pause();
             }
-            if (!bgVideo.seeking && (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.015)) {
+            if (bgVideo.seeking) {
+              if (exactSeek) pendingVideoSeekTime = localVideoTime;
+            } else if (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.015) {
               try {
                 if (typeof bgVideo.fastSeek === 'function' && !exactSeek) {
                   bgVideo.fastSeek(localVideoTime);
@@ -1848,10 +2067,21 @@
             }
           } else {
             localVideoTime = elapsed % vDur;
-            if (!bgVideo.seeking && (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.14)) {
-              try { bgVideo.currentTime = localVideoTime; } catch (e) {}
+            if (isScrubbingTimeline && !bgVideo.paused) {
+              bgVideo.pause();
             }
-            if (state.isPlaying && !state.isRendering && bgVideo.paused) {
+            if (bgVideo.seeking) {
+              if (exactSeek) pendingVideoSeekTime = localVideoTime;
+            } else if (exactSeek || Math.abs(bgVideo.currentTime - localVideoTime) > 0.14) {
+              try {
+                if (typeof bgVideo.fastSeek === 'function' && isScrubbingTimeline) {
+                  bgVideo.fastSeek(localVideoTime);
+                } else {
+                  bgVideo.currentTime = localVideoTime;
+                }
+              } catch (e) {}
+            }
+            if (state.isPlaying && !isScrubbingTimeline && !state.isRendering && bgVideo.paused) {
               bgVideo.play().catch(() => {});
             }
           }
@@ -1919,10 +2149,17 @@
       gl.bindTexture(gl.TEXTURE_2D, texBg);
 
       const bgVisible = isTrackVisibleAtTime(state.bgTrack, state.currentTime);
-      if (bgVisible && state.bgType === 'video' && bgVideo.readyState >= 2) {
-        try {
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgVideo);
-        } catch (err) {
+      if (bgVisible && state.bgType === 'video') {
+        if (bgVideo.readyState >= 2) {
+          try {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgVideo);
+            hasValidVideoTex = true;
+          } catch (err) {
+            if (!hasValidVideoTex) {
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gridBgCanvas);
+            }
+          }
+        } else if (!hasValidVideoTex) {
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gridBgCanvas);
         }
       } else if (bgVisible && state.bgType === 'image' && customBgImage) {
@@ -1958,9 +2195,17 @@
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_thickness'), state.thickness);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_ior'), state.ior);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_dispersion'), state.dispersion);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_frostBlur'), state.frostBlur);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_saturation'), state.saturation);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightAngle'), state.lightAngle);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightIntensity'), state.lightIntensity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_edgeGlow'), state.edgeGlow);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_shadowIntensity'), state.shadowIntensity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_glassOpacity'), state.glassOpacity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_glassRotation'), (state.glassRotation || 0) * Math.PI / 180);
+      const tintRgb = hexToRgbNorm(state.tintColor);
+      gl.uniform3f(gl.getUniformLocation(progMain, 'u_tintColor'), tintRgb[0], tintRgb[1], tintRgb[2]);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_tintOpacity'), state.tintOpacity);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_viewMode'), state.viewMode);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -2264,9 +2509,22 @@
         const nextDur = Math.max(0.2, Math.min(maxDur, timelineTrackDrag.origDur + deltaSec));
         trackObj.duration = Math.round(nextDur * 10) / 10;
       }
+      trackObj.userTrimmed = true;
 
       syncTimelineTrackBarsUI();
       syncMediaToTimelineTime(state.currentTime, true);
+    }
+
+    function finishTimelineInteraction() {
+      const wasScrubbing = isScrubbingTimeline;
+      isScrubbingTimeline = false;
+      timelineTrackDrag = null;
+      if (wasScrubbing) {
+        syncMediaToTimelineTime(state.currentTime, true);
+        if (state.isPlaying && state.bgType === 'video' && !state.videoPingPong && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
+          bgVideo.play().catch(() => {});
+        }
+      }
     }
 
     timelineContainer.addEventListener('mousedown', (e) => {
@@ -2280,10 +2538,7 @@
         scrubFromClientX(e.clientX);
       }
     });
-    window.addEventListener('mouseup', () => {
-      isScrubbingTimeline = false;
-      timelineTrackDrag = null;
-    });
+    window.addEventListener('mouseup', finishTimelineInteraction);
 
     timelineContainer.addEventListener('touchstart', (e) => {
       if (e.touches.length > 0) {
@@ -2298,10 +2553,7 @@
         scrubFromClientX(e.touches[0].clientX);
       }
     }, { passive: true });
-    window.addEventListener('touchend', () => {
-      isScrubbingTimeline = false;
-      timelineTrackDrag = null;
-    });
+    window.addEventListener('touchend', finishTimelineInteraction);
 
     const timelineDurationInput = document.getElementById('timelineDurationInput');
     timelineDurationInput.addEventListener('focus', pushUndoSnapshot);
@@ -2321,6 +2573,7 @@
       const val = Math.max(0, Math.min(state.duration - 0.2, Number(e.target.value) || 0));
       trackObj.start = Math.round(val * 10) / 10;
       trackObj.duration = Math.min(trackObj.duration, Math.round((state.duration - trackObj.start) * 10) / 10);
+      trackObj.userTrimmed = true;
       syncTimelineTrackBarsUI();
       syncMediaToTimelineTime(state.currentTime, true);
     });
@@ -2331,14 +2584,15 @@
       const maxDur = Math.max(0.2, state.duration - trackObj.start);
       const val = Math.max(0.2, Math.min(maxDur, Number(e.target.value) || maxDur));
       trackObj.duration = Math.round(val * 10) / 10;
+      trackObj.userTrimmed = true;
       syncTimelineTrackBarsUI();
       syncMediaToTimelineTime(state.currentTime, true);
     });
 
     document.getElementById('btnResetTracksTiming').addEventListener('click', () => {
       pushUndoSnapshot();
-      state.glassTrack = { start: 0.0, duration: state.duration };
-      state.bgTrack = { start: 0.0, duration: state.duration };
+      state.glassTrack = { start: 0.0, duration: state.duration, userTrimmed: false };
+      state.bgTrack = { start: 0.0, duration: state.duration, userTrimmed: false };
       syncTimelineTrackBarsUI();
       syncMediaToTimelineTime(state.currentTime, true);
     });
@@ -2370,14 +2624,17 @@
       seekTimelineToTime(0);
     });
 
-    document.getElementById('btnPlayPause').addEventListener('click', () => {
+    function togglePlayPause() {
+      if (state.isRendering) return;
       state.isPlaying = !state.isPlaying;
       const iconPause = document.getElementById('iconPause');
       const iconPlay = document.getElementById('iconPlay');
       const txt = document.getElementById('txtPlayPause');
 
       if (state.isPlaying) {
-        if (state.bgType === 'video') bgVideo.play().catch(() => {});
+        if (state.bgType === 'video' && !state.videoPingPong && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
+          bgVideo.play().catch(() => {});
+        }
         if (window.__dotLottieInstance && typeof window.__dotLottieInstance.play === 'function') {
           try { window.__dotLottieInstance.play(); } catch (e) {}
         }
@@ -2399,7 +2656,9 @@
         iconPlay.classList.remove('hidden');
         txt.textContent = 'پخش';
       }
-    });
+    }
+
+    document.getElementById('btnPlayPause').addEventListener('click', togglePlayPause);
 
     // آپلود فایل‌های انیمیشن و پس‌زمینه (سازگار کامل با حالت آنلاین و آفلاین file://)
     function handleAnimationFile(file) {
@@ -2454,6 +2713,7 @@
         img.src = activeBgObjectUrl;
       } else {
         bgVideo.pause();
+        hasValidVideoTex = false;
         bgVideo.removeAttribute('crossorigin');
         bgVideo.src = activeBgObjectUrl;
         bgVideo.muted = state.isMuted;
@@ -2468,7 +2728,7 @@
           if (isFinite(bgVideo.duration) && bgVideo.duration > 0) {
             const vidDur = Math.min(600, Math.round(bgVideo.duration * 10) / 10);
             const effectiveBgDur = state.videoPingPong ? Math.min(600, Math.round(vidDur * 2 * 10) / 10) : vidDur;
-            state.bgTrack = { start: 0.0, duration: effectiveBgDur };
+            state.bgTrack = { start: 0.0, duration: effectiveBgDur, userTrimmed: false };
             autoAdjustTimelineToLongestObject();
           }
 
@@ -2519,11 +2779,12 @@
 
     function resetBackgroundToGrid() {
       state.bgType = 'grid';
+      hasValidVideoTex = false;
       activeBgFile = null;
       customBgImage = null;
       bgVideo.pause();
       bgVideo.removeAttribute('src');
-      state.bgTrack = { start: 0.0, duration: Math.max(10.0, state.glassTrack.duration) };
+      state.bgTrack = { start: 0.0, duration: Math.max(10.0, state.glassTrack.duration), userTrimmed: false };
       autoAdjustTimelineToLongestObject();
       renderCreamGridBackground(state.width, state.height);
       fitBgLayerToCanvas(state.width, state.height);
@@ -2559,11 +2820,22 @@
     document.getElementById('btnUndo').addEventListener('click', performUndo);
 
     window.addEventListener('keydown', (e) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      const inputType = (document.activeElement?.type || '').toLowerCase();
+      const isTextTyping = (tag === 'input' && inputType !== 'range' && inputType !== 'checkbox' && inputType !== 'color') || tag === 'textarea' || tag === 'select';
+
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
-        const tag = (document.activeElement?.tagName || '').toLowerCase();
-        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (isTextTyping) return;
         e.preventDefault();
         performUndo();
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === ' ') {
+        if (isTextTyping) return;
+        if (exportModal && !exportModal.classList.contains('hidden')) return;
+        e.preventDefault();
+        togglePlayPause();
       }
     });
 
@@ -2651,20 +2923,37 @@
     const ctrlThickness = document.getElementById('ctrlThickness');
     const ctrlIor = document.getElementById('ctrlIor');
     const ctrlDispersion = document.getElementById('ctrlDispersion');
+    const ctrlFrostBlur = document.getElementById('ctrlFrostBlur');
+    const ctrlSaturation = document.getElementById('ctrlSaturation');
     const ctrlLightAngle = document.getElementById('ctrlLightAngle');
     const ctrlLightIntensity = document.getElementById('ctrlLightIntensity');
+    const ctrlEdgeGlow = document.getElementById('ctrlEdgeGlow');
     const ctrlShadow = document.getElementById('ctrlShadow');
+    const ctrlGlassOpacity = document.getElementById('ctrlGlassOpacity');
+    const ctrlGlassRotation = document.getElementById('ctrlGlassRotation');
+    const ctrlTintColor = document.getElementById('ctrlTintColor');
+    const ctrlTintOpacity = document.getElementById('ctrlTintOpacity');
 
     function syncPhysicsLabels() {
       document.getElementById('valThickness').textContent = `${Math.round(state.thickness * 100)}%`;
       document.getElementById('valIor').textContent = state.ior.toFixed(2);
       document.getElementById('valDispersion').textContent = `${Math.round(state.dispersion * 100)}%`;
+      document.getElementById('valFrostBlur').textContent = `${Math.round(state.frostBlur * 100)}%`;
+      document.getElementById('valSaturation').textContent = `${Math.round(state.saturation * 100)}%`;
       document.getElementById('valLightAngle').textContent = `${Math.round(state.lightAngle)}°`;
       document.getElementById('valLightIntensity').textContent = `${Math.round(state.lightIntensity * 100)}%`;
+      document.getElementById('valEdgeGlow').textContent = `${Math.round(state.edgeGlow * 100)}%`;
       document.getElementById('valShadow').textContent = `${Math.round(state.shadowIntensity * 100)}%`;
+      document.getElementById('valGlassOpacity').textContent = `${Math.round(state.glassOpacity * 100)}%`;
+      document.getElementById('valGlassRotation').textContent = `${Math.round(state.glassRotation)}°`;
+      document.getElementById('valTintOpacity').textContent = `${Math.round(state.tintOpacity * 100)}%`;
     }
 
-    [ctrlThickness, ctrlIor, ctrlDispersion, ctrlLightAngle, ctrlLightIntensity, ctrlShadow].forEach((slider) => {
+    [
+      ctrlThickness, ctrlIor, ctrlDispersion, ctrlFrostBlur, ctrlSaturation,
+      ctrlLightAngle, ctrlLightIntensity, ctrlEdgeGlow, ctrlShadow,
+      ctrlGlassOpacity, ctrlGlassRotation, ctrlTintColor, ctrlTintOpacity
+    ].forEach((slider) => {
       slider.addEventListener('mousedown', pushUndoSnapshot);
       slider.addEventListener('touchstart', pushUndoSnapshot, { passive: true });
     });
@@ -2672,9 +2961,16 @@
     ctrlThickness.addEventListener('input', (e) => { state.thickness = Number(e.target.value) / 100; syncPhysicsLabels(); });
     ctrlIor.addEventListener('input', (e) => { state.ior = Number(e.target.value) / 100; syncPhysicsLabels(); });
     ctrlDispersion.addEventListener('input', (e) => { state.dispersion = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlFrostBlur.addEventListener('input', (e) => { state.frostBlur = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlSaturation.addEventListener('input', (e) => { state.saturation = Number(e.target.value) / 100; syncPhysicsLabels(); });
     ctrlLightAngle.addEventListener('input', (e) => { state.lightAngle = Number(e.target.value); syncPhysicsLabels(); });
     ctrlLightIntensity.addEventListener('input', (e) => { state.lightIntensity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlEdgeGlow.addEventListener('input', (e) => { state.edgeGlow = Number(e.target.value) / 100; syncPhysicsLabels(); });
     ctrlShadow.addEventListener('input', (e) => { state.shadowIntensity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlGlassOpacity.addEventListener('input', (e) => { state.glassOpacity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlGlassRotation.addEventListener('input', (e) => { state.glassRotation = Number(e.target.value); syncPhysicsLabels(); });
+    ctrlTintColor.addEventListener('input', (e) => { state.tintColor = e.target.value || '#ffffff'; syncPhysicsLabels(); });
+    ctrlTintOpacity.addEventListener('input', (e) => { state.tintOpacity = Number(e.target.value) / 100; syncPhysicsLabels(); });
 
     document.getElementById('btnToggleRawMask').addEventListener('click', () => {
       state.viewMode = (state.viewMode + 1) % 3;
@@ -2729,6 +3025,47 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
+    function seekVideoToExactTime(videoEl, targetSec, timeoutMs = 2500) {
+      return new Promise((resolve) => {
+        if (!videoEl || !isFinite(videoEl.duration)) {
+          resolve();
+          return;
+        }
+        const clamped = Math.max(0, Math.min(Math.max(0, videoEl.duration - 0.005), targetSec));
+        if (videoEl.readyState >= 2 && !videoEl.seeking && Math.abs(videoEl.currentTime - clamped) <= 0.008) {
+          resolve();
+          return;
+        }
+
+        let done = false;
+        let timer = null;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          videoEl.removeEventListener('seeked', onSeeked);
+          videoEl.removeEventListener('canplay', onSeeked);
+          resolve();
+        };
+
+        const onSeeked = () => {
+          if (videoEl.readyState >= 2) {
+            requestAnimationFrame(finish);
+          }
+        };
+
+        videoEl.addEventListener('seeked', onSeeked);
+        videoEl.addEventListener('canplay', onSeeked);
+        timer = setTimeout(finish, timeoutMs);
+
+        try {
+          videoEl.currentTime = clamped;
+        } catch (e) {
+          finish();
+        }
+      });
+    }
+
     async function exportMP4Video() {
       if (typeof VideoEncoder === 'undefined' || typeof window.Mp4Muxer === 'undefined') {
         showToast('مرورگر از ساخت MP4 پشتیبانی نمی‌کند.', 'error');
@@ -2758,26 +3095,15 @@
 
       if (state.bgType === 'video') {
         bgVideo.pause();
-        try { bgVideo.currentTime = 0; } catch (e) {}
-        await new Promise((resolve) => {
-          if (bgVideo.readyState >= 2 && Math.abs(bgVideo.currentTime) < 0.05) {
-            resolve();
-            return;
-          }
-          const onSeeked = () => {
-            bgVideo.removeEventListener('seeked', onSeeked);
-            resolve();
-          };
-          bgVideo.addEventListener('seeked', onSeeked);
-          setTimeout(() => {
-            bgVideo.removeEventListener('seeked', onSeeked);
-            resolve();
-          }, 350);
-        });
+        await seekVideoToExactTime(bgVideo, 0, 2500);
       }
 
-      syncMediaToTimelineTime(0, true);
-      await new Promise((res) => setTimeout(res, 60));
+      if (state.animType === 'svg') {
+        await rasterizeLiveSvgToMask(0, true);
+      } else if (state.animType === 'lottie') {
+        seekLottieToLocalTime(0);
+      }
+      await new Promise((res) => setTimeout(res, 40));
 
       exportStatusText.textContent = 'در حال ساخت MP4...';
 
@@ -2928,31 +3254,20 @@
             targetVidSec = elapsed % vDur;
           }
 
-          if (Math.abs(bgVideo.currentTime - targetVidSec) > (0.4 / fps)) {
-            await new Promise((resolve) => {
-              const onSeeked = () => {
-                bgVideo.removeEventListener('seeked', onSeeked);
-                resolve();
-              };
-              bgVideo.addEventListener('seeked', onSeeked);
-              try { bgVideo.currentTime = targetVidSec; } catch (e) { resolve(); }
-              setTimeout(() => {
-                bgVideo.removeEventListener('seeked', onSeeked);
-                resolve();
-              }, 120);
-            });
+          if (Math.abs(bgVideo.currentTime - targetVidSec) > (0.3 / fps) || bgVideo.readyState < 2) {
+            await seekVideoToExactTime(bgVideo, targetVidSec, 2500);
           }
         }
 
         const glassLocalTime = Math.max(0, exactTimelineSec - state.glassTrack.start);
         if (state.animType === 'svg') {
-          rasterizeLiveSvgToMask(glassLocalTime, true);
-          await new Promise((res) => setTimeout(res, 16));
+          await rasterizeLiveSvgToMask(glassLocalTime, true);
         } else if (state.animType === 'lottie') {
           seekLottieToLocalTime(glassLocalTime);
         }
 
         renderScene(performance.now());
+        if (gl) gl.flush();
 
         const timestamp = Math.round((i / fps) * 1_000_000);
         const frameDuration = Math.round((1 / fps) * 1_000_000);
