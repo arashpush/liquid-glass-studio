@@ -22,7 +22,7 @@ Turn any animated **SVG**, **Lottie (`.json` / `.lottie`)**, or shape mask into 
   - Import custom **background videos** or **images** with **Seamless Crossfade Loop** (connects end of video smoothly to the start for both video & audio), **Ping-Pong** playback, and GPU **Background FX** (B&W, Cinematic, Vintage, Cool, Invert, Blur, Brightness, Contrast, Saturation, Vignette).
 - **Figma-Style Canvas & Multi-Track Timeline**
   - Direct on-canvas drag, resize handles, aspect-ratio locking, and center-snap guides for Glass, Overlay Image, and Background layers.
-  - Glass layer **Fade-In / Fade-Out** transitions, live timeline scrubbing preview, `Space` play/pause shortcut, draggable/trimmable layer bars, and `Ctrl+Z` / `Cmd+Z` undo history.
+  - Glass layer **Fade-In / Fade-Out** transitions, expandable **SVG & Lottie Keyframes** (double-click Glass Layer to drag keyframes and choose **Linear, Quick, Ease-In, Ease-Out, Ease-In-Out, Smooth, Spring, Bounce, Step** easing curves), live timeline scrubbing preview, `Space` play/pause shortcut, draggable/trimmable layer bars, and `Ctrl+Z` / `Cmd+Z` undo history.
 - **Hardware-Accelerated MP4 Export**
   - Frame-accurate offline rendering via the browser's **WebCodecs API** (`VideoEncoder` + `AudioEncoder`) and `mp4-muxer`.
   - Exports crisp H.264 `.mp4` videos at **30 or 60 FPS** (up to 30 Mbps) with synchronized AAC audio.

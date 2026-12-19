@@ -342,11 +342,48 @@
 
           <div id="timelineTracksArea" class="space-y-1.5 relative">
             <div class="h-6 rounded-md bg-white/[0.02] relative overflow-hidden">
-              <div id="glassTrackBar" data-track="glass" class="absolute top-0 bottom-0 rounded-md bg-sky-500/20 border border-sky-400/60 flex items-center justify-between px-2 text-[10px] text-sky-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
+              <div id="glassTrackBar" data-track="glass" title="برای نمایش و ویرایش کی‌فریم‌ها دابل‌کلیک کنید" class="absolute top-0 bottom-0 rounded-md bg-sky-500/20 border border-sky-400/60 flex items-center justify-between px-2 text-[10px] text-sky-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
                 <div data-trim="left" data-track="glass" class="w-2 h-full -ml-1.5 cursor-ew-resize"></div>
-                <span class="truncate pointer-events-none">Glass Layer</span>
+                <span class="truncate pointer-events-none flex items-center gap-1.5">
+                  <span>Glass Layer</span>
+                  <span id="glassKfBadge" class="text-[9px] text-sky-300/80 bg-sky-400/15 px-1 rounded">◆ کی‌فریم</span>
+                </span>
                 <span id="glassTrackTimeTag" class="font-mono text-[9px] opacity-80 pointer-events-none">0.0s - 10.0s</span>
                 <div data-trim="right" data-track="glass" class="w-2 h-full -mr-1.5 cursor-ew-resize"></div>
+              </div>
+            </div>
+
+            <!-- پنل بازشونده کی‌فریم‌ها و ترنزیشن‌ها (با دابل‌کلیک روی لایه شیشه) -->
+            <div id="glassKeyframesPanel" class="hidden rounded-lg bg-[#0b0d12] border border-sky-500/25 p-2 space-y-2">
+              <div class="h-6 rounded bg-white/[0.02] border border-white/[0.05] relative overflow-visible">
+                <div id="glassKeyframesTrackSpan" class="absolute top-0 bottom-0" style="left: 0%; width: 100%;"></div>
+              </div>
+              <div id="keyframeEasingBar" dir="rtl" class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-0.5">
+                <div class="flex items-center gap-2">
+                  <span id="selectedKfLabel" class="text-sky-300 font-medium">کی‌فریم ۱ (0.00s)</span>
+                  <select id="ctrlKeyframeEasing" class="bg-white/[0.06] border border-white/10 rounded-md px-2 py-1 text-[11px] text-white focus:outline-none">
+                    <option value="linear">Linear (یکنواخت)</option>
+                    <option value="quick">Quick (سریع و تیز)</option>
+                    <option value="easeIn">Ease-In (شروع نرم)</option>
+                    <option value="easeOut">Ease-Out (پایان نرم)</option>
+                    <option value="easeInOut">Ease-In-Out (نرم دوطرفه)</option>
+                    <option value="smooth">Smooth / Expo (کشیده)</option>
+                    <option value="spring">Spring (فنری)</option>
+                    <option value="bounce">Bounce (ارتجاعی)</option>
+                    <option value="step">Step (پله‌ای)</option>
+                  </select>
+                  <button type="button" id="btnApplyEasingAll" class="px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/30 transition text-[10px]">
+                    اعمال به همه
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="btnResetKeyframes" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 transition text-[10px]">
+                    ریست کی‌فریم‌ها
+                  </button>
+                  <button type="button" id="btnCloseKeyframes" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white transition text-[10px]">
+                    بستن
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -704,6 +741,15 @@
       duration: 10.0,
       glassTrack: { start: 0.0, duration: 10.0, userTrimmed: false },
       bgTrack: { start: 0.0, duration: 10.0, userTrimmed: false },
+      animNativeDur: 10.0,
+      animNativeKeyframes: [0.0, 5.0, 10.0],
+      animKeyframes: [
+        { id: 0, nativeTime: 0.0, time: 0.0, easing: 'linear' },
+        { id: 1, nativeTime: 5.0, time: 5.0, easing: 'linear' },
+        { id: 2, nativeTime: 10.0, time: 10.0, easing: 'linear' }
+      ],
+      selectedKeyframeIndex: 0,
+      keyframesExpanded: false,
       activeTimelineTrack: 'glass',
       isMuted: false,
       volume: 1.0,
@@ -752,6 +798,10 @@
         duration: state.duration,
         glassTrack: { ...state.glassTrack },
         bgTrack: { ...state.bgTrack },
+        animNativeDur: state.animNativeDur,
+        animNativeKeyframes: [...state.animNativeKeyframes],
+        animKeyframes: state.animKeyframes.map((k) => ({ ...k })),
+        selectedKeyframeIndex: state.selectedKeyframeIndex,
         videoPingPong: state.videoPingPong,
         videoSeamlessLoop: state.videoSeamlessLoop,
         loopCrossfade: state.loopCrossfade
@@ -809,6 +859,12 @@
       state.duration = snap.duration;
       state.glassTrack = { ...snap.glassTrack };
       state.bgTrack = { ...snap.bgTrack };
+      if (Array.isArray(snap.animKeyframes)) {
+        state.animNativeDur = snap.animNativeDur ?? 10.0;
+        state.animNativeKeyframes = [...(snap.animNativeKeyframes || [0, 5, 10])];
+        state.animKeyframes = snap.animKeyframes.map((k) => ({ ...k }));
+        state.selectedKeyframeIndex = snap.selectedKeyframeIndex ?? 0;
+      }
       state.videoPingPong = Boolean(snap.videoPingPong);
       state.videoSeamlessLoop = Boolean(snap.videoSeamlessLoop);
       state.loopCrossfade = snap.loopCrossfade ?? 1.0;
@@ -975,6 +1031,293 @@
       const dInp = document.getElementById('trackDurInput');
       if (sInp && document.activeElement !== sInp) sInp.value = activeTrack.start.toFixed(1);
       if (dInp && document.activeElement !== dInp) dInp.value = activeTrack.duration.toFixed(1);
+
+      rescaleKeyframesToGlassDuration(gDur);
+      const kfSpan = document.getElementById('glassKeyframesTrackSpan');
+      if (kfSpan) {
+        kfSpan.style.left = `${(gStart / total) * 100}%`;
+        kfSpan.style.width = `${(gDur / total) * 100}%`;
+      }
+      if (state.keyframesExpanded) {
+        renderKeyframesUI();
+      }
+    }
+
+    function applyEasing(u, type) {
+      const t = Math.max(0, Math.min(1, u));
+      switch (type) {
+        case 'easeIn':
+          return t * t * t;
+        case 'easeOut':
+          return 1 - Math.pow(1 - t, 3);
+        case 'easeInOut':
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        case 'quick':
+          return 1 - Math.pow(1 - t, 4.5);
+        case 'smooth':
+          if (t === 0) return 0;
+          if (t === 1) return 1;
+          return t < 0.5
+            ? Math.pow(2, 20 * t - 10) / 2
+            : (2 - Math.pow(2, -20 * t + 10)) / 2;
+        case 'spring': {
+          if (t === 0 || t === 1) return t;
+          const c4 = (2 * Math.PI) / 3;
+          return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * c4) + 1;
+        }
+        case 'bounce': {
+          const n1 = 7.5625;
+          const d1 = 2.75;
+          let x = t;
+          if (x < 1 / d1) return n1 * x * x;
+          if (x < 2 / d1) { x -= 1.5 / d1; return n1 * x * x + 0.75; }
+          if (x < 2.5 / d1) { x -= 2.25 / d1; return n1 * x * x + 0.9375; }
+          x -= 2.625 / d1;
+          return n1 * x * x + 0.984375;
+        }
+        case 'step':
+          return t >= 0.999 ? 1 : 0;
+        case 'linear':
+        default:
+          return t;
+      }
+    }
+
+    function getRemappedAnimTime(glassLocalTime) {
+      const kfs = state.animKeyframes;
+      if (!kfs || kfs.length < 2) return Math.max(0, glassLocalTime);
+      const t = Math.max(0, glassLocalTime);
+      if (t <= kfs[0].time) return kfs[0].nativeTime;
+      const last = kfs[kfs.length - 1];
+      if (t >= last.time) return last.nativeTime;
+
+      for (let i = 0; i < kfs.length - 1; i++) {
+        const a = kfs[i];
+        const b = kfs[i + 1];
+        if (t >= a.time && t <= b.time) {
+          const span = Math.max(0.0001, b.time - a.time);
+          const u = (t - a.time) / span;
+          const eased = applyEasing(u, a.easing || 'linear');
+          const mapped = a.nativeTime + eased * (b.nativeTime - a.nativeTime);
+          return Math.max(0, Math.min(state.animNativeDur || 9999, mapped));
+        }
+      }
+      return t;
+    }
+
+    let _lastGlassKfDur = state.glassTrack.duration;
+    function rescaleKeyframesToGlassDuration(newDur) {
+      const prev = _lastGlassKfDur;
+      if (!prev || Math.abs(newDur - prev) < 0.001) return;
+      if (state.animKeyframes && state.animKeyframes.length >= 2) {
+        const ratio = newDur / Math.max(0.1, prev);
+        for (let i = 0; i < state.animKeyframes.length; i++) {
+          state.animKeyframes[i].time = Math.round(state.animKeyframes[i].time * ratio * 100) / 100;
+        }
+        state.animKeyframes[0].time = 0;
+        state.animKeyframes[state.animKeyframes.length - 1].time = Math.round(newDur * 100) / 100;
+      }
+      _lastGlassKfDur = newDur;
+    }
+
+    function resetKeyframesFromNative(nativeTimes, nativeDur) {
+      const cleanDur = Math.max(0.2, Number(nativeDur) || 10.0);
+      const sorted = Array.from(new Set([0, ...nativeTimes, cleanDur]))
+        .map((v) => Math.max(0, Math.min(cleanDur, Number(v) || 0)))
+        .sort((a, b) => a - b);
+
+      const deduped = [];
+      for (let i = 0; i < sorted.length; i++) {
+        if (deduped.length === 0 || (sorted[i] - deduped[deduped.length - 1]) >= 0.06 || i === sorted.length - 1) {
+          deduped.push(sorted[i]);
+        }
+      }
+      if (deduped.length < 2) {
+        deduped.splice(0, deduped.length, 0, cleanDur * 0.5, cleanDur);
+      } else if (deduped.length > 20) {
+        const sampled = [deduped[0]];
+        const step = (deduped.length - 1) / 18;
+        for (let i = 1; i < 18; i++) sampled.push(deduped[Math.round(i * step)]);
+        sampled.push(deduped[deduped.length - 1]);
+        deduped.splice(0, deduped.length, ...sampled);
+      }
+
+      state.animNativeDur = cleanDur;
+      state.animNativeKeyframes = deduped;
+      const gDur = Math.max(0.2, state.glassTrack.duration);
+      _lastGlassKfDur = gDur;
+      const scale = gDur / cleanDur;
+      state.animKeyframes = deduped.map((nt, idx) => ({
+        id: idx,
+        nativeTime: Math.round(nt * 100) / 100,
+        time: Math.round(nt * scale * 100) / 100,
+        easing: 'linear'
+      }));
+      state.selectedKeyframeIndex = 0;
+      const badge = document.getElementById('glassKfBadge');
+      if (badge) badge.textContent = `◆ ${state.animKeyframes.length} کی‌فریم`;
+      if (state.keyframesExpanded) renderKeyframesUI();
+    }
+
+    function extractSvgKeyframes(svgEl, nativeDur) {
+      const times = [0, nativeDur];
+      const smilNodes = svgEl.querySelectorAll('animate, animateTransform, animateMotion, set');
+      smilNodes.forEach((node) => {
+        const durAttr = (node.getAttribute('dur') || '').trim();
+        const beginAttr = (node.getAttribute('begin') || '0').trim();
+        let durSec = durAttr.endsWith('ms') ? parseFloat(durAttr) / 1000 : parseFloat(durAttr);
+        let beginSec = beginAttr.endsWith('ms') ? parseFloat(beginAttr) / 1000 : parseFloat(beginAttr);
+        if (!isFinite(beginSec)) beginSec = 0;
+        if (isFinite(durSec) && durSec > 0) {
+          times.push(beginSec, beginSec + durSec);
+          const kt = (node.getAttribute('keyTimes') || '').trim();
+          if (kt) {
+            kt.split(/[;\s]+/).forEach((p) => {
+              const frac = parseFloat(p);
+              if (isFinite(frac) && frac >= 0 && frac <= 1) {
+                times.push(beginSec + frac * durSec);
+              }
+            });
+          }
+        }
+      });
+
+      const pctSet = new Set();
+      const styleText = Array.from(svgEl.querySelectorAll('style')).map((s) => s.textContent || '').join('\n');
+      const pctMatches = styleText.matchAll(/(\d+(?:\.\d+)?)%/g);
+      for (const m of pctMatches) {
+        const pct = parseFloat(m[1]);
+        if (isFinite(pct) && pct >= 0 && pct <= 100) pctSet.add(pct / 100);
+      }
+      if (styleText.includes('from')) pctSet.add(0);
+      if (styleText.includes('to')) pctSet.add(1);
+
+      if (typeof svgEl.getAnimations === 'function') {
+        try {
+          const anims = svgEl.getAnimations({ subtree: true });
+          anims.forEach((anim) => {
+            const timing = anim.effect?.getComputedTiming?.();
+            if (timing) {
+              const delaySec = (Number(timing.delay) || 0) / 1000;
+              const iterDurSec = (Number(timing.duration) || 0) / 1000;
+              if (iterDurSec > 0) {
+                if (pctSet.size > 0) {
+                  pctSet.forEach((frac) => times.push(delaySec + frac * iterDurSec));
+                } else {
+                  times.push(delaySec, delaySec + iterDurSec * 0.5, delaySec + iterDurSec);
+                }
+              }
+            }
+          });
+        } catch (e) {}
+      }
+
+      if (times.length <= 2) {
+        times.push(nativeDur * 0.5);
+      }
+      resetKeyframesFromNative(times, nativeDur);
+    }
+
+    function extractLottieKeyframes(animData, nativeDur, ip = 0, fr = 30) {
+      const times = [0, nativeDur];
+      const safeFr = Math.max(1, fr || 30);
+
+      function scanProp(obj) {
+        if (!obj || typeof obj !== 'object') return;
+        if (Array.isArray(obj)) {
+          for (let i = 0; i < obj.length; i++) scanProp(obj[i]);
+          return;
+        }
+        if (obj.a === 1 && Array.isArray(obj.k)) {
+          for (let i = 0; i < obj.k.length; i++) {
+            const kf = obj.k[i];
+            if (kf && typeof kf.t === 'number') {
+              times.push(Math.max(0, (kf.t - ip) / safeFr));
+            }
+          }
+        }
+        for (const key in obj) {
+          if (Object.prototype.hasOwnProperty.call(obj, key) && typeof obj[key] === 'object') {
+            scanProp(obj[key]);
+          }
+        }
+      }
+
+      if (animData) {
+        scanProp(animData.layers);
+        scanProp(animData.assets);
+      }
+      if (times.length <= 2) {
+        times.push(nativeDur * 0.5);
+      }
+      resetKeyframesFromNative(times, nativeDur);
+    }
+
+    function syncSelectedKeyframeUI() {
+      const kfs = state.animKeyframes;
+      if (!kfs || kfs.length === 0) return;
+      const idx = Math.max(0, Math.min(kfs.length - 1, state.selectedKeyframeIndex));
+      state.selectedKeyframeIndex = idx;
+      const kf = kfs[idx];
+      const lbl = document.getElementById('selectedKfLabel');
+      const sel = document.getElementById('ctrlKeyframeEasing');
+      if (lbl) lbl.textContent = `کی‌فریم ${idx + 1} (${kf.time.toFixed(2)}s)`;
+      if (sel) sel.value = kf.easing || 'linear';
+    }
+
+    function renderKeyframesUI() {
+      const span = document.getElementById('glassKeyframesTrackSpan');
+      if (!span) return;
+      const kfs = state.animKeyframes || [];
+      const gDur = Math.max(0.2, state.glassTrack.duration);
+      span.innerHTML = '';
+
+      for (let i = 0; i < kfs.length; i++) {
+        const kf = kfs[i];
+        const pct = Math.max(0, Math.min(100, (kf.time / gDur) * 100));
+        const isSel = i === state.selectedKeyframeIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.kfIndex = String(i);
+        btn.title = `Keyframe ${i + 1}: ${kf.time.toFixed(2)}s (${kf.easing})`;
+        btn.className = `absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 border transition cursor-ew-resize z-10 ${
+          isSel
+            ? 'bg-amber-400 border-white scale-125 shadow-[0_0_8px_rgba(251,191,36,0.85)]'
+            : 'bg-sky-400 border-sky-100 hover:bg-sky-200'
+        }`;
+        btn.style.left = `${pct}%`;
+
+        btn.addEventListener('mousedown', (e) => {
+          e.stopPropagation();
+          pushUndoSnapshot();
+          state.selectedKeyframeIndex = i;
+          keyframeDrag = {
+            index: i,
+            startClientX: e.clientX,
+            origTime: kf.time
+          };
+          renderKeyframesUI();
+          syncSelectedKeyframeUI();
+        });
+
+        btn.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 0) return;
+          e.stopPropagation();
+          pushUndoSnapshot();
+          state.selectedKeyframeIndex = i;
+          keyframeDrag = {
+            index: i,
+            startClientX: e.touches[0].clientX,
+            origTime: kf.time
+          };
+          renderKeyframesUI();
+          syncSelectedKeyframeUI();
+        }, { passive: true });
+
+        span.appendChild(btn);
+      }
+
+      syncSelectedKeyframeUI();
     }
 
     function setTotalTimelineDuration(newDurSec, stretchTracks = false) {
@@ -1249,9 +1592,10 @@
         state.glassTrack.duration = 10.0;
       }
       autoAdjustTimelineToLongestObject();
+      extractSvgKeyframes(imported, detectedSvgDur > 0.2 ? detectedSvgDur : state.glassTrack.duration);
 
       document.getElementById('animFileName').textContent = fileName;
-      rasterizeLiveSvgToMask(state.currentTime, true);
+      rasterizeLiveSvgToMask(getRemappedAnimTime(state.currentTime), true);
     }
 
     let pendingSvgTime = null;
@@ -1389,10 +1733,11 @@
             state.glassTrack.duration = animDurSec;
             autoAdjustTimelineToLongestObject();
           }
+          extractLottieKeyframes(animData, animDurSec > 0.2 ? animDurSec : state.glassTrack.duration, animData.ip || 0, frameRate);
 
           lottieWebAnim.goToAndStop(0, true);
           copyLottieToMask();
-          document.getElementById('animFileName').textContent = fileName;
+          document.getElementById('animFileName').textContent = file.name;
           showToast('انیمیشن Lottie بارگذاری شد.', 'success');
           return;
         } catch (e) {
@@ -1440,10 +1785,12 @@
               state.glassTrack.duration = dlDur;
               autoAdjustTimelineToLongestObject();
             }
+            const dlData = typeof player.getAnimationData === 'function' ? player.getAnimationData() : null;
+            extractLottieKeyframes(dlData, dlDur > 0.2 ? dlDur : state.glassTrack.duration, dlData?.ip || 0, dlData?.fr || 30);
           }
         } catch (e) {}
         copyLottieToMask();
-        document.getElementById('animFileName').textContent = fileName;
+        document.getElementById('animFileName').textContent = file.name;
         showToast('انیمیشن dotLottie بارگذاری شد.', 'success');
       });
     }
@@ -2432,10 +2779,11 @@
       }
 
       const glassLocalTime = Math.max(0, timelineSec - state.glassTrack.start);
+      const remappedGlassTime = getRemappedAnimTime(glassLocalTime);
       if (state.animType === 'svg') {
-        rasterizeLiveSvgToMask(glassLocalTime, exactSeek);
+        rasterizeLiveSvgToMask(remappedGlassTime, exactSeek);
       } else if (state.animType === 'lottie') {
-        seekLottieToLocalTime(glassLocalTime);
+        seekLottieToLocalTime(remappedGlassTime);
       }
     }
 
@@ -2454,7 +2802,7 @@
       const dt = Math.min(0.1, (now - lastFrameStamp) / 1000);
       lastFrameStamp = now;
 
-      if (state.isPlaying && !state.isRendering && !isScrubbingTimeline && !timelineTrackDrag) {
+      if (state.isPlaying && !state.isRendering && !isScrubbingTimeline && !timelineTrackDrag && !keyframeDrag) {
         let nextTime = state.currentTime + dt;
         if (nextTime >= state.duration) {
           nextTime = 0;
@@ -2472,11 +2820,11 @@
       } else if (state.animType === 'svg') {
         if (state.isPlaying || !hasFirstSvgFrame) {
           const glassLocalTime = Math.max(0, state.currentTime - state.glassTrack.start);
-          rasterizeLiveSvgToMask(glassLocalTime, false);
+          rasterizeLiveSvgToMask(getRemappedAnimTime(glassLocalTime), false);
         }
       } else if (state.animType === 'lottie') {
         const glassLocalTime = Math.max(0, state.currentTime - state.glassTrack.start);
-        seekLottieToLocalTime(glassLocalTime);
+        seekLottieToLocalTime(getRemappedAnimTime(glassLocalTime));
       }
 
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -2857,6 +3205,67 @@
     const timelineContainer = document.getElementById('timelineContainer');
     let isScrubbingTimeline = false;
     let timelineTrackDrag = null;
+    let keyframeDrag = null;
+
+    function toggleKeyframesPanel(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !state.keyframesExpanded;
+      state.keyframesExpanded = next;
+      const panel = document.getElementById('glassKeyframesPanel');
+      if (panel) panel.classList.toggle('hidden', !next);
+      if (next) {
+        syncTimelineTrackBarsUI();
+        renderKeyframesUI();
+      }
+    }
+
+    document.getElementById('glassTrackBar').addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      toggleKeyframesPanel();
+    });
+
+    document.getElementById('btnCloseKeyframes').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleKeyframesPanel(false);
+    });
+
+    document.getElementById('ctrlKeyframeEasing').addEventListener('change', (e) => {
+      const kfs = state.animKeyframes;
+      if (!kfs || kfs.length === 0) return;
+      pushUndoSnapshot();
+      const idx = Math.max(0, Math.min(kfs.length - 1, state.selectedKeyframeIndex));
+      kfs[idx].easing = e.target.value || 'linear';
+      renderKeyframesUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('btnApplyEasingAll').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const kfs = state.animKeyframes;
+      if (!kfs || kfs.length === 0) return;
+      pushUndoSnapshot();
+      const val = document.getElementById('ctrlKeyframeEasing').value || 'linear';
+      for (let i = 0; i < kfs.length; i++) {
+        kfs[i].easing = val;
+      }
+      renderKeyframesUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+      showToast('ترنزیشن روی همه کی‌فریم‌ها اعمال شد.', 'success');
+    });
+
+    document.getElementById('btnResetKeyframes').addEventListener('click', (e) => {
+      e.stopPropagation();
+      pushUndoSnapshot();
+      resetKeyframesFromNative(state.animNativeKeyframes || [0, 5, 10], state.animNativeDur || state.glassTrack.duration);
+      syncMediaToTimelineTime(state.currentTime, true);
+      showToast('کی‌فریم‌ها بازنشانی شدند.', 'info');
+    });
+
+    document.getElementById('glassKeyframesPanel').addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+    });
+    document.getElementById('glassKeyframesPanel').addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+    }, { passive: true });
 
     function scrubFromClientX(clientX) {
       const rect = timelineContainer.getBoundingClientRect();
@@ -2931,13 +3340,36 @@
       syncMediaToTimelineTime(state.currentTime, true);
     }
 
+    function handleKeyframeDragMove(clientX) {
+      if (!keyframeDrag) return;
+      const span = document.getElementById('glassKeyframesTrackSpan');
+      const spanWidth = Math.max(40, span?.getBoundingClientRect().width || 100);
+      const gDur = Math.max(0.2, state.glassTrack.duration);
+      const deltaSec = ((clientX - keyframeDrag.startClientX) / spanWidth) * gDur;
+      const kfs = state.animKeyframes;
+      const idx = keyframeDrag.index;
+      if (!kfs || !kfs[idx]) return;
+
+      const minT = idx === 0 ? 0 : (kfs[idx - 1].time + 0.05);
+      const maxT = idx === kfs.length - 1 ? gDur : (kfs[idx + 1].time - 0.05);
+      const nextT = Math.max(minT, Math.min(maxT, keyframeDrag.origTime + deltaSec));
+      kfs[idx].time = Math.round(nextT * 100) / 100;
+
+      renderKeyframesUI();
+      const previewTime = state.glassTrack.start + kfs[idx].time;
+      state.currentTime = Math.max(0, Math.min(state.duration, previewTime));
+      updateTimelinePlayheadUI();
+      syncMediaToTimelineTime(state.currentTime, true);
+    }
+
     function finishTimelineInteraction() {
       const wasScrubbing = isScrubbingTimeline;
       isScrubbingTimeline = false;
       timelineTrackDrag = null;
+      keyframeDrag = null;
       if (wasScrubbing) {
         syncMediaToTimelineTime(state.currentTime, true);
-        if (state.isPlaying && state.bgType === 'video' && !state.videoPingPong && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
+        if (state.isPlaying && state.bgType === 'video' && !state.videoPingPong && !state.videoSeamlessLoop && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
           bgVideo.play().catch(() => {});
         }
       }
@@ -2948,7 +3380,9 @@
       scrubFromClientX(e.clientX);
     });
     window.addEventListener('mousemove', (e) => {
-      if (timelineTrackDrag) {
+      if (keyframeDrag) {
+        handleKeyframeDragMove(e.clientX);
+      } else if (timelineTrackDrag) {
         handleTimelineTrackDragMove(e.clientX);
       } else if (isScrubbingTimeline) {
         scrubFromClientX(e.clientX);
@@ -2963,7 +3397,9 @@
       }
     }, { passive: true });
     window.addEventListener('touchmove', (e) => {
-      if (timelineTrackDrag && e.touches.length > 0) {
+      if (keyframeDrag && e.touches.length > 0) {
+        handleKeyframeDragMove(e.touches[0].clientX);
+      } else if (timelineTrackDrag && e.touches.length > 0) {
         handleTimelineTrackDragMove(e.touches[0].clientX);
       } else if (isScrubbingTimeline && e.touches.length > 0) {
         scrubFromClientX(e.touches[0].clientX);
@@ -3882,10 +4318,11 @@
         }
 
         const glassLocalTime = Math.max(0, exactTimelineSec - state.glassTrack.start);
+        const remappedGlassTime = getRemappedAnimTime(glassLocalTime);
         if (state.animType === 'svg') {
-          await rasterizeLiveSvgToMask(glassLocalTime, true);
+          await rasterizeLiveSvgToMask(remappedGlassTime, true);
         } else if (state.animType === 'lottie') {
-          seekLottieToLocalTime(glassLocalTime);
+          seekLottieToLocalTime(remappedGlassTime);
         }
 
         renderScene(performance.now());
