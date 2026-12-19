@@ -115,10 +115,10 @@
         <span class="block text-[11px] font-medium text-zinc-400">فایل‌ها</span>
 
         <div id="animDropZone">
-          <input type="file" id="animInput" accept=".svg,image/svg+xml,.json,application/json,.lottie,application/zip" class="hidden" />
+          <input type="file" id="animInput" accept=".svg,image/svg+xml,.json,application/json,.lottie,application/zip,.png,.webp,.jpg,.jpeg,image/png,image/webp,image/jpeg" class="hidden" />
           <label for="animInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
             <div class="min-w-0">
-              <div class="text-xs font-medium text-zinc-200">فایل SVG / Lottie</div>
+              <div class="text-xs font-medium text-zinc-200">فایل SVG / Lottie / تصویر</div>
               <div id="animFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">پیش‌فرض</div>
             </div>
             <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
@@ -136,7 +136,22 @@
           </label>
         </div>
 
-        <button id="btnResetBgOnly" type="button" class="hidden w-full py-1.5 text-[11px] text-zinc-400 hover:text-white transition text-right">
+        <div id="overlayDropZone">
+          <input type="file" id="overlayInput" accept="image/*" class="hidden" />
+          <label for="overlayInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+            <div class="min-w-0">
+              <div class="text-xs font-medium text-zinc-200">افزودن تصویر (لوگو / لایه عکس)</div>
+              <div id="overlayFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">اختیاری</div>
+            </div>
+            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+          </label>
+        </div>
+
+        <button id="btnRemoveOverlay" type="button" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-right">
+          × حذف تصویر افزودنی
+        </button>
+
+        <button id="btnResetBgOnly" type="button" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-right">
           × حذف پس‌زمینه آپلودی
         </button>
 
@@ -144,6 +159,20 @@
           <span class="text-xs text-zinc-300">پخش رفت‌وبرگشتی (برعکس در انتها)</span>
           <input type="checkbox" id="chkVideoPingPong" class="w-4 h-4 accent-white rounded cursor-pointer" />
         </label>
+
+        <div id="videoSeamlessLoopOption" class="hidden space-y-2 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="text-xs text-zinc-300">اتصال انتها به ابتدا (Loop پیوسته)</span>
+            <input type="checkbox" id="chkVideoSeamlessLoop" class="w-4 h-4 accent-white rounded cursor-pointer" />
+          </label>
+          <div id="loopCrossfadeBox" class="hidden space-y-1 pt-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-400">نرمی اتصال (Crossfade)</span>
+              <span id="valLoopCrossfade" class="font-mono text-zinc-300">1.0s</span>
+            </div>
+            <input type="range" id="ctrlLoopCrossfade" min="3" max="25" value="10" />
+          </div>
+        </div>
       </section>
 
       <!-- سایز کادر -->
@@ -187,10 +216,29 @@
             <span id="glassDimTag" class="font-mono text-[10px] text-zinc-400">690×920</span>
           </button>
 
+          <button type="button" id="selectOverlayLayerBtn" class="hidden w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
+            <span>لایه تصویر افزودنی</span>
+            <span id="overlayDimTag" class="font-mono text-[10px] text-zinc-500">400×400</span>
+          </button>
+
           <button type="button" id="selectBgLayerBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
             <span>لایه پس‌زمینه</span>
             <span id="bgDimTag" class="font-mono text-[10px] text-zinc-500">1080×1440</span>
           </button>
+        </div>
+
+        <div id="overlayControlsBox" class="hidden space-y-2 pt-1.5 px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-zinc-400">چینش تصویر</span>
+            <button type="button" id="btnToggleOverlayOrder" class="px-2 py-0.5 rounded bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200 transition">روی شیشه</button>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-zinc-400">شفافیت تصویر</span>
+              <span id="valOverlayOpacity" class="font-mono text-zinc-300">100%</span>
+            </div>
+            <input type="range" id="ctrlOverlayOpacity" min="0" max="100" value="100" />
+          </div>
         </div>
 
         <div class="flex items-center gap-2 pt-1">
@@ -424,6 +472,77 @@
         </div>
         <input type="range" id="ctrlTintOpacity" min="0" max="80" value="0" />
       </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-0.5">
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-zinc-400">Fade In</span>
+            <span id="valGlassFadeIn" class="font-mono text-zinc-300">0.0s</span>
+          </div>
+          <input type="range" id="ctrlGlassFadeIn" min="0" max="50" value="0" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px]">
+            <span class="text-zinc-400">Fade Out</span>
+            <span id="valGlassFadeOut" class="font-mono text-zinc-300">0.0s</span>
+          </div>
+          <input type="range" id="ctrlGlassFadeOut" min="0" max="50" value="0" />
+        </div>
+      </div>
+
+      <div class="h-px bg-white/[0.06] my-0.5"></div>
+      <span class="block text-[11px] font-medium text-zinc-400">افکت‌های پس‌زمینه</span>
+
+      <div class="space-y-1.5">
+        <select id="ctrlBgFilter" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+          <option value="0">فیلتر: بدون افکت (اصلی)</option>
+          <option value="1">سیاه‌وسفید (B&W)</option>
+          <option value="2">سینمایی (Cinematic)</option>
+          <option value="3">نوستالژی (Vintage)</option>
+          <option value="4">سرد و فیروزه‌ای (Cool)</option>
+          <option value="5">معکوس (Invert)</option>
+        </select>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">تاری پس‌زمینه (Bg Blur)</span>
+          <span id="valBgBlur" class="font-mono text-zinc-400">0%</span>
+        </div>
+        <input type="range" id="ctrlBgBlur" min="0" max="100" value="0" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">روشنایی پس‌زمینه</span>
+          <span id="valBgBrightness" class="font-mono text-zinc-400">100%</span>
+        </div>
+        <input type="range" id="ctrlBgBrightness" min="50" max="150" value="100" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">کنتراست پس‌زمینه</span>
+          <span id="valBgContrast" class="font-mono text-zinc-400">100%</span>
+        </div>
+        <input type="range" id="ctrlBgContrast" min="50" max="150" value="100" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">اشباع رنگ پس‌زمینه</span>
+          <span id="valBgSaturation" class="font-mono text-zinc-400">100%</span>
+        </div>
+        <input type="range" id="ctrlBgSaturation" min="0" max="200" value="100" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs">
+          <span class="text-zinc-300">تیره‌کردن حاشیه (Vignette)</span>
+          <span id="valBgVignette" class="font-mono text-zinc-400">0%</span>
+        </div>
+        <input type="range" id="ctrlBgVignette" min="0" max="100" value="0" />
+      </div>
     </aside>
   </div>
 
@@ -491,6 +610,7 @@
 
   <!-- ویدیو پس‌زمینه بدون crossorigin تا در حالت آفلاین (file://) بدون مسدودسازی مرورگر اجرا شود -->
   <video id="bgVideo" playsinline loop preload="auto" class="hidden"></video>
+  <video id="bgVideoLoop" playsinline muted preload="auto" class="hidden"></video>
 
   <!-- کانتینر زنده SVG -->
   <div id="svgLiveHost" aria-hidden="true" style="position:fixed; top:0; left:0; width:750px; height:1000px; opacity:0.005; pointer-events:none; z-index:-1; overflow:hidden;"></div>
@@ -550,6 +670,10 @@
       animNaturalH: 1000,
       glassLayer: { x: 540, y: 720, w: 690, h: 920 },
       bgLayer: { x: 540, y: 720, w: 1080, h: 1440 },
+      overlayLayer: { x: 540, y: 720, w: 420, h: 420 },
+      hasOverlayImage: false,
+      overlayOpacity: 1.0,
+      overlayAboveGlass: true,
       selectedLayer: 'glass',
       snapGuideX: false,
       snapGuideY: false,
@@ -566,6 +690,14 @@
       glassRotation: 0,
       tintColor: '#ffffff',
       tintOpacity: 0.0,
+      glassFadeIn: 0.0,
+      glassFadeOut: 0.0,
+      bgFilter: 0,
+      bgBlur: 0.0,
+      bgBrightness: 1.0,
+      bgContrast: 1.0,
+      bgSaturation: 1.0,
+      bgVignette: 0.0,
       viewMode: 0,
       isPlaying: true,
       currentTime: 0,
@@ -576,6 +708,9 @@
       isMuted: false,
       volume: 1.0,
       videoPingPong: false,
+      videoSeamlessLoop: false,
+      loopCrossfade: 1.0,
+      _loopBlend: 0.0,
       isRendering: false,
       cancelRenderFlag: false
     };
@@ -590,6 +725,9 @@
         height: state.height,
         glassLayer: { ...state.glassLayer },
         bgLayer: { ...state.bgLayer },
+        overlayLayer: { ...state.overlayLayer },
+        overlayOpacity: state.overlayOpacity,
+        overlayAboveGlass: state.overlayAboveGlass,
         thickness: state.thickness,
         ior: state.ior,
         dispersion: state.dispersion,
@@ -603,10 +741,20 @@
         glassRotation: state.glassRotation,
         tintColor: state.tintColor,
         tintOpacity: state.tintOpacity,
+        glassFadeIn: state.glassFadeIn,
+        glassFadeOut: state.glassFadeOut,
+        bgFilter: state.bgFilter,
+        bgBlur: state.bgBlur,
+        bgBrightness: state.bgBrightness,
+        bgContrast: state.bgContrast,
+        bgSaturation: state.bgSaturation,
+        bgVignette: state.bgVignette,
         duration: state.duration,
         glassTrack: { ...state.glassTrack },
         bgTrack: { ...state.bgTrack },
-        videoPingPong: state.videoPingPong
+        videoPingPong: state.videoPingPong,
+        videoSeamlessLoop: state.videoSeamlessLoop,
+        loopCrossfade: state.loopCrossfade
       };
     }
 
@@ -634,6 +782,9 @@
       }
       state.glassLayer = { ...snap.glassLayer };
       state.bgLayer = { ...snap.bgLayer };
+      if (snap.overlayLayer) state.overlayLayer = { ...snap.overlayLayer };
+      state.overlayOpacity = snap.overlayOpacity ?? 1.0;
+      state.overlayAboveGlass = snap.overlayAboveGlass ?? true;
       state.thickness = snap.thickness;
       state.ior = snap.ior;
       state.dispersion = snap.dispersion;
@@ -647,10 +798,20 @@
       state.glassRotation = snap.glassRotation ?? 0;
       state.tintColor = snap.tintColor ?? '#ffffff';
       state.tintOpacity = snap.tintOpacity ?? 0.0;
+      state.glassFadeIn = snap.glassFadeIn ?? 0.0;
+      state.glassFadeOut = snap.glassFadeOut ?? 0.0;
+      state.bgFilter = snap.bgFilter ?? 0;
+      state.bgBlur = snap.bgBlur ?? 0.0;
+      state.bgBrightness = snap.bgBrightness ?? 1.0;
+      state.bgContrast = snap.bgContrast ?? 1.0;
+      state.bgSaturation = snap.bgSaturation ?? 1.0;
+      state.bgVignette = snap.bgVignette ?? 0.0;
       state.duration = snap.duration;
       state.glassTrack = { ...snap.glassTrack };
       state.bgTrack = { ...snap.bgTrack };
       state.videoPingPong = Boolean(snap.videoPingPong);
+      state.videoSeamlessLoop = Boolean(snap.videoSeamlessLoop);
+      state.loopCrossfade = snap.loopCrossfade ?? 1.0;
 
       document.getElementById('ctrlThickness').value = Math.round(state.thickness * 100);
       document.getElementById('ctrlIor').value = Math.round(state.ior * 100);
@@ -665,7 +826,20 @@
       document.getElementById('ctrlGlassRotation').value = Math.round(state.glassRotation);
       document.getElementById('ctrlTintColor').value = state.tintColor;
       document.getElementById('ctrlTintOpacity').value = Math.round(state.tintOpacity * 100);
+      document.getElementById('ctrlGlassFadeIn').value = Math.round(state.glassFadeIn * 10);
+      document.getElementById('ctrlGlassFadeOut').value = Math.round(state.glassFadeOut * 10);
+      document.getElementById('ctrlBgFilter').value = String(state.bgFilter);
+      document.getElementById('ctrlBgBlur').value = Math.round(state.bgBlur * 100);
+      document.getElementById('ctrlBgBrightness').value = Math.round(state.bgBrightness * 100);
+      document.getElementById('ctrlBgContrast').value = Math.round(state.bgContrast * 100);
+      document.getElementById('ctrlBgSaturation').value = Math.round(state.bgSaturation * 100);
+      document.getElementById('ctrlBgVignette').value = Math.round(state.bgVignette * 100);
+      document.getElementById('ctrlOverlayOpacity').value = Math.round(state.overlayOpacity * 100);
       document.getElementById('chkVideoPingPong').checked = state.videoPingPong;
+      document.getElementById('chkVideoSeamlessLoop').checked = state.videoSeamlessLoop;
+      document.getElementById('ctrlLoopCrossfade').value = Math.round(state.loopCrossfade * 10);
+      document.getElementById('loopCrossfadeBox').classList.toggle('hidden', !state.videoSeamlessLoop);
+      syncOverlayOrderButtonUI();
 
       syncPhysicsLabels();
       syncTimelineRulerLabels();
@@ -679,8 +853,10 @@
     const overlayCanvas = document.getElementById('overlayCanvas');
     const overlayCtx = overlayCanvas.getContext('2d');
     const bgVideo = document.getElementById('bgVideo');
+    const bgVideoLoop = document.getElementById('bgVideoLoop');
     const animInput = document.getElementById('animInput');
     const bgInput = document.getElementById('bgInput');
+    const overlayInput = document.getElementById('overlayInput');
     const svgLiveHost = document.getElementById('svgLiveHost');
     const lottieCanvas = document.getElementById('lottieCanvas');
 
@@ -834,19 +1010,18 @@
     function syncLayerUIStats() {
       document.getElementById('glassDimTag').textContent = `${Math.round(state.glassLayer.w)}×${Math.round(state.glassLayer.h)}`;
       document.getElementById('bgDimTag').textContent = `${Math.round(state.bgLayer.w)}×${Math.round(state.bgLayer.h)}`;
+      document.getElementById('overlayDimTag').textContent = `${Math.round(state.overlayLayer.w)}×${Math.round(state.overlayLayer.h)}`;
 
       const btnGlass = document.getElementById('selectGlassLayerBtn');
       const btnBg = document.getElementById('selectBgLayerBtn');
+      const btnOverlay = document.getElementById('selectOverlayLayerBtn');
+      const activeCls = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
+      const idleCls = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
 
-      if (state.selectedLayer === 'glass') {
-        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
-        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
-      } else if (state.selectedLayer === 'bg') {
-        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
-        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
-      } else {
-        btnGlass.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
-        btnBg.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+      btnGlass.className = state.selectedLayer === 'glass' ? activeCls : idleCls;
+      btnBg.className = state.selectedLayer === 'bg' ? activeCls : idleCls;
+      if (btnOverlay) {
+        btnOverlay.className = (state.hasOverlayImage ? '' : 'hidden ') + (state.selectedLayer === 'overlay' ? activeCls : idleCls);
       }
     }
 
@@ -1469,14 +1644,28 @@
       varying vec2 v_uv;
 
       uniform sampler2D u_bgTex;
+      uniform sampler2D u_bgTex2;
+      uniform float u_bgLoopBlend;
       uniform sampler2D u_sdfTex;
       uniform sampler2D u_maskTex;
+      uniform sampler2D u_overlayTex;
 
       uniform vec2 u_canvasSize;
       uniform vec4 u_bgRect;
       uniform vec4 u_glassRect;
+      uniform vec4 u_overlayRect;
+      uniform float u_hasOverlay;
+      uniform float u_overlayOpacity;
+      uniform float u_overlayAboveGlass;
       uniform vec2 u_sdfTexelSize;
       uniform float u_maxDistPx;
+
+      uniform float u_bgFilter;
+      uniform float u_bgBlur;
+      uniform float u_bgBrightness;
+      uniform float u_bgContrast;
+      uniform float u_bgSaturation;
+      uniform float u_bgVignette;
 
       uniform float u_thickness;
       uniform float u_ior;
@@ -1493,13 +1682,86 @@
       uniform float u_tintOpacity;
       uniform float u_viewMode;
 
-      vec3 sampleBgLayer(vec2 screenUV) {
+      vec3 sampleRawBg(vec2 screenUV) {
         vec2 localUV = (screenUV - u_bgRect.xy) / max(u_bgRect.zw, vec2(0.0001));
         if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
           return vec3(0.05, 0.06, 0.08);
         }
-        vec2 texUV = vec2(localUV.x, 1.0 - localUV.y);
-        return texture2D(u_bgTex, clamp(texUV, 0.001, 0.999)).rgb;
+        vec2 texUV = clamp(vec2(localUV.x, 1.0 - localUV.y), 0.001, 0.999);
+        vec3 col1 = texture2D(u_bgTex, texUV).rgb;
+        if (u_bgLoopBlend > 0.001) {
+          vec3 col2 = texture2D(u_bgTex2, texUV).rgb;
+          return mix(col1, col2, u_bgLoopBlend);
+        }
+        return col1;
+      }
+
+      vec3 applyBgEffects(vec3 col, vec2 screenUV) {
+        col *= u_bgBrightness;
+        col = (col - 0.5) * u_bgContrast + 0.5;
+        float bgLuma = dot(col, vec3(0.299, 0.587, 0.114));
+        col = mix(vec3(bgLuma), col, u_bgSaturation);
+
+        if (u_bgFilter > 0.5 && u_bgFilter < 1.5) {
+          col = vec3(bgLuma);
+        } else if (u_bgFilter >= 1.5 && u_bgFilter < 2.5) {
+          col = (col - 0.5) * 1.15 + 0.5;
+          col = vec3(col.r * 1.06, col.g * 1.01, col.b * 0.94);
+          col = mix(col, vec3(0.04, 0.12, 0.16), 0.08);
+        } else if (u_bgFilter >= 2.5 && u_bgFilter < 3.5) {
+          vec3 sepia = vec3(
+            dot(col, vec3(0.393, 0.769, 0.189)),
+            dot(col, vec3(0.349, 0.686, 0.168)),
+            dot(col, vec3(0.272, 0.534, 0.131))
+          );
+          col = mix(col, sepia, 0.75);
+        } else if (u_bgFilter >= 3.5 && u_bgFilter < 4.5) {
+          col = vec3(col.r * 0.88, col.g * 1.02, col.b * 1.14);
+        } else if (u_bgFilter >= 4.5) {
+          col = 1.0 - col;
+        }
+
+        if (u_bgVignette > 0.005) {
+          float dist = length(screenUV - 0.5) * 1.4142;
+          float vig = smoothstep(0.35, 1.08, dist);
+          col *= (1.0 - vig * u_bgVignette * 0.78);
+        }
+        return clamp(col, 0.0, 1.0);
+      }
+
+      vec4 sampleOverlayAt(vec2 screenUV) {
+        if (u_hasOverlay < 0.5) return vec4(0.0);
+        vec2 localUV = (screenUV - u_overlayRect.xy) / max(u_overlayRect.zw, vec2(0.0001));
+        if (localUV.x < 0.0 || localUV.x > 1.0 || localUV.y < 0.0 || localUV.y > 1.0) {
+          return vec4(0.0);
+        }
+        vec4 ov = texture2D(u_overlayTex, vec2(localUV.x, 1.0 - localUV.y));
+        ov.a *= u_overlayOpacity;
+        return ov;
+      }
+
+      vec3 sampleBgLayer(vec2 screenUV) {
+        vec3 col;
+        if (u_bgBlur <= 0.005) {
+          col = sampleRawBg(screenUV);
+        } else {
+          vec2 aspectScale = vec2(u_canvasSize.y / max(u_canvasSize.x, 1.0), 1.0);
+          float radius = u_bgBlur * 0.025;
+          col = sampleRawBg(screenUV);
+          for (int i = 0; i < 8; i++) {
+            float fi = float(i);
+            float ang = fi * 2.3999632;
+            float rad = sqrt((fi + 0.5) / 8.0) * radius;
+            col += sampleRawBg(screenUV + vec2(cos(ang), sin(ang)) * rad * aspectScale);
+          }
+          col /= 9.0;
+        }
+        col = applyBgEffects(col, screenUV);
+        if (u_hasOverlay > 0.5 && u_overlayAboveGlass < 0.5) {
+          vec4 ov = sampleOverlayAt(screenUV);
+          col = mix(col, ov.rgb, ov.a);
+        }
+        return col;
       }
 
       vec3 sampleBgFrosted(vec2 screenUV, float blurAmt, vec2 aspectScale) {
@@ -1572,8 +1834,13 @@
         vec3 bgWithShadow = baseBg * (1.0 - shadowMask * 0.34 * u_shadowIntensity);
 
         float lensAlpha = smoothstep(-1.1, 1.1, sdPx);
-        if (lensAlpha <= 0.001) {
-          gl_FragColor = vec4(bgWithShadow, 1.0);
+        if (lensAlpha <= 0.001 || u_glassOpacity <= 0.001) {
+          vec3 outCol = bgWithShadow;
+          if (u_hasOverlay > 0.5 && u_overlayAboveGlass > 0.5) {
+            vec4 ov = sampleOverlayAt(screenUV);
+            outCol = mix(outCol, ov.rgb, ov.a);
+          }
+          gl_FragColor = vec4(outCol, 1.0);
           return;
         }
 
@@ -1632,6 +1899,10 @@
         );
 
         vec3 finalColor = mix(bgWithShadow, clamp(glassSurface, 0.0, 1.0), lensAlpha * u_glassOpacity);
+        if (u_hasOverlay > 0.5 && u_overlayAboveGlass > 0.5) {
+          vec4 ov = sampleOverlayAt(screenUV);
+          finalColor = mix(finalColor, ov.rgb, ov.a);
+        }
         gl_FragColor = vec4(finalColor, 1.0);
       }
     `;
@@ -1659,7 +1930,7 @@
 
     let quadVbo = null;
     let progSeed = null, progStep = null, progSdf = null, progBlur = null, progMain = null;
-    let texMask = null, texBg = null;
+    let texMask = null, texBg = null, texBg2 = null, texOverlay = null;
     let fboJfaA = null, texJfaA = null, fboJfaB = null, texJfaB = null;
     let fboSdfA = null, texSdfA = null, fboSdfB = null, texSdfB = null;
 
@@ -1761,6 +2032,8 @@
 
       texMask = createTexture(maskCanvas.width, maskCanvas.height);
       texBg = createTexture(state.width, state.height);
+      texBg2 = createTexture(state.width, state.height);
+      texOverlay = createTexture(64, 64);
       rebuildJfaBuffers();
     }
 
@@ -1781,6 +2054,16 @@
         (b.y - b.h * 0.5) / state.height,
         b.w / state.width,
         b.h / state.height
+      ];
+    }
+
+    function getNormalizedOverlayRect() {
+      const o = state.overlayLayer;
+      return [
+        (o.x - o.w * 0.5) / state.width,
+        (o.y - o.h * 0.5) / state.height,
+        o.w / state.width,
+        o.h / state.height
       ];
     }
 
@@ -1900,7 +2183,9 @@
 
       const layer = state.selectedLayer === 'glass'
         ? state.glassLayer
-        : (state.selectedLayer === 'bg' ? state.bgLayer : null);
+        : (state.selectedLayer === 'overlay' && state.hasOverlayImage
+          ? state.overlayLayer
+          : (state.selectedLayer === 'bg' ? state.bgLayer : null));
 
       if (!layer) return;
 
@@ -2006,7 +2291,32 @@
     }
 
     let hasValidVideoTex = false;
+    let hasValidLoopVideoTex = false;
     let pendingVideoSeekTime = null;
+    let customOverlayImage = null;
+
+    function getSeamlessLoopTiming(elapsed, vDur) {
+      const C = Math.min(state.loopCrossfade || 1.0, vDur * 0.38);
+      const L = Math.max(0.2, vDur - C);
+      const p = elapsed % L;
+      const tA = Math.min(vDur - 0.005, C + p);
+      if (C > 0.05 && p >= L - C) {
+        const u = Math.max(0, Math.min(1, (p - (L - C)) / C));
+        const blend = u * u * (3 - 2 * u);
+        const tB = Math.max(0, p - (L - C));
+        return { tA, tB, blend };
+      }
+      return { tA, tB: 0, blend: 0 };
+    }
+
+    function getGlassFadeFactor(t) {
+      if (!isTrackVisibleAtTime(state.glassTrack, t)) return 0;
+      const elapsed = Math.max(0, t - state.glassTrack.start);
+      const remaining = Math.max(0, (state.glassTrack.start + state.glassTrack.duration) - t);
+      const fi = state.glassFadeIn > 0.01 ? Math.min(1, elapsed / state.glassFadeIn) : 1;
+      const fo = state.glassFadeOut > 0.01 ? Math.min(1, remaining / state.glassFadeOut) : 1;
+      return Math.max(0, Math.min(1, Math.min(fi, fo)));
+    }
 
     bgVideo.addEventListener('seeked', () => {
       if (pendingVideoSeekTime !== null && !state.isRendering) {
@@ -2042,7 +2352,37 @@
           const vDur = bgVideo.duration;
           let localVideoTime = 0;
 
-          if (state.videoPingPong && vDur > 0.05) {
+          if (state.videoSeamlessLoop && vDur > 0.6) {
+            const loopInfo = getSeamlessLoopTiming(elapsed, vDur);
+            state._loopBlend = loopInfo.blend;
+            if (!bgVideo.paused) bgVideo.pause();
+            if (!bgVideoLoop.paused) bgVideoLoop.pause();
+
+            if (bgVideo.seeking) {
+              if (exactSeek) pendingVideoSeekTime = loopInfo.tA;
+            } else if (exactSeek || Math.abs(bgVideo.currentTime - loopInfo.tA) > 0.03) {
+              try {
+                if (typeof bgVideo.fastSeek === 'function' && !exactSeek) {
+                  bgVideo.fastSeek(loopInfo.tA);
+                } else {
+                  bgVideo.currentTime = loopInfo.tA;
+                }
+              } catch (e) {}
+            }
+
+            if (loopInfo.blend > 0.001 && !bgVideoLoop.seeking) {
+              if (exactSeek || Math.abs(bgVideoLoop.currentTime - loopInfo.tB) > 0.03) {
+                try {
+                  if (typeof bgVideoLoop.fastSeek === 'function' && !exactSeek) {
+                    bgVideoLoop.fastSeek(loopInfo.tB);
+                  } else {
+                    bgVideoLoop.currentTime = loopInfo.tB;
+                  }
+                } catch (e) {}
+              }
+            }
+          } else if (state.videoPingPong && vDur > 0.05) {
+            state._loopBlend = 0;
             // پخش رفت‌وبرگشتی (Ping-Pong): محاسبه زمان رفت و برگشت بدون گیر کردن در فریم انتهایی
             const safeMaxTime = Math.max(0.01, vDur - 0.03);
             const cycle = safeMaxTime * 2;
@@ -2066,6 +2406,7 @@
               } catch (e) {}
             }
           } else {
+            state._loopBlend = 0;
             localVideoTime = elapsed % vDur;
             if (isScrubbingTimeline && !bgVideo.paused) {
               bgVideo.pause();
@@ -2162,6 +2503,17 @@
         } else if (!hasValidVideoTex) {
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gridBgCanvas);
         }
+
+        if (state.videoSeamlessLoop && state._loopBlend > 0.001) {
+          gl.activeTexture(gl.TEXTURE3);
+          gl.bindTexture(gl.TEXTURE_2D, texBg2);
+          if (bgVideoLoop.readyState >= 2) {
+            try {
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bgVideoLoop);
+              hasValidLoopVideoTex = true;
+            } catch (err) {}
+          }
+        }
       } else if (bgVisible && state.bgType === 'image' && customBgImage) {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, customBgImage);
       } else {
@@ -2183,14 +2535,39 @@
       gl.bindTexture(gl.TEXTURE_2D, texMask);
       gl.uniform1i(gl.getUniformLocation(progMain, 'u_maskTex'), 2);
 
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, texBg2);
+      gl.uniform1i(gl.getUniformLocation(progMain, 'u_bgTex2'), 3);
+
+      gl.activeTexture(gl.TEXTURE4);
+      gl.bindTexture(gl.TEXTURE_2D, texOverlay);
+      gl.uniform1i(gl.getUniformLocation(progMain, 'u_overlayTex'), 4);
+
       const bgRect = getNormalizedBgRect();
       const glassRect = getNormalizedGlassRect();
+      const overlayRect = getNormalizedOverlayRect();
+      const fadeFactor = getGlassFadeFactor(state.currentTime);
+      const effectiveLoopBlend = (bgVisible && state.bgType === 'video' && state.videoSeamlessLoop && hasValidLoopVideoTex)
+        ? state._loopBlend
+        : 0.0;
 
       gl.uniform2f(gl.getUniformLocation(progMain, 'u_canvasSize'), state.width, state.height);
       gl.uniform4f(gl.getUniformLocation(progMain, 'u_bgRect'), bgRect[0], bgRect[1], bgRect[2], bgRect[3]);
       gl.uniform4f(gl.getUniformLocation(progMain, 'u_glassRect'), glassRect[0], glassRect[1], glassRect[2], glassRect[3]);
+      gl.uniform4f(gl.getUniformLocation(progMain, 'u_overlayRect'), overlayRect[0], overlayRect[1], overlayRect[2], overlayRect[3]);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_hasOverlay'), state.hasOverlayImage ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_overlayOpacity'), state.overlayOpacity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_overlayAboveGlass'), state.overlayAboveGlass ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgLoopBlend'), effectiveLoopBlend);
       gl.uniform2f(gl.getUniformLocation(progMain, 'u_sdfTexelSize'), 1.0 / jfaWidth, 1.0 / jfaHeight);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_maxDistPx'), maxDistPx);
+
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgFilter'), state.bgFilter);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgBlur'), state.bgBlur);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgBrightness'), state.bgBrightness);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgContrast'), state.bgContrast);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgSaturation'), state.bgSaturation);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_bgVignette'), state.bgVignette);
 
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_thickness'), state.thickness);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_ior'), state.ior);
@@ -2200,8 +2577,8 @@
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightAngle'), state.lightAngle);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_lightIntensity'), state.lightIntensity);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_edgeGlow'), state.edgeGlow);
-      gl.uniform1f(gl.getUniformLocation(progMain, 'u_shadowIntensity'), state.shadowIntensity);
-      gl.uniform1f(gl.getUniformLocation(progMain, 'u_glassOpacity'), state.glassOpacity);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_shadowIntensity'), state.shadowIntensity * fadeFactor);
+      gl.uniform1f(gl.getUniformLocation(progMain, 'u_glassOpacity'), state.glassOpacity * fadeFactor);
       gl.uniform1f(gl.getUniformLocation(progMain, 'u_glassRotation'), (state.glassRotation || 0) * Math.PI / 180);
       const tintRgb = hexToRgbNorm(state.tintColor);
       gl.uniform3f(gl.getUniformLocation(progMain, 'u_tintColor'), tintRgb[0], tintRgb[1], tintRgb[2]);
@@ -2264,27 +2641,47 @@
       );
     }
 
+    function getLayerByKey(key) {
+      if (key === 'glass') return state.glassLayer;
+      if (key === 'overlay' && state.hasOverlayImage) return state.overlayLayer;
+      if (key === 'bg') return state.bgLayer;
+      return null;
+    }
+
     function handleOverlayDown(clientX, clientY) {
       const pt = canvasClientToPixel(clientX, clientY);
 
       if (state.selectedLayer) {
-        const activeLayer = state.selectedLayer === 'glass' ? state.glassLayer : state.bgLayer;
-        const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
-        if (hIdx !== -1) {
-          pushUndoSnapshot();
-          pointerAction = {
-            mode: 'resize',
-            handleIndex: hIdx,
-            layerKey: state.selectedLayer,
-            startX: pt.x,
-            startY: pt.y,
-            origLayer: { ...activeLayer }
-          };
-          return;
+        const activeLayer = getLayerByKey(state.selectedLayer);
+        if (activeLayer) {
+          const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
+          if (hIdx !== -1) {
+            pushUndoSnapshot();
+            pointerAction = {
+              mode: 'resize',
+              handleIndex: hIdx,
+              layerKey: state.selectedLayer,
+              startX: pt.x,
+              startY: pt.y,
+              origLayer: { ...activeLayer }
+            };
+            return;
+          }
         }
       }
 
-      if (isPointInLayer(state.glassLayer, pt.x, pt.y)) {
+      if (state.hasOverlayImage && state.overlayAboveGlass && isPointInLayer(state.overlayLayer, pt.x, pt.y)) {
+        pushUndoSnapshot();
+        state.selectedLayer = 'overlay';
+        syncLayerUIStats();
+        pointerAction = {
+          mode: 'move',
+          layerKey: 'overlay',
+          startX: pt.x,
+          startY: pt.y,
+          origLayer: { ...state.overlayLayer }
+        };
+      } else if (isPointInLayer(state.glassLayer, pt.x, pt.y)) {
         pushUndoSnapshot();
         state.selectedLayer = 'glass';
         syncLayerUIStats();
@@ -2294,6 +2691,17 @@
           startX: pt.x,
           startY: pt.y,
           origLayer: { ...state.glassLayer }
+        };
+      } else if (state.hasOverlayImage && !state.overlayAboveGlass && isPointInLayer(state.overlayLayer, pt.x, pt.y)) {
+        pushUndoSnapshot();
+        state.selectedLayer = 'overlay';
+        syncLayerUIStats();
+        pointerAction = {
+          mode: 'move',
+          layerKey: 'overlay',
+          startX: pt.x,
+          startY: pt.y,
+          origLayer: { ...state.overlayLayer }
         };
       } else if (isPointInLayer(state.bgLayer, pt.x, pt.y)) {
         pushUndoSnapshot();
@@ -2317,15 +2725,21 @@
 
       if (!pointerAction) {
         if (state.selectedLayer) {
-          const activeLayer = state.selectedLayer === 'glass' ? state.glassLayer : state.bgLayer;
-          const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
-          const cursors = ['nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize', 'nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize'];
-          if (hIdx !== -1) {
-            overlayCanvas.style.cursor = cursors[hIdx];
-            return;
+          const activeLayer = getLayerByKey(state.selectedLayer);
+          if (activeLayer) {
+            const hIdx = getHandleHit(activeLayer, pt.x, pt.y);
+            const cursors = ['nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize', 'nwse-resize', 'ns-resize', 'nesw-resize', 'ew-resize'];
+            if (hIdx !== -1) {
+              overlayCanvas.style.cursor = cursors[hIdx];
+              return;
+            }
           }
         }
-        if (isPointInLayer(state.glassLayer, pt.x, pt.y) || isPointInLayer(state.bgLayer, pt.x, pt.y)) {
+        if (
+          isPointInLayer(state.glassLayer, pt.x, pt.y) ||
+          (state.hasOverlayImage && isPointInLayer(state.overlayLayer, pt.x, pt.y)) ||
+          isPointInLayer(state.bgLayer, pt.x, pt.y)
+        ) {
           overlayCanvas.style.cursor = 'move';
         } else {
           overlayCanvas.style.cursor = 'default';
@@ -2333,7 +2747,7 @@
         return;
       }
 
-      const targetLayer = pointerAction.layerKey === 'glass' ? state.glassLayer : state.bgLayer;
+      const targetLayer = getLayerByKey(pointerAction.layerKey) || state.bgLayer;
       const orig = pointerAction.origLayer;
       const dx = pt.x - pointerAction.startX;
       const dy = pt.y - pointerAction.startY;
@@ -2381,8 +2795,10 @@
         let newW = right - left;
         let newH = bottom - top;
 
-        if (pointerAction.layerKey === 'glass') {
-          const aspect = state.animNaturalW / Math.max(state.animNaturalH, 1);
+        if (pointerAction.layerKey === 'glass' || pointerAction.layerKey === 'overlay') {
+          const aspect = pointerAction.layerKey === 'glass'
+            ? (state.animNaturalW / Math.max(state.animNaturalH, 1))
+            : ((customOverlayImage?.naturalWidth || 1) / Math.max(customOverlayImage?.naturalHeight || 1, 1));
           if (hIdx === 1 || hIdx === 5) {
             newW = newH * aspect;
             left = orig.x - newW * 0.5;
@@ -2632,7 +3048,7 @@
       const txt = document.getElementById('txtPlayPause');
 
       if (state.isPlaying) {
-        if (state.bgType === 'video' && !state.videoPingPong && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
+        if (state.bgType === 'video' && !state.videoPingPong && !state.videoSeamlessLoop && isTrackVisibleAtTime(state.bgTrack, state.currentTime)) {
           bgVideo.play().catch(() => {});
         }
         if (window.__dotLottieInstance && typeof window.__dotLottieInstance.play === 'function') {
@@ -2678,9 +3094,89 @@
         loadLottieOrDotLottieFile(file);
         state.selectedLayer = 'glass';
         syncLayerUIStats();
+      } else if (file.type.startsWith('image/') || ['png', 'webp', 'jpg', 'jpeg', 'gif', 'bmp'].includes(ext)) {
+        const imgUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          liveSvgElement = null;
+          svgLiveHost.innerHTML = '';
+          destroyLottieInstances();
+          state.animType = 'image';
+          syncMaskAndGlassLayerDimensions(img.naturalWidth, img.naturalHeight, true);
+          maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+          maskCtx.drawImage(img, 0, 0, maskCanvas.width, maskCanvas.height);
+
+          const imgData = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+          const d = imgData.data;
+          let hasAlpha = false;
+          for (let i = 3; i < d.length; i += 16) {
+            if (d[i] < 245) { hasAlpha = true; break; }
+          }
+          if (!hasAlpha) {
+            for (let i = 0; i < d.length; i += 4) {
+              const lum = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114);
+              d[i + 3] = lum > 235 ? 0 : 255;
+            }
+            maskCtx.putImageData(imgData, 0, 0);
+          }
+
+          document.getElementById('animFileName').textContent = file.name;
+          state.selectedLayer = 'glass';
+          syncLayerUIStats();
+          URL.revokeObjectURL(imgUrl);
+          showToast('تصویر به عنوان ماسک شیشه بارگذاری شد.', 'success');
+        };
+        img.src = imgUrl;
       } else {
-        showToast('فرمت مجاز: SVG یا Lottie', 'error');
+        showToast('فرمت مجاز: SVG، Lottie یا تصویر (PNG/JPG/WebP)', 'error');
       }
+    }
+
+    function handleOverlayFile(file) {
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const isImage = file.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'svg'].includes(ext);
+      if (!isImage) {
+        showToast('لطفاً یک فایل تصویر انتخاب کنید.', 'error');
+        return;
+      }
+      const imgUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        customOverlayImage = img;
+        state.hasOverlayImage = true;
+        const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+        const refMin = Math.min(state.width, state.height);
+        const w = aspect >= 1 ? Math.round(refMin * 0.45) : Math.round(refMin * 0.45 * aspect);
+        const h = Math.round(w / Math.max(0.01, aspect));
+        state.overlayLayer = { x: state.width * 0.5, y: state.height * 0.5, w, h };
+
+        if (gl && texOverlay) {
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.activeTexture(gl.TEXTURE4);
+          gl.bindTexture(gl.TEXTURE_2D, texOverlay);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        }
+
+        state.selectedLayer = 'overlay';
+        document.getElementById('overlayFileName').textContent = file.name;
+        document.getElementById('btnRemoveOverlay').classList.remove('hidden');
+        document.getElementById('overlayControlsBox').classList.remove('hidden');
+        syncLayerUIStats();
+        URL.revokeObjectURL(imgUrl);
+        showToast('تصویر افزودنی روی بوم قرار گرفت.', 'success');
+      };
+      img.src = imgUrl;
+    }
+
+    function removeOverlayImage() {
+      customOverlayImage = null;
+      state.hasOverlayImage = false;
+      if (state.selectedLayer === 'overlay') state.selectedLayer = 'glass';
+      document.getElementById('overlayFileName').textContent = 'اختیاری';
+      document.getElementById('btnRemoveOverlay').classList.add('hidden');
+      document.getElementById('overlayControlsBox').classList.add('hidden');
+      syncLayerUIStats();
     }
 
     let activeBgObjectUrl = null;
@@ -2708,14 +3204,20 @@
           document.getElementById('timelineVideoTrackLabel').textContent = file.name;
           document.getElementById('btnResetBgOnly').classList.remove('hidden');
           document.getElementById('videoPingPongOption').classList.add('hidden');
+          document.getElementById('videoSeamlessLoopOption').classList.add('hidden');
           showToast('تصویر پس‌زمینه بارگذاری شد.', 'success');
         };
         img.src = activeBgObjectUrl;
       } else {
         bgVideo.pause();
+        bgVideoLoop.pause();
         hasValidVideoTex = false;
+        hasValidLoopVideoTex = false;
         bgVideo.removeAttribute('crossorigin');
         bgVideo.src = activeBgObjectUrl;
+        bgVideoLoop.src = activeBgObjectUrl;
+        bgVideoLoop.muted = true;
+        bgVideoLoop.load();
         bgVideo.muted = state.isMuted;
         bgVideo.volume = state.volume;
 
@@ -2732,7 +3234,7 @@
             autoAdjustTimelineToLongestObject();
           }
 
-          if (state.isPlaying && !state.videoPingPong) {
+          if (state.isPlaying && !state.videoPingPong && !state.videoSeamlessLoop) {
             bgVideo.play().catch(() => {
               state.isMuted = true;
               syncAudioState();
@@ -2744,6 +3246,7 @@
           document.getElementById('timelineVideoTrackLabel').textContent = file.name;
           document.getElementById('btnResetBgOnly').classList.remove('hidden');
           document.getElementById('videoPingPongOption').classList.remove('hidden');
+          document.getElementById('videoSeamlessLoopOption').classList.remove('hidden');
         };
 
         bgVideo.onloadedmetadata = onVideoReady;
@@ -2758,6 +3261,7 @@
 
     animInput.addEventListener('change', (e) => handleAnimationFile(e.target.files?.[0]));
     bgInput.addEventListener('change', (e) => handleBackgroundFile(e.target.files?.[0]));
+    overlayInput.addEventListener('change', (e) => handleOverlayFile(e.target.files?.[0]));
 
     function bindDropZone(el, handler) {
       ['dragenter', 'dragover'].forEach((ev) => {
@@ -2776,14 +3280,19 @@
 
     bindDropZone(document.getElementById('animDropZone'), handleAnimationFile);
     bindDropZone(document.getElementById('bgDropZone'), handleBackgroundFile);
+    bindDropZone(document.getElementById('overlayDropZone'), handleOverlayFile);
 
     function resetBackgroundToGrid() {
       state.bgType = 'grid';
       hasValidVideoTex = false;
+      hasValidLoopVideoTex = false;
+      state._loopBlend = 0;
       activeBgFile = null;
       customBgImage = null;
       bgVideo.pause();
       bgVideo.removeAttribute('src');
+      bgVideoLoop.pause();
+      bgVideoLoop.removeAttribute('src');
       state.bgTrack = { start: 0.0, duration: Math.max(10.0, state.glassTrack.duration), userTrimmed: false };
       autoAdjustTimelineToLongestObject();
       renderCreamGridBackground(state.width, state.height);
@@ -2792,11 +3301,17 @@
       document.getElementById('timelineVideoTrackLabel').textContent = 'Background';
       document.getElementById('btnResetBgOnly').classList.add('hidden');
       document.getElementById('videoPingPongOption').classList.add('hidden');
+      document.getElementById('videoSeamlessLoopOption').classList.add('hidden');
     }
 
     document.getElementById('chkVideoPingPong').addEventListener('change', (e) => {
       pushUndoSnapshot();
       state.videoPingPong = e.target.checked;
+      if (state.videoPingPong) {
+        state.videoSeamlessLoop = false;
+        document.getElementById('chkVideoSeamlessLoop').checked = false;
+        document.getElementById('loopCrossfadeBox').classList.add('hidden');
+      }
       if (state.bgType === 'video' && isFinite(bgVideo.duration) && bgVideo.duration > 0) {
         const singleDur = Math.round(bgVideo.duration * 10) / 10;
         if (state.videoPingPong) {
@@ -2805,12 +3320,38 @@
           state.bgTrack.duration = Math.max(state.bgTrack.duration, fullBounceDur);
         } else {
           state.bgTrack.duration = singleDur;
-          if (state.isPlaying) bgVideo.play().catch(() => {});
+          if (state.isPlaying && !state.videoSeamlessLoop) bgVideo.play().catch(() => {});
         }
         autoAdjustTimelineToLongestObject();
       }
       syncMediaToTimelineTime(state.currentTime, true);
     });
+
+    document.getElementById('chkVideoSeamlessLoop').addEventListener('change', (e) => {
+      pushUndoSnapshot();
+      state.videoSeamlessLoop = e.target.checked;
+      document.getElementById('loopCrossfadeBox').classList.toggle('hidden', !state.videoSeamlessLoop);
+      if (state.videoSeamlessLoop) {
+        state.videoPingPong = false;
+        document.getElementById('chkVideoPingPong').checked = false;
+        bgVideo.pause();
+      } else {
+        state._loopBlend = 0;
+        if (state.isPlaying && state.bgType === 'video' && !state.videoPingPong) {
+          bgVideo.play().catch(() => {});
+        }
+      }
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('ctrlLoopCrossfade').addEventListener('mousedown', pushUndoSnapshot);
+    document.getElementById('ctrlLoopCrossfade').addEventListener('input', (e) => {
+      state.loopCrossfade = Number(e.target.value) / 10;
+      document.getElementById('valLoopCrossfade').textContent = `${state.loopCrossfade.toFixed(1)}s`;
+      syncMediaToTimelineTime(state.currentTime, true);
+    });
+
+    document.getElementById('btnRemoveOverlay').addEventListener('click', removeOverlayImage);
 
     document.getElementById('btnResetBgOnly').addEventListener('click', () => {
       pushUndoSnapshot();
@@ -2892,11 +3433,37 @@
       syncLayerUIStats();
     });
 
+    document.getElementById('selectOverlayLayerBtn').addEventListener('click', () => {
+      if (!state.hasOverlayImage) return;
+      state.selectedLayer = 'overlay';
+      syncLayerUIStats();
+    });
+
+    function syncOverlayOrderButtonUI() {
+      const btn = document.getElementById('btnToggleOverlayOrder');
+      if (btn) btn.textContent = state.overlayAboveGlass ? 'روی شیشه' : 'زیر شیشه';
+    }
+
+    document.getElementById('btnToggleOverlayOrder').addEventListener('click', () => {
+      pushUndoSnapshot();
+      state.overlayAboveGlass = !state.overlayAboveGlass;
+      syncOverlayOrderButtonUI();
+    });
+
+    document.getElementById('ctrlOverlayOpacity').addEventListener('mousedown', pushUndoSnapshot);
+    document.getElementById('ctrlOverlayOpacity').addEventListener('input', (e) => {
+      state.overlayOpacity = Number(e.target.value) / 100;
+      document.getElementById('valOverlayOpacity').textContent = `${Math.round(state.overlayOpacity * 100)}%`;
+    });
+
     document.getElementById('btnCenterSelected').addEventListener('click', () => {
       pushUndoSnapshot();
       if (state.selectedLayer === 'bg') {
         state.bgLayer.x = state.width * 0.5;
         state.bgLayer.y = state.height * 0.5;
+      } else if (state.selectedLayer === 'overlay' && state.hasOverlayImage) {
+        state.overlayLayer.x = state.width * 0.5;
+        state.overlayLayer.y = state.height * 0.5;
       } else {
         state.glassLayer.x = state.width * 0.5;
         state.glassLayer.y = state.height * 0.5;
@@ -2933,6 +3500,14 @@
     const ctrlGlassRotation = document.getElementById('ctrlGlassRotation');
     const ctrlTintColor = document.getElementById('ctrlTintColor');
     const ctrlTintOpacity = document.getElementById('ctrlTintOpacity');
+    const ctrlGlassFadeIn = document.getElementById('ctrlGlassFadeIn');
+    const ctrlGlassFadeOut = document.getElementById('ctrlGlassFadeOut');
+    const ctrlBgFilter = document.getElementById('ctrlBgFilter');
+    const ctrlBgBlur = document.getElementById('ctrlBgBlur');
+    const ctrlBgBrightness = document.getElementById('ctrlBgBrightness');
+    const ctrlBgContrast = document.getElementById('ctrlBgContrast');
+    const ctrlBgSaturation = document.getElementById('ctrlBgSaturation');
+    const ctrlBgVignette = document.getElementById('ctrlBgVignette');
 
     function syncPhysicsLabels() {
       document.getElementById('valThickness').textContent = `${Math.round(state.thickness * 100)}%`;
@@ -2947,12 +3522,23 @@
       document.getElementById('valGlassOpacity').textContent = `${Math.round(state.glassOpacity * 100)}%`;
       document.getElementById('valGlassRotation').textContent = `${Math.round(state.glassRotation)}°`;
       document.getElementById('valTintOpacity').textContent = `${Math.round(state.tintOpacity * 100)}%`;
+      document.getElementById('valGlassFadeIn').textContent = `${state.glassFadeIn.toFixed(1)}s`;
+      document.getElementById('valGlassFadeOut').textContent = `${state.glassFadeOut.toFixed(1)}s`;
+      document.getElementById('valBgBlur').textContent = `${Math.round(state.bgBlur * 100)}%`;
+      document.getElementById('valBgBrightness').textContent = `${Math.round(state.bgBrightness * 100)}%`;
+      document.getElementById('valBgContrast').textContent = `${Math.round(state.bgContrast * 100)}%`;
+      document.getElementById('valBgSaturation').textContent = `${Math.round(state.bgSaturation * 100)}%`;
+      document.getElementById('valBgVignette').textContent = `${Math.round(state.bgVignette * 100)}%`;
+      document.getElementById('valOverlayOpacity').textContent = `${Math.round(state.overlayOpacity * 100)}%`;
+      document.getElementById('valLoopCrossfade').textContent = `${state.loopCrossfade.toFixed(1)}s`;
     }
 
     [
       ctrlThickness, ctrlIor, ctrlDispersion, ctrlFrostBlur, ctrlSaturation,
       ctrlLightAngle, ctrlLightIntensity, ctrlEdgeGlow, ctrlShadow,
-      ctrlGlassOpacity, ctrlGlassRotation, ctrlTintColor, ctrlTintOpacity
+      ctrlGlassOpacity, ctrlGlassRotation, ctrlTintColor, ctrlTintOpacity,
+      ctrlGlassFadeIn, ctrlGlassFadeOut, ctrlBgBlur, ctrlBgBrightness,
+      ctrlBgContrast, ctrlBgSaturation, ctrlBgVignette
     ].forEach((slider) => {
       slider.addEventListener('mousedown', pushUndoSnapshot);
       slider.addEventListener('touchstart', pushUndoSnapshot, { passive: true });
@@ -2971,6 +3557,14 @@
     ctrlGlassRotation.addEventListener('input', (e) => { state.glassRotation = Number(e.target.value); syncPhysicsLabels(); });
     ctrlTintColor.addEventListener('input', (e) => { state.tintColor = e.target.value || '#ffffff'; syncPhysicsLabels(); });
     ctrlTintOpacity.addEventListener('input', (e) => { state.tintOpacity = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlGlassFadeIn.addEventListener('input', (e) => { state.glassFadeIn = Number(e.target.value) / 10; syncPhysicsLabels(); });
+    ctrlGlassFadeOut.addEventListener('input', (e) => { state.glassFadeOut = Number(e.target.value) / 10; syncPhysicsLabels(); });
+    ctrlBgFilter.addEventListener('change', (e) => { pushUndoSnapshot(); state.bgFilter = Number(e.target.value) || 0; });
+    ctrlBgBlur.addEventListener('input', (e) => { state.bgBlur = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlBgBrightness.addEventListener('input', (e) => { state.bgBrightness = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlBgContrast.addEventListener('input', (e) => { state.bgContrast = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlBgSaturation.addEventListener('input', (e) => { state.bgSaturation = Number(e.target.value) / 100; syncPhysicsLabels(); });
+    ctrlBgVignette.addEventListener('input', (e) => { state.bgVignette = Number(e.target.value) / 100; syncPhysicsLabels(); });
 
     document.getElementById('btnToggleRawMask').addEventListener('click', () => {
       state.viewMode = (state.viewMode + 1) % 3;
@@ -3202,17 +3796,30 @@
               let sampleVal = 0;
               if (bgVisible && srcLen > 0 && srcDur > 0) {
                 const elapsed = Math.max(0, timelineTime - state.bgTrack.start);
-                let srcTime = 0;
-                if (state.videoPingPong && srcDur > 0.05) {
-                  const safeMax = Math.max(0.01, srcDur - 0.03);
-                  const cycle = safeMax * 2;
-                  const pos = elapsed % cycle;
-                  srcTime = pos <= safeMax ? pos : Math.max(0, cycle - pos);
+                if (state.videoSeamlessLoop && srcDur > 0.6) {
+                  const loopInfo = getSeamlessLoopTiming(elapsed, srcDur);
+                  const idxA = Math.min(srcLen - 1, Math.max(0, Math.floor(loopInfo.tA * sampleRate)));
+                  const sA = decodedAudioBuffer.getChannelData(ch)[idxA];
+                  if (loopInfo.blend > 0.001) {
+                    const idxB = Math.min(srcLen - 1, Math.max(0, Math.floor(loopInfo.tB * sampleRate)));
+                    const sB = decodedAudioBuffer.getChannelData(ch)[idxB];
+                    sampleVal = (sA * (1 - loopInfo.blend) + sB * loopInfo.blend) * state.volume;
+                  } else {
+                    sampleVal = sA * state.volume;
+                  }
                 } else {
-                  srcTime = elapsed % srcDur;
+                  let srcTime = 0;
+                  if (state.videoPingPong && srcDur > 0.05) {
+                    const safeMax = Math.max(0.01, srcDur - 0.03);
+                    const cycle = safeMax * 2;
+                    const pos = elapsed % cycle;
+                    srcTime = pos <= safeMax ? pos : Math.max(0, cycle - pos);
+                  } else {
+                    srcTime = elapsed % srcDur;
+                  }
+                  const srcIdx = Math.min(srcLen - 1, Math.max(0, Math.floor(srcTime * sampleRate)));
+                  sampleVal = decodedAudioBuffer.getChannelData(ch)[srcIdx] * state.volume;
                 }
-                const srcIdx = Math.min(srcLen - 1, Math.max(0, Math.floor(srcTime * sampleRate)));
-                sampleVal = decodedAudioBuffer.getChannelData(ch)[srcIdx] * state.volume;
               }
               chunkBuffer[ch * framesInChunk + i] = sampleVal;
             }
@@ -3245,17 +3852,32 @@
           const vDur = bgVideo.duration;
           let targetVidSec = 0;
 
-          if (state.videoPingPong && vDur > 0.05) {
-            const safeMaxTime = Math.max(0.01, vDur - 0.03);
-            const cycle = safeMaxTime * 2;
-            const posInCycle = elapsed % cycle;
-            targetVidSec = posInCycle <= safeMaxTime ? posInCycle : Math.max(0, cycle - posInCycle);
+          if (state.videoSeamlessLoop && vDur > 0.6) {
+            const loopInfo = getSeamlessLoopTiming(elapsed, vDur);
+            state._loopBlend = loopInfo.blend;
+            if (Math.abs(bgVideo.currentTime - loopInfo.tA) > (0.3 / fps) || bgVideo.readyState < 2) {
+              await seekVideoToExactTime(bgVideo, loopInfo.tA, 2500);
+            }
+            if (loopInfo.blend > 0.001) {
+              if (Math.abs(bgVideoLoop.currentTime - loopInfo.tB) > (0.3 / fps) || bgVideoLoop.readyState < 2) {
+                await seekVideoToExactTime(bgVideoLoop, loopInfo.tB, 2500);
+              }
+            }
           } else {
-            targetVidSec = elapsed % vDur;
-          }
+            if (state.videoPingPong && vDur > 0.05) {
+              state._loopBlend = 0;
+              const safeMaxTime = Math.max(0.01, vDur - 0.03);
+              const cycle = safeMaxTime * 2;
+              const posInCycle = elapsed % cycle;
+              targetVidSec = posInCycle <= safeMaxTime ? posInCycle : Math.max(0, cycle - posInCycle);
+            } else {
+              state._loopBlend = 0;
+              targetVidSec = elapsed % vDur;
+            }
 
-          if (Math.abs(bgVideo.currentTime - targetVidSec) > (0.3 / fps) || bgVideo.readyState < 2) {
-            await seekVideoToExactTime(bgVideo, targetVidSec, 2500);
+            if (Math.abs(bgVideo.currentTime - targetVidSec) > (0.3 / fps) || bgVideo.readyState < 2) {
+              await seekVideoToExactTime(bgVideo, targetVidSec, 2500);
+            }
           }
         }
 

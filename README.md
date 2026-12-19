@@ -16,13 +16,13 @@ Turn any animated **SVG**, **Lottie (`.json` / `.lottie`)**, or shape mask into 
   - **Chromatic Dispersion & Frosted Blur:** Per-channel RGB refractive index splitting plus adjustable 12-tap Vogel-disk frosted blur and color saturation/vibrancy.
   - **Directional Lighting, Tint & Glass Layer Controls:** Adjustable bevel curvature, light angle, edge glow (Fresnel rim), drop shadows, glass opacity, layer rotation, and custom glass tint color.
   - **Debug Views:** Toggle between final Liquid Glass render, raw alpha Mask overlay, and computed SDF field.
-- **Animated Masks & Custom Media**
-  - Import static or animated **SVG** (supports CSS `@keyframes`, Web Animations API, and SMIL `<animate>`) or **Lottie / dotLottie** animations.
-  - Import custom **background videos** or **images** (with optional seamless **ping-pong / bounce** playback for videos).
+- **Animated Masks, Overlay Images & Custom Media**
+  - Import static or animated **SVG** (supports CSS `@keyframes`, Web Animations API, and SMIL `<animate>`), **Lottie / dotLottie**, or **PNG/JPG/WebP** image masks.
+  - Add an independent **Overlay Image Layer** (logos, stickers, typography) with drag/resize, opacity control, and above/below-glass ordering.
+  - Import custom **background videos** or **images** with **Seamless Crossfade Loop** (connects end of video smoothly to the start for both video & audio), **Ping-Pong** playback, and GPU **Background FX** (B&W, Cinematic, Vintage, Cool, Invert, Blur, Brightness, Contrast, Saturation, Vignette).
 - **Figma-Style Canvas & Multi-Track Timeline**
-  - Direct on-canvas drag, resize handles, aspect-ratio locking, and center-snap guides for both Glass and Background layers.
-  - Preset aspect ratios (`3:4`, `9:16`, `16:9`, `1:1`, `4:5`, `Original`) and custom resolutions up to `3840×3840`.
-  - Interactive multi-track timeline with live scrubbing preview, `Space` play/pause shortcut, draggable/trimmable layer bars, and `Ctrl+Z` / `Cmd+Z` undo history.
+  - Direct on-canvas drag, resize handles, aspect-ratio locking, and center-snap guides for Glass, Overlay Image, and Background layers.
+  - Glass layer **Fade-In / Fade-Out** transitions, live timeline scrubbing preview, `Space` play/pause shortcut, draggable/trimmable layer bars, and `Ctrl+Z` / `Cmd+Z` undo history.
 - **Hardware-Accelerated MP4 Export**
   - Frame-accurate offline rendering via the browser's **WebCodecs API** (`VideoEncoder` + `AudioEncoder`) and `mp4-muxer`.
   - Exports crisp H.264 `.mp4` videos at **30 or 60 FPS** (up to 30 Mbps) with synchronized AAC audio.
