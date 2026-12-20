@@ -685,7 +685,7 @@
 
   <!-- About Modal -->
   <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-[#141418] w-full max-w-sm rounded-xl p-5 border border-white/[0.08] shadow-2xl space-y-4">
+    <div class="bg-[#141418] w-full max-w-md rounded-xl p-5 border border-white/[0.08] shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-7 h-7 rounded-lg bg-[#0099ff] text-white flex items-center justify-center">
@@ -701,9 +701,31 @@
         <button id="btnCloseAboutModal" type="button" class="text-zinc-400 hover:text-white p-1 text-xs">✕</button>
       </div>
 
-      <p data-i18n="about.desc" class="text-[11px] text-zinc-400 leading-relaxed">
-        Real-time WebGL2 refractive liquid glass optical &amp; motion studio with Jump Flooding SDF, keyframe timing, and client-side WebCodecs MP4 export.
+      <p data-i18n="about.desc" class="text-[11px] text-zinc-300 leading-relaxed">
+        Liquid Glass Studio is a browser-based, real-time optical shader &amp; motion tool. It turns any static or animated SVG, Lottie animation, or image mask into a physically-inspired refractive liquid glass lens over your videos or images — 100% client-side with zero installation.
       </p>
+
+      <div class="space-y-1.5 rounded-lg bg-white/[0.02] border border-white/[0.06] p-3">
+        <div data-i18n="about.whatItDoes" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">What it does</div>
+        <ul class="space-y-1.5 text-[11px] text-zinc-300 leading-relaxed">
+          <li class="flex items-start gap-2">
+            <span class="text-[#0099ff] mt-0.5">•</span>
+            <span data-i18n="about.feat1">Real-time WebGL2 refraction, chromatic dispersion, frosted blur, bevel curvature, and directional lighting via GPU Jump Flooding SDF.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#0099ff] mt-0.5">•</span>
+            <span data-i18n="about.feat2">Supports animated SVG, Lottie (.json / .lottie), and PNG/JPG/WebP masks, plus custom video/image backgrounds and overlay graphics.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#0099ff] mt-0.5">•</span>
+            <span data-i18n="about.feat3">Interactive canvas with drag/resize, seamless video crossfade loop, background color FX, and expandable keyframe timing with easing presets.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-[#0099ff] mt-0.5">•</span>
+            <span data-i18n="about.feat4">Hardware-accelerated 30/60 FPS MP4 export with audio directly in the browser using WebCodecs.</span>
+          </li>
+        </ul>
+      </div>
 
       <div class="space-y-2 rounded-lg bg-white/[0.025] border border-white/[0.06] p-3 text-[11px]">
         <div class="flex items-center justify-between">
@@ -856,7 +878,12 @@
         'export.processing': 'Rendering...',
         'export.cancel': 'Cancel',
         'about.title': 'Liquid Glass Studio',
-        'about.desc': 'Real-time WebGL2 refractive liquid glass optical & motion studio with Jump Flooding SDF, keyframe timing, and client-side WebCodecs MP4 export.',
+        'about.desc': 'Liquid Glass Studio is a browser-based, real-time optical shader & motion tool. It turns any static or animated SVG, Lottie animation, or image mask into a physically-inspired refractive liquid glass lens over your videos or images — 100% client-side with zero installation.',
+        'about.whatItDoes': 'What it does',
+        'about.feat1': 'Real-time WebGL2 refraction, chromatic dispersion, frosted blur, bevel curvature, and directional lighting via GPU Jump Flooding SDF.',
+        'about.feat2': 'Supports animated SVG, Lottie (.json / .lottie), and PNG/JPG/WebP masks, plus custom video/image backgrounds and overlay graphics.',
+        'about.feat3': 'Interactive canvas with drag/resize, seamless video crossfade loop, background color FX, and expandable keyframe timing with easing presets.',
+        'about.feat4': 'Hardware-accelerated 30/60 FPS MP4 export with audio directly in the browser using WebCodecs.',
         'about.authorLabel': 'Created by',
         'about.authorName': 'Arash Asghari',
         'about.versionLabel': 'Version',
@@ -987,7 +1014,12 @@
         'export.processing': 'در حال پردازش...',
         'export.cancel': 'لغو',
         'about.title': 'استودیو Liquid Glass',
-        'about.desc': 'استودیوی رندر نوری و موشن شیشه مایع (Liquid Glass) با WebGL2، میدان فاصله JFA، تایم‌لاین کی‌فریم و خروجی مستقیم MP4 در مرورگر.',
+        'about.desc': 'استودیو Liquid Glass یک ابزار تحت‌وب و بلادرنگ برای ساخت افکت شیشه مایع (Liquid Glass) و موشن‌گرافیک است. این سیستم هر فایل SVG متحرک، انیمیشن Lottie یا تصویر ماسک را به یک لنز شیشه‌ای با شکست نور واقعی روی ویدیو یا تصویر پس‌زمینه تبدیل می‌کند — کاملاً سمت کاربر و بدون نیاز به نصب.',
+        'about.whatItDoes': 'امکانات و عملکرد سیستم',
+        'about.feat1': 'رندر نوری بلادرنگ با WebGL2 و میدان فاصله JFA شامل شکست نور (IOR)، پاشش منشوری، مات‌شدگی، انحنای لبه و نورپردازی.',
+        'about.feat2': 'پشتیبانی از SVG متحرک، Lottie (.json / .lottie) و ماسک‌های تصویری همراه با پس‌زمینه ویدیویی/عکسی و لایه تصویر افزودنی.',
+        'about.feat3': 'بوم تعاملی با جابه‌جایی و تغییر اندازه، حلقه پیوسته ویدیو (Crossfade Loop)، افکت‌های رنگی پس‌زمینه و تایم‌لاین کی‌فریم با منحنی‌های Easing.',
+        'about.feat4': 'خروجی مستقیم MP4 با نرخ ۳۰ یا ۶۰ فریم بر ثانیه و صدا، با استفاده از شتاب‌دهی سخت‌افزاری WebCodecs در مرورگر.',
         'about.authorLabel': 'سازنده',
         'about.authorName': 'آرش اصغری',
         'about.versionLabel': 'نسخه',
