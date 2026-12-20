@@ -1,23 +1,28 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="dark">
+<html lang="en" dir="ltr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استودیو Liquid Glass</title>
+  <title>Liquid Glass Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <style>
     * {
-      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[lang="fa"] * {
+      font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background-color: #090a0d;
-      color: #f4f4f6;
+      background-color: #09090b;
+      color: #f4f4f5;
       overflow-x: hidden;
       user-select: none;
     }
@@ -30,16 +35,19 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 999px;
       outline: none;
       cursor: pointer;
@@ -47,127 +55,143 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.15);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.18);
+      background: #0099ff;
     }
 
     .checker-bg {
-      background-color: #0b0c10;
-      background-image:
-        linear-gradient(45deg, #111319 25%, transparent 25%),
-        linear-gradient(-45deg, #111319 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #111319 75%),
-        linear-gradient(-45deg, transparent 75%, #111319 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      background-color: #09090b;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .framer-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.065);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- هدر مینیمال -->
-  <header class="bg-[#0d0f14] border-b border-white/[0.07] px-5 py-3 flex items-center justify-between">
+  <!-- Framer-style Minimal Header -->
+  <header class="h-12 bg-[#111114]/95 backdrop-blur-md border-b border-white/[0.06] px-4 flex items-center justify-between shrink-0 z-30">
     <div class="flex items-center gap-2.5">
-      <div class="w-7 h-7 rounded-lg bg-white text-black flex items-center justify-center">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <div class="w-6 h-6 rounded-md bg-[#0099ff] text-white flex items-center justify-center shadow-sm shadow-[#0099ff]/30">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
-      <h1 class="text-sm font-semibold text-white">Liquid Glass</h1>
+      <div class="flex items-center gap-2">
+        <h1 class="text-[13px] font-semibold tracking-tight text-white">Liquid Glass</h1>
+        <span class="hidden sm:inline-block text-[10px] font-medium text-zinc-400 bg-white/[0.05] border border-white/[0.07] px-1.5 py-0.5 rounded">Studio</span>
+      </div>
     </div>
 
-    <div class="flex items-center gap-2">
-      <button id="btnUndo" type="button" title="بازگشت به مرحله قبل (Ctrl+Z)" class="px-2.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1">
+    <div class="flex items-center gap-1.5">
+      <!-- Language Switcher -->
+      <div class="flex items-center bg-white/[0.04] border border-white/[0.07] rounded-lg p-0.5 mr-1" dir="ltr">
+        <button id="langBtnEn" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.12] text-white transition">EN</button>
+        <button id="langBtnFa" type="button" class="px-2 py-0.5 rounded-md text-[11px] font-medium text-zinc-400 hover:text-white transition">FA</button>
+      </div>
+
+      <button id="btnOpenAboutModal" type="button" data-i18n="header.about" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] transition">
+        About
+      </button>
+
+      <button id="btnUndo" type="button" data-i18n-title="header.undoTitle" title="Undo (Ctrl+Z)" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] disabled:opacity-35 disabled:pointer-events-none transition flex items-center gap-1">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 14L4 9l5-5" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M20 20v-7a4 4 0 0 0-4-4H4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>بازگشت</span>
+        <span data-i18n="header.undo">Undo</span>
       </button>
-      <button id="btnResetDemo" type="button" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-white/[0.06] transition">
-        بازنشانی
+
+      <button id="btnResetDemo" type="button" data-i18n="header.reset" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-white hover:bg-white/[0.06] transition">
+        Reset
       </button>
-      <button id="btnOpenExportModal" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-black hover:bg-zinc-200 transition">
-        خروجی MP4
+
+      <button id="btnOpenExportModal" type="button" data-i18n="header.export" class="px-3.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0099ff] text-white hover:bg-[#1aa3ff] transition shadow-sm shadow-[#0099ff]/25">
+        Export MP4
       </button>
     </div>
   </header>
 
-  <!-- پیام‌های وضعیت -->
-  <div id="toastContainer" class="fixed top-14 left-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="fixed top-14 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
-  <!-- چیدمان سه‌ستونه تمیز -->
-  <div class="flex-1 flex flex-col lg:grid lg:grid-cols-12 min-h-[calc(100vh-53px)]">
+  <!-- Clean 3-Column Framer Layout -->
+  <div class="flex-1 flex flex-col lg:grid lg:grid-cols-12 min-h-[calc(100vh-48px)]">
 
-    <!-- پنل راست: فایل‌ها، سایز کادر و لایه‌ها -->
-    <aside class="lg:col-span-3 bg-[#0d0f14] border-b lg:border-b-0 lg:border-l border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-6 order-2 lg:order-1">
+    <!-- Left/Start Panel: Assets, Canvas Size, Layers -->
+    <aside class="lg:col-span-3 bg-[#111114] border-b lg:border-b-0 lg:border-e border-white/[0.06] p-4 overflow-y-auto flex flex-col gap-5 order-2 lg:order-1">
 
-      <!-- فایل‌ها -->
-      <section class="space-y-2.5">
-        <span class="block text-[11px] font-medium text-zinc-400">فایل‌ها</span>
+      <!-- Assets -->
+      <section class="space-y-2">
+        <span data-i18n="panel.assets" class="block text-[11px] font-medium text-zinc-400 tracking-wide">Assets</span>
 
         <div id="animDropZone">
           <input type="file" id="animInput" accept=".svg,image/svg+xml,.json,application/json,.lottie,application/zip,.png,.webp,.jpg,.jpeg,image/png,image/webp,image/jpeg" class="hidden" />
-          <label for="animInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+          <label for="animInput" class="flex items-center justify-between px-3 py-2 rounded-lg framer-card hover:bg-white/[0.05] cursor-pointer transition">
             <div class="min-w-0">
-              <div class="text-xs font-medium text-zinc-200">فایل SVG / Lottie / تصویر</div>
-              <div id="animFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">پیش‌فرض</div>
+              <div data-i18n="assets.maskTitle" class="text-[11px] font-medium text-zinc-200">SVG / Lottie / Image Mask</div>
+              <div id="animFileName" class="text-[10px] text-zinc-500 truncate mt-0.5">None</div>
             </div>
-            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+            <span data-i18n="assets.choose" class="text-[10px] font-medium text-zinc-300 bg-white/[0.06] px-2 py-1 rounded-md shrink-0 ms-2">Browse</span>
           </label>
         </div>
 
         <div id="bgDropZone">
           <input type="file" id="bgInput" accept="video/*,image/*" class="hidden" />
-          <label for="bgInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+          <label for="bgInput" class="flex items-center justify-between px-3 py-2 rounded-lg framer-card hover:bg-white/[0.05] cursor-pointer transition">
             <div class="min-w-0">
-              <div class="text-xs font-medium text-zinc-200">ویدیو یا تصویر پس‌زمینه</div>
-              <div id="bgFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">شبکه پیش‌فرض</div>
+              <div data-i18n="assets.bgTitle" class="text-[11px] font-medium text-zinc-200">Background Video or Image</div>
+              <div id="bgFileName" class="text-[10px] text-zinc-500 truncate mt-0.5">None</div>
             </div>
-            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+            <span data-i18n="assets.choose" class="text-[10px] font-medium text-zinc-300 bg-white/[0.06] px-2 py-1 rounded-md shrink-0 ms-2">Browse</span>
           </label>
         </div>
 
         <div id="overlayDropZone">
           <input type="file" id="overlayInput" accept="image/*" class="hidden" />
-          <label for="overlayInput" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] cursor-pointer transition">
+          <label for="overlayInput" class="flex items-center justify-between px-3 py-2 rounded-lg framer-card hover:bg-white/[0.05] cursor-pointer transition">
             <div class="min-w-0">
-              <div class="text-xs font-medium text-zinc-200">افزودن تصویر (لوگو / لایه عکس)</div>
-              <div id="overlayFileName" class="text-[11px] text-zinc-500 truncate mt-0.5">اختیاری</div>
+              <div data-i18n="assets.overlayTitle" class="text-[11px] font-medium text-zinc-200">Overlay Image (Logo / Graphic)</div>
+              <div id="overlayFileName" class="text-[10px] text-zinc-500 truncate mt-0.5">Optional</div>
             </div>
-            <span class="text-[11px] text-zinc-300 bg-white/[0.07] px-2.5 py-1 rounded-md shrink-0 mr-2">انتخاب</span>
+            <span data-i18n="assets.choose" class="text-[10px] font-medium text-zinc-300 bg-white/[0.06] px-2 py-1 rounded-md shrink-0 ms-2">Browse</span>
           </label>
         </div>
 
-        <button id="btnRemoveOverlay" type="button" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-right">
-          × حذف تصویر افزودنی
+        <button id="btnRemoveOverlay" type="button" data-i18n="assets.removeOverlay" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-start">
+          × Remove overlay image
         </button>
 
-        <button id="btnResetBgOnly" type="button" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-right">
-          × حذف پس‌زمینه آپلودی
+        <button id="btnResetBgOnly" type="button" data-i18n="assets.removeBg" class="hidden w-full py-1 text-[11px] text-zinc-400 hover:text-white transition text-start">
+          × Remove background media
         </button>
 
-        <label id="videoPingPongOption" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07] cursor-pointer hover:bg-white/[0.05] transition">
-          <span class="text-xs text-zinc-300">پخش رفت‌وبرگشتی (برعکس در انتها)</span>
-          <input type="checkbox" id="chkVideoPingPong" class="w-4 h-4 accent-white rounded cursor-pointer" />
+        <label id="videoPingPongOption" class="hidden flex items-center justify-between px-3 py-2 rounded-lg framer-card cursor-pointer hover:bg-white/[0.05] transition">
+          <span data-i18n="assets.pingPong" class="text-[11px] text-zinc-300">Ping-Pong Playback</span>
+          <input type="checkbox" id="chkVideoPingPong" class="w-3.5 h-3.5 accent-[#0099ff] rounded cursor-pointer" />
         </label>
 
-        <div id="videoSeamlessLoopOption" class="hidden space-y-2 px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+        <div id="videoSeamlessLoopOption" class="hidden space-y-2 px-3 py-2 rounded-lg framer-card">
           <label class="flex items-center justify-between cursor-pointer">
-            <span class="text-xs text-zinc-300">اتصال انتها به ابتدا (Loop پیوسته)</span>
-            <input type="checkbox" id="chkVideoSeamlessLoop" class="w-4 h-4 accent-white rounded cursor-pointer" />
+            <span data-i18n="assets.seamlessLoop" class="text-[11px] text-zinc-300">Seamless Crossfade Loop</span>
+            <input type="checkbox" id="chkVideoSeamlessLoop" class="w-3.5 h-3.5 accent-[#0099ff] rounded cursor-pointer" />
           </label>
           <div id="loopCrossfadeBox" class="hidden space-y-1 pt-1">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-zinc-400">نرمی اتصال (Crossfade)</span>
+            <div class="flex justify-between text-[10px]">
+              <span data-i18n="assets.crossfade" class="text-zinc-400">Crossfade Duration</span>
               <span id="valLoopCrossfade" class="font-mono text-zinc-300">1.0s</span>
             </div>
             <input type="range" id="ctrlLoopCrossfade" min="3" max="25" value="10" />
@@ -175,109 +199,124 @@
         </div>
       </section>
 
-      <!-- سایز کادر -->
-      <section class="space-y-2.5">
+      <div class="h-px bg-white/[0.06]"></div>
+
+      <!-- Canvas Size -->
+      <section class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium text-zinc-400">ابعاد کادر</span>
-          <span id="resolutionBadge" class="text-[11px] font-mono text-zinc-500">1080×1440</span>
+          <span data-i18n="panel.canvasSize" class="text-[11px] font-medium text-zinc-400 tracking-wide">Canvas Size</span>
+          <span id="resolutionBadge" class="text-[10px] font-mono text-zinc-500">1080×1440</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5" id="aspectPresets">
-          <button type="button" data-ratio="3:4" data-w="1080" data-h="1440" class="aspect-btn active py-1.5 rounded-lg text-[11px] font-medium bg-white text-black transition">3:4</button>
-          <button type="button" data-ratio="9:16" data-w="1080" data-h="1920" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">9:16</button>
-          <button type="button" data-ratio="16:9" data-w="1920" data-h="1080" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">16:9</button>
-          <button type="button" data-ratio="1:1" data-w="1080" data-h="1080" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">1:1</button>
-          <button type="button" data-ratio="4:5" data-w="1080" data-h="1350" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">4:5</button>
-          <button type="button" data-ratio="original" class="aspect-btn py-1.5 rounded-lg text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">اصلی</button>
+        <div class="grid grid-cols-3 gap-1" id="aspectPresets">
+          <button type="button" data-ratio="3:4" data-w="1080" data-h="1440" class="aspect-btn active py-1.5 rounded-md text-[11px] font-medium bg-[#0099ff] text-white transition">3:4</button>
+          <button type="button" data-ratio="9:16" data-w="1080" data-h="1920" class="aspect-btn py-1.5 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">9:16</button>
+          <button type="button" data-ratio="16:9" data-w="1920" data-h="1080" class="aspect-btn py-1.5 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">16:9</button>
+          <button type="button" data-ratio="1:1" data-w="1080" data-h="1080" class="aspect-btn py-1.5 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">1:1</button>
+          <button type="button" data-ratio="4:5" data-w="1080" data-h="1350" class="aspect-btn py-1.5 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">4:5</button>
+          <button type="button" data-ratio="original" data-i18n="canvas.original" class="aspect-btn py-1.5 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">Original</button>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-white/[0.03] border border-white/[0.07] rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-            <span class="text-[10px] text-zinc-500">عرض</span>
-            <input type="number" id="customWidth" value="1080" min="240" max="3840" step="2" class="w-16 bg-transparent text-xs font-mono text-white text-left focus:outline-none" />
+        <div class="grid grid-cols-2 gap-1.5">
+          <div class="framer-card rounded-md px-2.5 py-1.5 flex items-center justify-between">
+            <span data-i18n="canvas.width" class="text-[10px] text-zinc-500">W</span>
+            <input type="number" id="customWidth" value="1080" min="240" max="3840" step="2" class="w-16 bg-transparent text-[11px] font-mono text-white text-end focus:outline-none" />
           </div>
-          <div class="bg-white/[0.03] border border-white/[0.07] rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-            <span class="text-[10px] text-zinc-500">ارتفاع</span>
-            <input type="number" id="customHeight" value="1440" min="240" max="3840" step="2" class="w-16 bg-transparent text-xs font-mono text-white text-left focus:outline-none" />
+          <div class="framer-card rounded-md px-2.5 py-1.5 flex items-center justify-between">
+            <span data-i18n="canvas.height" class="text-[10px] text-zinc-500">H</span>
+            <input type="number" id="customHeight" value="1440" min="240" max="3840" step="2" class="w-16 bg-transparent text-[11px] font-mono text-white text-end focus:outline-none" />
           </div>
         </div>
       </section>
 
-      <!-- لایه‌ها -->
+      <div class="h-px bg-white/[0.06]"></div>
+
+      <!-- Layers -->
       <section class="space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-medium text-zinc-400">لایه‌ها</span>
-          <button type="button" id="btnCenterSelected" class="text-[11px] text-zinc-400 hover:text-white transition">مرکزچین</button>
+          <span data-i18n="panel.layers" class="text-[11px] font-medium text-zinc-400 tracking-wide">Layers</span>
+          <button type="button" id="btnCenterSelected" data-i18n="layers.center" class="text-[11px] text-zinc-400 hover:text-white transition">Center</button>
         </div>
 
-        <div class="space-y-1.5">
-          <button type="button" id="selectGlassLayerBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition">
-            <span>لایه شیشه مایع</span>
+        <div class="space-y-1">
+          <button type="button" id="selectGlassLayerBtn" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] bg-white/[0.08] text-white transition">
+            <span data-i18n="layers.glass">Liquid Glass Layer</span>
             <span id="glassDimTag" class="font-mono text-[10px] text-zinc-400">690×920</span>
           </button>
 
-          <button type="button" id="selectOverlayLayerBtn" class="hidden w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
-            <span>لایه تصویر افزودنی</span>
+          <button type="button" id="selectOverlayLayerBtn" class="hidden w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
+            <span data-i18n="layers.overlay">Overlay Image</span>
             <span id="overlayDimTag" class="font-mono text-[10px] text-zinc-500">400×400</span>
           </button>
 
-          <button type="button" id="selectBgLayerBtn" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
-            <span>لایه پس‌زمینه</span>
+          <button type="button" id="selectBgLayerBtn" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition">
+            <span data-i18n="layers.background">Background Layer</span>
             <span id="bgDimTag" class="font-mono text-[10px] text-zinc-500">1080×1440</span>
           </button>
         </div>
 
-        <div id="overlayControlsBox" class="hidden space-y-2 pt-1.5 px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+        <div id="overlayControlsBox" class="hidden space-y-2 pt-1.5 px-2.5 py-2 rounded-lg framer-card">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-zinc-400">چینش تصویر</span>
-            <button type="button" id="btnToggleOverlayOrder" class="px-2 py-0.5 rounded bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200 transition">روی شیشه</button>
+            <span data-i18n="layers.overlayOrder" class="text-zinc-400">Overlay Order</span>
+            <button type="button" id="btnToggleOverlayOrder" class="px-2 py-0.5 rounded bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200 transition">Above Glass</button>
           </div>
           <div class="space-y-1">
             <div class="flex justify-between text-[11px]">
-              <span class="text-zinc-400">شفافیت تصویر</span>
+              <span data-i18n="layers.overlayOpacity" class="text-zinc-400">Overlay Opacity</span>
               <span id="valOverlayOpacity" class="font-mono text-zinc-300">100%</span>
             </div>
             <input type="range" id="ctrlOverlayOpacity" min="0" max="100" value="100" />
           </div>
         </div>
 
-        <div class="flex items-center gap-2 pt-1">
-          <button type="button" id="btnFitBgToCanvas" class="flex-1 py-1.5 rounded-lg text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] transition">
-            پر کردن کادر
+        <div class="flex items-center gap-1.5 pt-1">
+          <button type="button" id="btnFitBgToCanvas" data-i18n="layers.fitBg" class="flex-1 py-1.5 rounded-md text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] transition">
+            Fill Canvas
           </button>
-          <button type="button" id="btnResetGlassTransform" class="flex-1 py-1.5 rounded-lg text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] transition">
-            اندازه اولیه شیشه
+          <button type="button" id="btnResetGlassTransform" data-i18n="layers.resetGlass" class="flex-1 py-1.5 rounded-md text-[11px] text-zinc-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] transition">
+            Reset Size
           </button>
         </div>
       </section>
     </aside>
 
-    <!-- ستون میانی: پیش‌نمایش و تایم‌لاین -->
-    <div class="lg:col-span-6 flex flex-col order-1 lg:order-2 min-h-[520px] lg:h-[calc(100vh-53px)]">
+    <!-- Center Column: Viewport & Timeline -->
+    <div class="lg:col-span-6 flex flex-col order-1 lg:order-2 min-h-[520px] lg:h-[calc(100vh-48px)]">
 
-      <!-- بوم پیش‌نمایش -->
+      <!-- Preview Canvas -->
       <section class="checker-bg relative flex-1 flex items-center justify-center p-5 overflow-hidden">
         <span id="selectionHintText" class="hidden"></span>
 
-        <button type="button" id="btnToggleRawMask" class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-lg bg-black/60 hover:bg-black/80 text-[11px] text-zinc-300 border border-white/10 transition flex items-center gap-1.5">
-          <span id="dotRawMask" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
-          <span id="txtRawMask">نمایش: شیشه مایع</span>
+        <button type="button" id="btnToggleRawMask" class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-[#111114]/85 backdrop-blur-md hover:bg-[#18181c] text-[11px] text-zinc-300 border border-white/[0.08] transition flex items-center gap-1.5">
+          <span id="dotRawMask" class="w-1.5 h-1.5 rounded-full bg-[#0099ff]"></span>
+          <span id="txtRawMask">View: Liquid Glass</span>
         </button>
 
         <div id="viewportStage" class="relative flex items-center justify-center w-full h-full max-h-[58vh] lg:max-h-[62vh]">
-          <div id="canvasWrapper" class="relative inline-flex items-center justify-center shadow-2xl rounded-lg overflow-hidden border border-white/10">
+          <div id="canvasWrapper" class="relative inline-flex items-center justify-center shadow-2xl rounded-lg overflow-hidden border border-white/[0.08]">
             <canvas id="glCanvas" class="block max-w-full max-h-[57vh] lg:max-h-[61vh] w-auto h-auto"></canvas>
             <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full cursor-default touch-none"></canvas>
+
+            <!-- Empty Canvas Hint (shown when no mask & no background loaded) -->
+            <div id="canvasEmptyHint" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+              <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-400 mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <p data-i18n="empty.title" class="text-xs font-medium text-zinc-200">No layers yet</p>
+              <p data-i18n="empty.subtitle" class="text-[11px] text-zinc-500 mt-1 max-w-[230px] leading-relaxed">Upload an SVG, Lottie, or Image mask and a background from the left panel to begin.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- تایم‌لاین مینیمال -->
-      <section class="bg-[#0d0f14] border-t border-white/[0.07] px-4 py-3 flex flex-col gap-2.5 z-20">
+      <!-- Minimal Framer-style Timeline -->
+      <section class="bg-[#111114] border-t border-white/[0.06] px-4 py-2.5 flex flex-col gap-2 z-20">
 
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button type="button" id="btnPlayPause" class="px-3 py-1 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btnPlayPause" class="px-2.5 py-1 rounded-md bg-white text-black hover:bg-zinc-200 text-[11px] font-semibold flex items-center gap-1.5 transition">
               <svg id="iconPause" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                 <rect x="6" y="4" width="4" height="16" rx="1" />
                 <rect x="14" y="4" width="4" height="16" rx="1" />
@@ -285,36 +324,35 @@
               <svg id="iconPlay" class="w-3 h-3 hidden" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
-              <span id="txtPlayPause">توقف</span>
+              <span id="txtPlayPause">Pause</span>
             </button>
 
-            <button type="button" id="btnSeekStart" title="ابتدا" class="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">
+            <button type="button" id="btnSeekStart" data-i18n-title="timeline.seekStart" title="Go to start" class="p-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 transition">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="19 20 9 12 19 4 19 20" />
                 <line x1="5" y1="19" x2="5" y2="5" />
               </svg>
             </button>
 
-            <div class="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.07] font-mono text-xs text-zinc-300 flex items-center gap-1.5" dir="ltr">
+            <div class="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/[0.07] font-mono text-[11px] text-zinc-300 flex items-center gap-1.5" dir="ltr">
               <span id="timeCurrentDisplay" class="text-white">00:00.0</span>
               <span class="text-zinc-600">/</span>
-              <input type="number" id="timelineDurationInput" value="10.0" min="1" max="600" step="0.5" title="مدت تایم‌لاین (ثانیه)" class="w-12 bg-white/[0.06] rounded px-1 py-0.5 text-center text-xs font-mono text-white focus:outline-none" />
+              <input type="number" id="timelineDurationInput" value="10.0" min="1" max="600" step="0.5" data-i18n-title="timeline.durationTitle" title="Timeline duration (sec)" class="w-11 bg-white/[0.06] rounded px-1 py-0.5 text-center text-[11px] font-mono text-white focus:outline-none" />
               <span class="text-[10px] text-zinc-500">s</span>
             </div>
           </div>
 
-          <!-- تنظیم دقیق زمان ترک انتخابی و صدا -->
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-400" dir="ltr">
               <span id="activeTrackTimingBadge" class="hidden"></span>
               <span>Start:</span>
-              <input type="number" id="trackStartInput" value="0.0" min="0" max="599" step="0.1" class="w-12 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
+              <input type="number" id="trackStartInput" value="0.0" min="0" max="599" step="0.1" class="w-11 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
               <span>Dur:</span>
-              <input type="number" id="trackDurInput" value="10.0" min="0.2" max="600" step="0.1" class="w-12 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
-              <button type="button" id="btnResetTracksTiming" class="px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-[10px] text-zinc-400 transition">Reset</button>
+              <input type="number" id="trackDurInput" value="10.0" min="0.2" max="600" step="0.1" class="w-11 bg-white/[0.04] border border-white/[0.08] rounded px-1 py-0.5 font-mono text-[11px] text-white text-center focus:outline-none" />
+              <button type="button" id="btnResetTracksTiming" data-i18n="timeline.reset" class="px-1.5 py-0.5 rounded bg-white/[0.04] hover:bg-white/[0.08] text-[10px] text-zinc-400 transition">Reset</button>
             </div>
 
-            <button type="button" id="btnToggleMute" class="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 text-xs flex items-center gap-1 transition">
+            <button type="button" id="btnToggleMute" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 text-[11px] flex items-center gap-1 transition">
               <svg id="iconSoundOn" class="w-3.5 h-3.5 text-zinc-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -324,14 +362,14 @@
                 <line x1="23" y1="9" x2="17" y2="15" />
                 <line x1="17" y1="9" x2="23" y2="15" />
               </svg>
-              <span id="txtMuteStatus" class="text-[11px]">صدا</span>
+              <span id="txtMuteStatus" class="text-[11px]">Sound</span>
             </button>
             <input type="range" id="ctrlVolume" min="0" max="100" value="100" class="hidden" />
           </div>
         </div>
 
-        <!-- خط زمان و ترک‌ها -->
-        <div id="timelineContainer" dir="ltr" class="relative bg-[#08090c] border border-white/[0.07] rounded-xl p-2 cursor-pointer select-none">
+        <!-- Timeline Tracks -->
+        <div id="timelineContainer" dir="ltr" class="relative bg-[#09090b] border border-white/[0.06] rounded-lg p-2 cursor-pointer select-none">
           <div id="timelineRuler" class="h-3.5 flex items-center justify-between px-1 text-[9px] font-mono text-zinc-600 mb-1">
             <span>0.0s</span>
             <span id="rulerTick25">2.5s</span>
@@ -342,53 +380,53 @@
 
           <div id="timelineTracksArea" class="space-y-1.5 relative">
             <div class="h-6 rounded-md bg-white/[0.02] relative overflow-hidden">
-              <div id="glassTrackBar" data-track="glass" title="برای نمایش و ویرایش کی‌فریم‌ها دابل‌کلیک کنید" class="absolute top-0 bottom-0 rounded-md bg-sky-500/20 border border-sky-400/60 flex items-center justify-between px-2 text-[10px] text-sky-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
+              <div id="glassTrackBar" data-track="glass" data-i18n-title="timeline.doubleClickHint" title="Double-click to expand and edit keyframes" class="absolute top-0 bottom-0 rounded-md bg-[#0099ff]/20 border border-[#0099ff]/60 flex items-center justify-between px-2 text-[10px] text-sky-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
                 <div data-trim="left" data-track="glass" class="w-2 h-full -ml-1.5 cursor-ew-resize"></div>
                 <span class="truncate pointer-events-none flex items-center gap-1.5">
-                  <span>Glass Layer</span>
-                  <span id="glassKfBadge" class="text-[9px] text-sky-300/80 bg-sky-400/15 px-1 rounded">◆ کی‌فریم</span>
+                  <span data-i18n="timeline.glassLayer">Glass Layer</span>
+                  <span id="glassKfBadge" class="text-[9px] text-sky-300/90 bg-[#0099ff]/20 px-1 rounded">◆ Keyframes</span>
                 </span>
                 <span id="glassTrackTimeTag" class="font-mono text-[9px] opacity-80 pointer-events-none">0.0s - 10.0s</span>
                 <div data-trim="right" data-track="glass" class="w-2 h-full -mr-1.5 cursor-ew-resize"></div>
               </div>
             </div>
 
-            <!-- پنل بازشونده کی‌فریم‌ها و ترنزیشن‌ها (با دابل‌کلیک روی لایه شیشه) -->
-            <div id="glassKeyframesPanel" class="hidden rounded-lg bg-[#0b0d12] border border-sky-500/25 p-2 space-y-2">
+            <!-- Expandable Keyframes Panel -->
+            <div id="glassKeyframesPanel" class="hidden rounded-lg bg-[#0d0e12] border border-[#0099ff]/30 p-2 space-y-2">
               <div class="h-6 rounded bg-white/[0.02] border border-white/[0.05] relative overflow-visible">
                 <div id="glassKeyframesTrackSpan" class="absolute top-0 bottom-0" style="left: 0%; width: 100%;"></div>
               </div>
-              <div id="keyframeEasingBar" dir="rtl" class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-0.5">
+              <div id="keyframeEasingBar" dir="ltr" class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-0.5">
                 <div class="flex items-center gap-2">
-                  <span id="selectedKfLabel" class="text-sky-300 font-medium">کی‌فریم ۱ (0.00s)</span>
+                  <span id="selectedKfLabel" class="text-sky-300 font-medium">Keyframe 1 (0.00s)</span>
                   <select id="ctrlKeyframeEasing" class="bg-white/[0.06] border border-white/10 rounded-md px-2 py-1 text-[11px] text-white focus:outline-none">
-                    <option value="linear">Linear (یکنواخت)</option>
-                    <option value="quick">Quick (سریع و تیز)</option>
-                    <option value="easeIn">Ease-In (شروع نرم)</option>
-                    <option value="easeOut">Ease-Out (پایان نرم)</option>
-                    <option value="easeInOut">Ease-In-Out (نرم دوطرفه)</option>
-                    <option value="smooth">Smooth / Expo (کشیده)</option>
-                    <option value="spring">Spring (فنری)</option>
-                    <option value="bounce">Bounce (ارتجاعی)</option>
-                    <option value="step">Step (پله‌ای)</option>
+                    <option value="linear" data-i18n="easing.linear">Linear</option>
+                    <option value="quick" data-i18n="easing.quick">Quick</option>
+                    <option value="easeIn" data-i18n="easing.easeIn">Ease-In</option>
+                    <option value="easeOut" data-i18n="easing.easeOut">Ease-Out</option>
+                    <option value="easeInOut" data-i18n="easing.easeInOut">Ease-In-Out</option>
+                    <option value="smooth" data-i18n="easing.smooth">Smooth / Expo</option>
+                    <option value="spring" data-i18n="easing.spring">Spring</option>
+                    <option value="bounce" data-i18n="easing.bounce">Bounce</option>
+                    <option value="step" data-i18n="easing.step">Step</option>
                   </select>
-                  <button type="button" id="btnApplyEasingAll" class="px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/30 transition text-[10px]">
-                    اعمال به همه
+                  <button type="button" id="btnApplyEasingAll" data-i18n="kf.applyAll" class="px-2 py-1 rounded-md bg-[#0099ff]/20 hover:bg-[#0099ff]/30 text-sky-200 border border-[#0099ff]/35 transition text-[10px]">
+                    Apply to All
                   </button>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" id="btnResetKeyframes" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 transition text-[10px]">
-                    ریست کی‌فریم‌ها
+                  <button type="button" id="btnResetKeyframes" data-i18n="kf.reset" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 transition text-[10px]">
+                    Reset Keyframes
                   </button>
-                  <button type="button" id="btnCloseKeyframes" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white transition text-[10px]">
-                    بستن
+                  <button type="button" id="btnCloseKeyframes" data-i18n="kf.close" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.1] text-zinc-400 hover:text-white transition text-[10px]">
+                    Close
                   </button>
                 </div>
               </div>
             </div>
 
             <div class="h-6 rounded-md bg-white/[0.02] relative overflow-hidden">
-              <div id="bgTrackBar" data-track="bg" class="absolute top-0 bottom-0 rounded-md bg-zinc-500/20 border border-zinc-400/50 flex items-center justify-between px-2 text-[10px] text-zinc-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
+              <div id="bgTrackBar" data-track="bg" class="absolute top-0 bottom-0 rounded-md bg-zinc-500/20 border border-zinc-400/40 flex items-center justify-between px-2 text-[10px] text-zinc-200 cursor-grab active:cursor-grabbing" style="left: 0%; width: 100%;">
                 <div data-trim="left" data-track="bg" class="w-2 h-full -ml-1.5 cursor-ew-resize"></div>
                 <span id="timelineVideoTrackLabel" class="truncate pointer-events-none">Background</span>
                 <span id="timelineVideoDurTag" class="font-mono text-[9px] opacity-80 pointer-events-none">0.0s - 10.0s</span>
@@ -404,107 +442,107 @@
       </section>
     </div>
 
-    <!-- پنل چپ: اسلایدرهای مینیمال افکت -->
-    <aside class="lg:col-span-3 bg-[#0d0f14] border-t lg:border-t-0 lg:border-r border-white/[0.07] p-5 overflow-y-auto flex flex-col gap-4 order-3">
-      <span class="block text-[11px] font-medium text-zinc-400">تنظیمات نوری شیشه</span>
+    <!-- Right/End Panel: Optical & Background Controls -->
+    <aside class="lg:col-span-3 bg-[#111114] border-t lg:border-t-0 lg:border-s border-white/[0.06] p-4 overflow-y-auto flex flex-col gap-3.5 order-3">
+      <span data-i18n="panel.optics" class="block text-[11px] font-medium text-zinc-400 tracking-wide">Glass Optics</span>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">انحنای لبه (Bevel)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="optics.bevel" class="text-zinc-300">Bevel Curvature</span>
           <span id="valThickness" class="font-mono text-zinc-400">68%</span>
         </div>
         <input type="range" id="ctrlThickness" min="15" max="100" value="68" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">شکست نور (Refraction)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="optics.refraction" class="text-zinc-300">Refraction (IOR)</span>
           <span id="valIor" class="font-mono text-zinc-400">1.52</span>
         </div>
         <input type="range" id="ctrlIor" min="105" max="230" value="152" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">پاشش منشوری</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="optics.dispersion" class="text-zinc-300">Chromatic Dispersion</span>
           <span id="valDispersion" class="font-mono text-zinc-400">45%</span>
         </div>
         <input type="range" id="ctrlDispersion" min="0" max="100" value="45" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">مات‌شدگی (Frosted Blur)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="optics.frostBlur" class="text-zinc-300">Frosted Blur</span>
           <span id="valFrostBlur" class="font-mono text-zinc-400">0%</span>
         </div>
         <input type="range" id="ctrlFrostBlur" min="0" max="100" value="0" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">غنای رنگ (Saturation)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="optics.saturation" class="text-zinc-300">Saturation</span>
           <span id="valSaturation" class="font-mono text-zinc-400">105%</span>
         </div>
         <input type="range" id="ctrlSaturation" min="0" max="200" value="105" />
       </div>
 
       <div class="h-px bg-white/[0.06] my-0.5"></div>
-      <span class="block text-[11px] font-medium text-zinc-400">نور، رنگ و لایه گلس</span>
+      <span data-i18n="panel.lighting" class="block text-[11px] font-medium text-zinc-400 tracking-wide">Lighting & Layer</span>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">زاویه نور</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.angle" class="text-zinc-300">Light Angle</span>
           <span id="valLightAngle" class="font-mono text-zinc-400">315°</span>
         </div>
         <input type="range" id="ctrlLightAngle" min="0" max="360" value="315" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">شدت نور</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.intensity" class="text-zinc-300">Light Intensity</span>
           <span id="valLightIntensity" class="font-mono text-zinc-400">55%</span>
         </div>
         <input type="range" id="ctrlLightIntensity" min="0" max="100" value="55" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">درخشش لبه (Edge Glow)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.edgeGlow" class="text-zinc-300">Edge Glow</span>
           <span id="valEdgeGlow" class="font-mono text-zinc-400">35%</span>
         </div>
         <input type="range" id="ctrlEdgeGlow" min="0" max="100" value="35" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">سایه</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.shadow" class="text-zinc-300">Drop Shadow</span>
           <span id="valShadow" class="font-mono text-zinc-400">35%</span>
         </div>
         <input type="range" id="ctrlShadow" min="0" max="100" value="35" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">شفافیت شیشه (Opacity)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.opacity" class="text-zinc-300">Glass Opacity</span>
           <span id="valGlassOpacity" class="font-mono text-zinc-400">100%</span>
         </div>
         <input type="range" id="ctrlGlassOpacity" min="0" max="100" value="100" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">چرخش لایه (Rotation)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="lighting.rotation" class="text-zinc-300">Layer Rotation</span>
           <span id="valGlassRotation" class="font-mono text-zinc-400">0°</span>
         </div>
         <input type="range" id="ctrlGlassRotation" min="-180" max="180" value="0" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-zinc-300">ته‌رنگ شیشه (Tint)</span>
+        <div class="flex items-center justify-between text-[11px]">
+          <span data-i18n="lighting.tint" class="text-zinc-300">Glass Tint</span>
           <div class="flex items-center gap-2">
             <span id="valTintOpacity" class="font-mono text-zinc-400">0%</span>
-            <input type="color" id="ctrlTintColor" value="#ffffff" class="w-5 h-5 rounded border border-white/15 bg-transparent cursor-pointer p-0" />
+            <input type="color" id="ctrlTintColor" value="#ffffff" class="w-4 h-4 rounded border border-white/15 bg-transparent cursor-pointer p-0" />
           </div>
         </div>
         <input type="range" id="ctrlTintOpacity" min="0" max="80" value="0" />
@@ -512,14 +550,14 @@
 
       <div class="grid grid-cols-2 gap-2 pt-0.5">
         <div class="space-y-1">
-          <div class="flex justify-between text-[11px]">
+          <div class="flex justify-between text-[10px]">
             <span class="text-zinc-400">Fade In</span>
             <span id="valGlassFadeIn" class="font-mono text-zinc-300">0.0s</span>
           </div>
           <input type="range" id="ctrlGlassFadeIn" min="0" max="50" value="0" />
         </div>
         <div class="space-y-1">
-          <div class="flex justify-between text-[11px]">
+          <div class="flex justify-between text-[10px]">
             <span class="text-zinc-400">Fade Out</span>
             <span id="valGlassFadeOut" class="font-mono text-zinc-300">0.0s</span>
           </div>
@@ -528,54 +566,54 @@
       </div>
 
       <div class="h-px bg-white/[0.06] my-0.5"></div>
-      <span class="block text-[11px] font-medium text-zinc-400">افکت‌های پس‌زمینه</span>
+      <span data-i18n="panel.bgFx" class="block text-[11px] font-medium text-zinc-400 tracking-wide">Background FX</span>
 
       <div class="space-y-1.5">
-        <select id="ctrlBgFilter" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
-          <option value="0">فیلتر: بدون افکت (اصلی)</option>
-          <option value="1">سیاه‌وسفید (B&W)</option>
-          <option value="2">سینمایی (Cinematic)</option>
-          <option value="3">نوستالژی (Vintage)</option>
-          <option value="4">سرد و فیروزه‌ای (Cool)</option>
-          <option value="5">معکوس (Invert)</option>
+        <select id="ctrlBgFilter" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[11px] text-white focus:outline-none">
+          <option value="0" data-i18n="bgFilter.none">Filter: None (Original)</option>
+          <option value="1" data-i18n="bgFilter.bw">B&amp;W</option>
+          <option value="2" data-i18n="bgFilter.cinematic">Cinematic</option>
+          <option value="3" data-i18n="bgFilter.vintage">Vintage</option>
+          <option value="4" data-i18n="bgFilter.cool">Cool Teal</option>
+          <option value="5" data-i18n="bgFilter.invert">Invert</option>
         </select>
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">تاری پس‌زمینه (Bg Blur)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="bgFx.blur" class="text-zinc-300">Background Blur</span>
           <span id="valBgBlur" class="font-mono text-zinc-400">0%</span>
         </div>
         <input type="range" id="ctrlBgBlur" min="0" max="100" value="0" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">روشنایی پس‌زمینه</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="bgFx.brightness" class="text-zinc-300">Brightness</span>
           <span id="valBgBrightness" class="font-mono text-zinc-400">100%</span>
         </div>
         <input type="range" id="ctrlBgBrightness" min="50" max="150" value="100" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">کنتراست پس‌زمینه</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="bgFx.contrast" class="text-zinc-300">Contrast</span>
           <span id="valBgContrast" class="font-mono text-zinc-400">100%</span>
         </div>
         <input type="range" id="ctrlBgContrast" min="50" max="150" value="100" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">اشباع رنگ پس‌زمینه</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="bgFx.saturation" class="text-zinc-300">Color Saturation</span>
           <span id="valBgSaturation" class="font-mono text-zinc-400">100%</span>
         </div>
         <input type="range" id="ctrlBgSaturation" min="0" max="200" value="100" />
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex justify-between text-xs">
-          <span class="text-zinc-300">تیره‌کردن حاشیه (Vignette)</span>
+        <div class="flex justify-between text-[11px]">
+          <span data-i18n="bgFx.vignette" class="text-zinc-300">Vignette</span>
           <span id="valBgVignette" class="font-mono text-zinc-400">0%</span>
         </div>
         <input type="range" id="ctrlBgVignette" min="0" max="100" value="0" />
@@ -583,36 +621,36 @@
     </aside>
   </div>
 
-  <!-- مودال مینیمال خروجی MP4 -->
+  <!-- MP4 Export Modal -->
   <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-[#12141b] w-full max-w-sm rounded-2xl p-5 border border-white/10 shadow-2xl space-y-4">
+    <div class="bg-[#141418] w-full max-w-sm rounded-xl p-5 border border-white/[0.08] shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-white">خروجی MP4</h3>
-        <button id="btnCloseModal" type="button" class="text-zinc-400 hover:text-white p-1">✕</button>
+        <h3 data-i18n="export.title" class="text-xs font-semibold text-white">Export MP4</h3>
+        <button id="btnCloseModal" type="button" class="text-zinc-400 hover:text-white p-1 text-xs">✕</button>
       </div>
 
-      <div id="exportForm" class="space-y-3.5">
+      <div id="exportForm" class="space-y-3">
         <div class="space-y-1">
-          <label class="block text-[11px] text-zinc-400">مدت خروجی</label>
-          <select id="exportDurationMode" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
-            <option value="timeline" selected>کل مدت تایم‌لاین</option>
-            <option value="5">۵ ثانیه</option>
-            <option value="10">۱۰ ثانیه</option>
-            <option value="15">۱۵ ثانیه</option>
+          <label data-i18n="export.duration" class="block text-[11px] text-zinc-400">Duration</label>
+          <select id="exportDurationMode" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="timeline" data-i18n="export.durTimeline" selected>Full Timeline</option>
+            <option value="5" data-i18n="export.dur5">5 Seconds</option>
+            <option value="10" data-i18n="export.dur10">10 Seconds</option>
+            <option value="15" data-i18n="export.dur15">15 Seconds</option>
           </select>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div class="space-y-1">
-            <label class="block text-[11px] text-zinc-400">فریم‌ریت</label>
-            <select id="exportFps" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+            <label data-i18n="export.fps" class="block text-[11px] text-zinc-400">Frame Rate</label>
+            <select id="exportFps" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
               <option value="30" selected>30 FPS</option>
               <option value="60">60 FPS</option>
             </select>
           </div>
           <div class="space-y-1">
-            <label class="block text-[11px] text-zinc-400">کیفیت</label>
-            <select id="exportBitrate" class="w-full bg-white/[0.04] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+            <label data-i18n="export.quality" class="block text-[11px] text-zinc-400">Quality</label>
+            <select id="exportBitrate" class="w-full bg-white/[0.04] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
               <option value="12000000">12 Mbps</option>
               <option value="20000000" selected>20 Mbps</option>
               <option value="30000000">30 Mbps</option>
@@ -621,27 +659,77 @@
         </div>
 
         <div class="text-[11px] text-zinc-400 flex justify-between pt-1">
-          <span>ابعاد خروجی:</span>
+          <span data-i18n="export.outputSize">Output Size:</span>
           <span id="modalResInfo" class="font-mono text-zinc-200">1080×1440</span>
         </div>
 
-        <button id="btnStartRender" type="button" class="w-full py-2.5 rounded-xl font-semibold text-xs bg-white text-black hover:bg-zinc-200 transition">
-          ساخت فایل MP4
+        <button id="btnStartRender" type="button" data-i18n="export.start" class="w-full py-2 rounded-lg font-semibold text-xs bg-[#0099ff] text-white hover:bg-[#1aa3ff] transition">
+          Render MP4
         </button>
       </div>
 
       <div id="exportProgressBox" class="hidden space-y-3 py-2">
         <div class="flex items-center justify-between text-xs">
-          <span id="exportStatusText" class="text-zinc-300">در حال پردازش...</span>
+          <span id="exportStatusText" class="text-zinc-300">Rendering...</span>
           <span id="exportPercentText" class="font-mono text-white">0%</span>
         </div>
         <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div id="exportProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%"></div>
+          <div id="exportProgressBar" class="h-full bg-[#0099ff] transition-all duration-150" style="width: 0%"></div>
         </div>
-        <button id="btnCancelRender" type="button" class="w-full py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white bg-white/[0.04] transition">
-          لغو
+        <button id="btnCancelRender" type="button" data-i18n="export.cancel" class="w-full py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white bg-white/[0.04] transition">
+          Cancel
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#141418] w-full max-w-sm rounded-xl p-5 border border-white/[0.08] shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-[#0099ff] text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h3 data-i18n="about.title" class="text-xs font-semibold text-white">Liquid Glass Studio</h3>
+            <span class="text-[10px] font-mono text-zinc-400">v1.4.0</span>
+          </div>
+        </div>
+        <button id="btnCloseAboutModal" type="button" class="text-zinc-400 hover:text-white p-1 text-xs">✕</button>
+      </div>
+
+      <p data-i18n="about.desc" class="text-[11px] text-zinc-400 leading-relaxed">
+        Real-time WebGL2 refractive liquid glass optical &amp; motion studio with Jump Flooding SDF, keyframe timing, and client-side WebCodecs MP4 export.
+      </p>
+
+      <div class="space-y-2 rounded-lg bg-white/[0.025] border border-white/[0.06] p-3 text-[11px]">
+        <div class="flex items-center justify-between">
+          <span data-i18n="about.authorLabel" class="text-zinc-400">Created by</span>
+          <span data-i18n="about.authorName" class="font-medium text-zinc-200">Arash Asghari</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-i18n="about.versionLabel" class="text-zinc-400">Version</span>
+          <span class="font-mono text-zinc-200">v1.4.0</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-i18n="about.githubLabel" class="text-zinc-400">GitHub</span>
+          <a href="https://github.com/arashpush/liquid-glass-studio" target="_blank" rel="noopener noreferrer" class="font-medium text-[#0099ff] hover:underline flex items-center gap-1" dir="ltr">
+            <span>arashpush/liquid-glass-studio</span>
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="15 3 21 3 21 9" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="10" y1="14" x2="21" y2="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <button id="btnAboutDone" type="button" data-i18n="about.close" class="w-full py-2 rounded-lg text-xs font-medium text-zinc-200 bg-white/[0.06] hover:bg-white/[0.1] transition">
+        Close
+      </button>
     </div>
   </div>
 
@@ -657,7 +745,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <script>
-    // بارگذاری اختیاری DotLottie به صورت غیرمسدودکننده
+    // Optional non-blocking DotLottie loader
     let DotLottieClass = null;
     try {
       import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web/+esm')
@@ -665,44 +753,281 @@
         .catch(() => {});
     } catch (e) {}
 
-    const DEFAULT_ANIMATED_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 1000" width="750" height="1000">
-        <defs>
-          <style>
-            @keyframes lensFloat1 {
-              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-              50% { transform: translate(8px, -10px) rotate(1.5deg); }
-            }
-            @keyframes lensFloat2 {
-              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-              50% { transform: translate(-10px, 8px) rotate(-1.2deg); }
-            }
-            @keyframes lensFloat3 {
-              0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-              50% { transform: translate(7px, -7px) rotate(0.8deg); }
-            }
-            .drop-top { transform-origin: 365px 225px; animation: lensFloat1 7s ease-in-out infinite; }
-            .drop-mid { transform-origin: 365px 480px; animation: lensFloat2 8.2s ease-in-out infinite; }
-            .drop-bot { transform-origin: 375px 755px; animation: lensFloat3 9.4s ease-in-out infinite; }
-          </style>
-        </defs>
-        <g class="drop-top">
-          <path d="M 355 102 C 425 100, 456 175, 464 258 C 471 325, 434 356, 384 356 C 326 356, 276 284, 271 212 C 266 144, 304 104, 355 102 Z" fill="#ffffff" />
-        </g>
-        <g class="drop-mid">
-          <path d="M 305 366 C 415 364, 542 438, 554 508 C 564 568, 492 604, 382 602 C 254 600, 182 554, 184 480 C 186 408, 236 368, 305 366 Z" fill="#ffffff" />
-        </g>
-        <g class="drop-bot">
-          <path d="M 426 624 C 556 624, 628 692, 628 764 C 628 844, 514 880, 366 880 C 212 880, 112 842, 112 772 C 112 694, 238 624, 426 624 Z" fill="#ffffff" />
-        </g>
-      </svg>
-    `.trim();
+    const I18N = {
+      en: {
+        docTitle: 'Liquid Glass Studio',
+        'header.about': 'About',
+        'header.undo': 'Undo',
+        'header.undoTitle': 'Undo (Ctrl+Z)',
+        'header.reset': 'Reset',
+        'header.export': 'Export MP4',
+        'panel.assets': 'Assets',
+        'assets.maskTitle': 'SVG / Lottie / Image Mask',
+        'assets.bgTitle': 'Background Video or Image',
+        'assets.overlayTitle': 'Overlay Image (Logo / Graphic)',
+        'assets.choose': 'Browse',
+        'assets.none': 'None',
+        'assets.optional': 'Optional',
+        'assets.removeOverlay': '× Remove overlay image',
+        'assets.removeBg': '× Remove background media',
+        'assets.pingPong': 'Ping-Pong Playback',
+        'assets.seamlessLoop': 'Seamless Crossfade Loop',
+        'assets.crossfade': 'Crossfade Duration',
+        'panel.canvasSize': 'Canvas Size',
+        'canvas.original': 'Original',
+        'canvas.width': 'W',
+        'canvas.height': 'H',
+        'panel.layers': 'Layers',
+        'layers.center': 'Center',
+        'layers.glass': 'Liquid Glass Layer',
+        'layers.overlay': 'Overlay Image',
+        'layers.background': 'Background Layer',
+        'layers.overlayOrder': 'Overlay Order',
+        'layers.aboveGlass': 'Above Glass',
+        'layers.belowGlass': 'Below Glass',
+        'layers.overlayOpacity': 'Overlay Opacity',
+        'layers.fitBg': 'Fill Canvas',
+        'layers.resetGlass': 'Reset Size',
+        'empty.title': 'No layers yet',
+        'empty.subtitle': 'Upload an SVG, Lottie, or Image mask and a background from the left panel to begin.',
+        'view.glass': 'View: Liquid Glass',
+        'view.mask': 'View: Alpha Mask',
+        'view.sdf': 'View: SDF Field',
+        'timeline.play': 'Play',
+        'timeline.pause': 'Pause',
+        'timeline.seekStart': 'Go to start',
+        'timeline.durationTitle': 'Timeline duration (sec)',
+        'timeline.reset': 'Reset',
+        'timeline.sound': 'Sound',
+        'timeline.muted': 'Muted',
+        'timeline.glassLayer': 'Glass Layer',
+        'timeline.keyframesBadge': '◆ Keyframes',
+        'timeline.doubleClickHint': 'Double-click to expand and edit keyframes',
+        'timeline.background': 'Background',
+        'easing.linear': 'Linear',
+        'easing.quick': 'Quick',
+        'easing.easeIn': 'Ease-In',
+        'easing.easeOut': 'Ease-Out',
+        'easing.easeInOut': 'Ease-In-Out',
+        'easing.smooth': 'Smooth / Expo',
+        'easing.spring': 'Spring',
+        'easing.bounce': 'Bounce',
+        'easing.step': 'Step',
+        'kf.applyAll': 'Apply to All',
+        'kf.reset': 'Reset Keyframes',
+        'kf.close': 'Close',
+        'kf.label': 'Keyframe',
+        'panel.optics': 'Glass Optics',
+        'optics.bevel': 'Bevel Curvature',
+        'optics.refraction': 'Refraction (IOR)',
+        'optics.dispersion': 'Chromatic Dispersion',
+        'optics.frostBlur': 'Frosted Blur',
+        'optics.saturation': 'Saturation',
+        'panel.lighting': 'Lighting & Layer',
+        'lighting.angle': 'Light Angle',
+        'lighting.intensity': 'Light Intensity',
+        'lighting.edgeGlow': 'Edge Glow',
+        'lighting.shadow': 'Drop Shadow',
+        'lighting.opacity': 'Glass Opacity',
+        'lighting.rotation': 'Layer Rotation',
+        'lighting.tint': 'Glass Tint',
+        'panel.bgFx': 'Background FX',
+        'bgFilter.none': 'Filter: None (Original)',
+        'bgFilter.bw': 'B&W',
+        'bgFilter.cinematic': 'Cinematic',
+        'bgFilter.vintage': 'Vintage',
+        'bgFilter.cool': 'Cool Teal',
+        'bgFilter.invert': 'Invert',
+        'bgFx.blur': 'Background Blur',
+        'bgFx.brightness': 'Brightness',
+        'bgFx.contrast': 'Contrast',
+        'bgFx.saturation': 'Color Saturation',
+        'bgFx.vignette': 'Vignette',
+        'export.title': 'Export MP4',
+        'export.duration': 'Duration',
+        'export.durTimeline': 'Full Timeline',
+        'export.dur5': '5 Seconds',
+        'export.dur10': '10 Seconds',
+        'export.dur15': '15 Seconds',
+        'export.fps': 'Frame Rate',
+        'export.quality': 'Quality',
+        'export.outputSize': 'Output Size:',
+        'export.start': 'Render MP4',
+        'export.processing': 'Rendering...',
+        'export.cancel': 'Cancel',
+        'about.title': 'Liquid Glass Studio',
+        'about.desc': 'Real-time WebGL2 refractive liquid glass optical & motion studio with Jump Flooding SDF, keyframe timing, and client-side WebCodecs MP4 export.',
+        'about.authorLabel': 'Created by',
+        'about.authorName': 'Arash Asghari',
+        'about.versionLabel': 'Version',
+        'about.githubLabel': 'GitHub',
+        'about.close': 'Close',
+        'toast.undo': 'Reverted to previous step (Ctrl+Z)',
+        'toast.invalidSvg': 'Invalid SVG file.',
+        'toast.lottieLoaded': 'Lottie animation loaded.',
+        'toast.invalidLottie': 'Invalid Lottie JSON file.',
+        'toast.dotLottieOffline': 'dotLottie is unavailable offline.',
+        'toast.dotLottieLoaded': 'dotLottie animation loaded.',
+        'toast.easingAppliedAll': 'Easing applied to all keyframes.',
+        'toast.kfReset': 'Keyframes reset.',
+        'toast.svgLoaded': 'SVG mask loaded.',
+        'toast.imageMaskLoaded': 'Image loaded as glass mask.',
+        'toast.invalidMaskFormat': 'Supported formats: SVG, Lottie, or Image (PNG/JPG/WebP).',
+        'toast.selectImage': 'Please select an image file.',
+        'toast.overlayLoaded': 'Overlay image added to canvas.',
+        'toast.bgImageLoaded': 'Background image loaded.',
+        'toast.videoUnsupported': 'Video format is not supported by your browser.',
+        'toast.videoLoaded': 'Background video loaded.',
+        'toast.resetDone': 'Canvas cleared.',
+        'toast.selectMediaFirst': 'Upload a background video or image first.',
+        'toast.mp4Unsupported': 'MP4 export (WebCodecs) is not supported in this browser.',
+        'toast.renderCancelled': 'Export cancelled.',
+        'toast.renderError': 'Error rendering video.',
+        'toast.mp4Downloaded': 'MP4 exported successfully.'
+      },
+      fa: {
+        docTitle: 'استودیو Liquid Glass',
+        'header.about': 'درباره',
+        'header.undo': 'بازگشت',
+        'header.undoTitle': 'بازگشت به مرحله قبل (Ctrl+Z)',
+        'header.reset': 'بازنشانی',
+        'header.export': 'خروجی MP4',
+        'panel.assets': 'فایل‌ها',
+        'assets.maskTitle': 'فایل SVG / Lottie / تصویر',
+        'assets.bgTitle': 'ویدیو یا تصویر پس‌زمینه',
+        'assets.overlayTitle': 'افزودن تصویر (لوگو / لایه عکس)',
+        'assets.choose': 'انتخاب',
+        'assets.none': 'بدون فایل',
+        'assets.optional': 'اختیاری',
+        'assets.removeOverlay': '× حذف تصویر افزودنی',
+        'assets.removeBg': '× حذف پس‌زمینه آپلودی',
+        'assets.pingPong': 'پخش رفت‌وبرگشتی (برعکس در انتها)',
+        'assets.seamlessLoop': 'اتصال انتها به ابتدا (Loop پیوسته)',
+        'assets.crossfade': 'نرمی اتصال (Crossfade)',
+        'panel.canvasSize': 'ابعاد کادر',
+        'canvas.original': 'اصلی',
+        'canvas.width': 'عرض',
+        'canvas.height': 'ارتفاع',
+        'panel.layers': 'لایه‌ها',
+        'layers.center': 'مرکزچین',
+        'layers.glass': 'لایه شیشه مایع',
+        'layers.overlay': 'لایه تصویر افزودنی',
+        'layers.background': 'لایه پس‌زمینه',
+        'layers.overlayOrder': 'چینش تصویر',
+        'layers.aboveGlass': 'روی شیشه',
+        'layers.belowGlass': 'زیر شیشه',
+        'layers.overlayOpacity': 'شفافیت تصویر',
+        'layers.fitBg': 'پر کردن کادر',
+        'layers.resetGlass': 'اندازه اولیه شیشه',
+        'empty.title': 'هنوز لایه‌ای اضافه نشده',
+        'empty.subtitle': 'برای شروع، یک فایل SVG / Lottie / تصویر و پس‌زمینه را از پنل کناری بارگذاری کنید.',
+        'view.glass': 'نمایش: شیشه مایع',
+        'view.mask': 'نمایش: ماسک خام',
+        'view.sdf': 'نمایش: میدان SDF',
+        'timeline.play': 'پخش',
+        'timeline.pause': 'توقف',
+        'timeline.seekStart': 'ابتدا',
+        'timeline.durationTitle': 'مدت تایم‌لاین (ثانیه)',
+        'timeline.reset': 'ریست',
+        'timeline.sound': 'صدا',
+        'timeline.muted': 'بی‌صدا',
+        'timeline.glassLayer': 'لایه شیشه',
+        'timeline.keyframesBadge': '◆ کی‌فریم',
+        'timeline.doubleClickHint': 'برای نمایش و ویرایش کی‌فریم‌ها دابل‌کلیک کنید',
+        'timeline.background': 'پس‌زمینه',
+        'easing.linear': 'Linear (یکنواخت)',
+        'easing.quick': 'Quick (سریع و تیز)',
+        'easing.easeIn': 'Ease-In (شروع نرم)',
+        'easing.easeOut': 'Ease-Out (پایان نرم)',
+        'easing.easeInOut': 'Ease-In-Out (نرم دوطرفه)',
+        'easing.smooth': 'Smooth / Expo (کشیده)',
+        'easing.spring': 'Spring (فنری)',
+        'easing.bounce': 'Bounce (ارتجاعی)',
+        'easing.step': 'Step (پله‌ای)',
+        'kf.applyAll': 'اعمال به همه',
+        'kf.reset': 'ریست کی‌فریم‌ها',
+        'kf.close': 'بستن',
+        'kf.label': 'کی‌فریم',
+        'panel.optics': 'تنظیمات نوری شیشه',
+        'optics.bevel': 'انحنای لبه (Bevel)',
+        'optics.refraction': 'شکست نور (Refraction)',
+        'optics.dispersion': 'پاشش منشوری',
+        'optics.frostBlur': 'مات‌شدگی (Frosted Blur)',
+        'optics.saturation': 'غنای رنگ (Saturation)',
+        'panel.lighting': 'نور، رنگ و لایه گلس',
+        'lighting.angle': 'زاویه نور',
+        'lighting.intensity': 'شدت نور',
+        'lighting.edgeGlow': 'درخشش لبه (Edge Glow)',
+        'lighting.shadow': 'سایه',
+        'lighting.opacity': 'شفافیت شیشه (Opacity)',
+        'lighting.rotation': 'چرخش لایه (Rotation)',
+        'lighting.tint': 'ته‌رنگ شیشه (Tint)',
+        'panel.bgFx': 'افکت‌های پس‌زمینه',
+        'bgFilter.none': 'فیلتر: بدون افکت (اصلی)',
+        'bgFilter.bw': 'سیاه‌وسفید (B&W)',
+        'bgFilter.cinematic': 'سینمایی (Cinematic)',
+        'bgFilter.vintage': 'نوستالژی (Vintage)',
+        'bgFilter.cool': 'سرد و فیروزه‌ای (Cool)',
+        'bgFilter.invert': 'معکوس (Invert)',
+        'bgFx.blur': 'تاری پس‌زمینه (Bg Blur)',
+        'bgFx.brightness': 'روشنایی پس‌زمینه',
+        'bgFx.contrast': 'کنتراست پس‌زمینه',
+        'bgFx.saturation': 'اشباع رنگ پس‌زمینه',
+        'bgFx.vignette': 'تیره‌کردن حاشیه (Vignette)',
+        'export.title': 'خروجی MP4',
+        'export.duration': 'مدت خروجی',
+        'export.durTimeline': 'کل مدت تایم‌لاین',
+        'export.dur5': '۵ ثانیه',
+        'export.dur10': '۱۰ ثانیه',
+        'export.dur15': '۱۵ ثانیه',
+        'export.fps': 'فریم‌ریت',
+        'export.quality': 'کیفیت',
+        'export.outputSize': 'ابعاد خروجی:',
+        'export.start': 'ساخت فایل MP4',
+        'export.processing': 'در حال پردازش...',
+        'export.cancel': 'لغو',
+        'about.title': 'استودیو Liquid Glass',
+        'about.desc': 'استودیوی رندر نوری و موشن شیشه مایع (Liquid Glass) با WebGL2، میدان فاصله JFA، تایم‌لاین کی‌فریم و خروجی مستقیم MP4 در مرورگر.',
+        'about.authorLabel': 'سازنده',
+        'about.authorName': 'آرش اصغری',
+        'about.versionLabel': 'نسخه',
+        'about.githubLabel': 'گیت‌هاب',
+        'about.close': 'بستن',
+        'toast.undo': 'مرحله قبل بازگردانی شد (Ctrl+Z)',
+        'toast.invalidSvg': 'فایل SVG معتبر نیست.',
+        'toast.lottieLoaded': 'انیمیشن Lottie بارگذاری شد.',
+        'toast.invalidLottie': 'فایل Lottie JSON معتبر نیست.',
+        'toast.dotLottieOffline': 'پشتیبانی dotLottie در حالت آفلاین در دسترس نیست.',
+        'toast.dotLottieLoaded': 'انیمیشن dotLottie بارگذاری شد.',
+        'toast.easingAppliedAll': 'ترنزیشن روی همه کی‌فریم‌ها اعمال شد.',
+        'toast.kfReset': 'کی‌فریم‌ها بازنشانی شدند.',
+        'toast.svgLoaded': 'فایل SVG بارگذاری شد.',
+        'toast.imageMaskLoaded': 'تصویر به عنوان ماسک شیشه بارگذاری شد.',
+        'toast.invalidMaskFormat': 'فرمت مجاز: SVG، Lottie یا تصویر (PNG/JPG/WebP)',
+        'toast.selectImage': 'لطفاً یک فایل تصویر انتخاب کنید.',
+        'toast.overlayLoaded': 'تصویر افزودنی روی بوم قرار گرفت.',
+        'toast.bgImageLoaded': 'تصویر پس‌زمینه بارگذاری شد.',
+        'toast.videoUnsupported': 'فرمت ویدیو توسط مرورگر پشتیبانی نمی‌شود.',
+        'toast.videoLoaded': 'ویدیو بارگذاری شد.',
+        'toast.resetDone': 'بوم پاکسازی و بازنشانی شد.',
+        'toast.selectMediaFirst': 'ابتدا یک ویدیو یا تصویر انتخاب کنید.',
+        'toast.mp4Unsupported': 'مرورگر از ساخت MP4 پشتیبانی نمی‌کند.',
+        'toast.renderCancelled': 'لغو شد.',
+        'toast.renderError': 'خطا در ساخت ویدیو.',
+        'toast.mp4Downloaded': 'فایل MP4 دانلود شد.'
+      }
+    };
+
+    let currentLang = 'en';
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
 
     const state = {
       width: 1080,
       height: 1440,
       bgType: 'grid',
-      animType: 'svg',
+      animType: 'none',
       animNaturalW: 750,
       animNaturalH: 1000,
       glassLayer: { x: 540, y: 720, w: 690, h: 920 },
@@ -902,7 +1227,7 @@
       syncLayerUIStats();
       syncMediaToTimelineTime(state.currentTime, true);
       updateTimelinePlayheadUI();
-      showToast('مرحله قبل بازگردانی شد (Ctrl+Z)', 'info');
+      showToast(t('toast.undo'), 'info');
     }
 
     const glCanvas = document.getElementById('glCanvas');
@@ -930,28 +1255,22 @@
     function renderCreamGridBackground(w, h) {
       gridBgCanvas.width = w;
       gridBgCanvas.height = h;
-      gridBgCtx.fillStyle = '#fbf6ee';
+      gridBgCtx.fillStyle = '#0c0d11';
       gridBgCtx.fillRect(0, 0, w, h);
 
-      const cellSize = Math.max(36, Math.round(w / 15));
-      gridBgCtx.strokeStyle = 'rgba(28, 25, 23, 0.72)';
-      gridBgCtx.lineWidth = Math.max(1.25, w / 680);
+      const step = Math.max(24, Math.round(w / 32));
+      gridBgCtx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+      const r = Math.max(1, w / 900);
+      const offsetX = (w % step) * 0.5;
+      const offsetY = (h % step) * 0.5;
 
-      gridBgCtx.beginPath();
-      const offsetX = (w % cellSize) * 0.5;
-      const offsetY = (h % cellSize) * 0.5;
-
-      for (let x = offsetX; x <= w; x += cellSize) {
-        const px = Math.round(x) + 0.5;
-        gridBgCtx.moveTo(px, 0);
-        gridBgCtx.lineTo(px, h);
+      for (let x = offsetX; x <= w; x += step) {
+        for (let y = offsetY; y <= h; y += step) {
+          gridBgCtx.beginPath();
+          gridBgCtx.arc(x, y, r, 0, Math.PI * 2);
+          gridBgCtx.fill();
+        }
       }
-      for (let y = offsetY; y <= h; y += cellSize) {
-        const py = Math.round(y) + 0.5;
-        gridBgCtx.moveTo(0, py);
-        gridBgCtx.lineTo(w, py);
-      }
-      gridBgCtx.stroke();
     }
 
     function showToast(message, type = 'info') {
@@ -1155,7 +1474,7 @@
       }));
       state.selectedKeyframeIndex = 0;
       const badge = document.getElementById('glassKfBadge');
-      if (badge) badge.textContent = `◆ ${state.animKeyframes.length} کی‌فریم`;
+      if (badge) badge.textContent = `◆ ${state.animKeyframes.length} ${currentLang === 'fa' ? 'کی‌فریم' : 'KF'}`;
       if (state.keyframesExpanded) renderKeyframesUI();
     }
 
@@ -1261,7 +1580,7 @@
       const kf = kfs[idx];
       const lbl = document.getElementById('selectedKfLabel');
       const sel = document.getElementById('ctrlKeyframeEasing');
-      if (lbl) lbl.textContent = `کی‌فریم ${idx + 1} (${kf.time.toFixed(2)}s)`;
+      if (lbl) lbl.textContent = `${t('kf.label')} ${idx + 1} (${kf.time.toFixed(2)}s)`;
       if (sel) sel.value = kf.easing || 'linear';
     }
 
@@ -1351,21 +1670,51 @@
     }
 
     function syncLayerUIStats() {
-      document.getElementById('glassDimTag').textContent = `${Math.round(state.glassLayer.w)}×${Math.round(state.glassLayer.h)}`;
-      document.getElementById('bgDimTag').textContent = `${Math.round(state.bgLayer.w)}×${Math.round(state.bgLayer.h)}`;
+      document.getElementById('glassDimTag').textContent =
+        state.animType === 'none'
+          ? t('assets.none')
+          : `${Math.round(state.glassLayer.w)}×${Math.round(state.glassLayer.h)}`;
+      document.getElementById('bgDimTag').textContent =
+        state.bgType === 'grid'
+          ? t('assets.none')
+          : `${Math.round(state.bgLayer.w)}×${Math.round(state.bgLayer.h)}`;
       document.getElementById('overlayDimTag').textContent = `${Math.round(state.overlayLayer.w)}×${Math.round(state.overlayLayer.h)}`;
 
       const btnGlass = document.getElementById('selectGlassLayerBtn');
       const btnBg = document.getElementById('selectBgLayerBtn');
       const btnOverlay = document.getElementById('selectOverlayLayerBtn');
-      const activeCls = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.08] text-white transition';
-      const idleCls = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
+      const activeCls = 'w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] bg-white/[0.08] text-white transition';
+      const idleCls = 'w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[11px] bg-white/[0.02] hover:bg-white/[0.05] text-zinc-400 transition';
 
       btnGlass.className = state.selectedLayer === 'glass' ? activeCls : idleCls;
       btnBg.className = state.selectedLayer === 'bg' ? activeCls : idleCls;
       if (btnOverlay) {
         btnOverlay.className = (state.hasOverlayImage ? '' : 'hidden ') + (state.selectedLayer === 'overlay' ? activeCls : idleCls);
       }
+
+      const emptyHint = document.getElementById('canvasEmptyHint');
+      if (emptyHint) {
+        const isEmpty = state.animType === 'none' && state.bgType === 'grid' && !state.hasOverlayImage;
+        emptyHint.classList.toggle('hidden', !isEmpty);
+      }
+    }
+
+    function clearGlassLayer() {
+      state.animType = 'none';
+      if (typeof lottieInstance !== 'undefined' && lottieInstance) {
+        try { lottieInstance.destroy(); } catch (_) {}
+        lottieInstance = null;
+      }
+      if (typeof dotLottieInstance !== 'undefined' && dotLottieInstance) {
+        try { dotLottieInstance.destroy(); } catch (_) {}
+        dotLottieInstance = null;
+      }
+      const svgHost = document.getElementById('svgLiveHost');
+      if (svgHost) svgHost.innerHTML = '';
+      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      const animFileEl = document.getElementById('animFileName');
+      if (animFileEl) animFileEl.textContent = t('assets.none');
+      syncLayerUIStats();
     }
 
     let jfaWidth = 750;
@@ -1543,7 +1892,7 @@
       const parsedSvg = doc.querySelector('svg');
 
       if (!parsedSvg || doc.querySelector('parsererror')) {
-        showToast('فایل SVG معتبر نیست.', 'error');
+        showToast(t('toast.invalidSvg'), 'error');
         return;
       }
 
@@ -1738,16 +2087,16 @@
           lottieWebAnim.goToAndStop(0, true);
           copyLottieToMask();
           document.getElementById('animFileName').textContent = file.name;
-          showToast('انیمیشن Lottie بارگذاری شد.', 'success');
+          showToast(t('toast.lottieLoaded'), 'success');
           return;
         } catch (e) {
-          showToast('فایل Lottie JSON معتبر نیست.', 'error');
+          showToast(t('toast.invalidLottie'), 'error');
           return;
         }
       }
 
       if (!DotLottieClass) {
-        showToast('پشتیبانی dotLottie در حالت آفلاین در دسترس نیست.', 'error');
+        showToast(t('toast.dotLottieOffline'), 'error');
         return;
       }
 
@@ -1791,7 +2140,7 @@
         } catch (e) {}
         copyLottieToMask();
         document.getElementById('animFileName').textContent = file.name;
-        showToast('انیمیشن dotLottie بارگذاری شد.', 'success');
+        showToast(t('toast.dotLottieLoaded'), 'success');
       });
     }
 
@@ -2529,10 +2878,10 @@
       }
 
       const layer = state.selectedLayer === 'glass'
-        ? state.glassLayer
+        ? (state.animType !== 'none' ? state.glassLayer : null)
         : (state.selectedLayer === 'overlay' && state.hasOverlayImage
           ? state.overlayLayer
-          : (state.selectedLayer === 'bg' ? state.bgLayer : null));
+          : (state.selectedLayer === 'bg' && state.bgType !== 'grid' ? state.bgLayer : null));
 
       if (!layer) return;
 
@@ -3249,7 +3598,7 @@
       }
       renderKeyframesUI();
       syncMediaToTimelineTime(state.currentTime, true);
-      showToast('ترنزیشن روی همه کی‌فریم‌ها اعمال شد.', 'success');
+      showToast(t('toast.easingAppliedAll'), 'success');
     });
 
     document.getElementById('btnResetKeyframes').addEventListener('click', (e) => {
@@ -3257,7 +3606,7 @@
       pushUndoSnapshot();
       resetKeyframesFromNative(state.animNativeKeyframes || [0, 5, 10], state.animNativeDur || state.glassTrack.duration);
       syncMediaToTimelineTime(state.currentTime, true);
-      showToast('کی‌فریم‌ها بازنشانی شدند.', 'info');
+      showToast(t('toast.kfReset'), 'info');
     });
 
     document.getElementById('glassKeyframesPanel').addEventListener('mousedown', (e) => {
@@ -3459,11 +3808,11 @@
       if (state.isMuted || state.volume === 0) {
         iconOn.classList.add('hidden');
         iconOff.classList.remove('hidden');
-        txt.textContent = 'بی‌صدا';
+        txt.textContent = t('timeline.muted');
       } else {
         iconOn.classList.remove('hidden');
         iconOff.classList.add('hidden');
-        txt.textContent = 'صدا';
+        txt.textContent = t('timeline.sound');
       }
     }
 
@@ -3495,7 +3844,7 @@
         }
         iconPause.classList.remove('hidden');
         iconPlay.classList.add('hidden');
-        txt.textContent = 'توقف';
+        txt.textContent = t('timeline.pause');
       } else {
         if (state.bgType === 'video') bgVideo.pause();
         if (window.__dotLottieInstance && typeof window.__dotLottieInstance.pause === 'function') {
@@ -3506,7 +3855,7 @@
         }
         iconPause.classList.add('hidden');
         iconPlay.classList.remove('hidden');
-        txt.textContent = 'پخش';
+        txt.textContent = t('timeline.play');
       }
     }
 
@@ -3523,7 +3872,7 @@
           loadSvgAnimation(e.target.result, file.name);
           state.selectedLayer = 'glass';
           syncLayerUIStats();
-          showToast('فایل SVG بارگذاری شد.', 'success');
+          showToast(t('toast.svgLoaded'), 'success');
         };
         reader.readAsText(file);
       } else if (ext === 'json' || ext === 'lottie' || file.type === 'application/json') {
@@ -3560,11 +3909,11 @@
           state.selectedLayer = 'glass';
           syncLayerUIStats();
           URL.revokeObjectURL(imgUrl);
-          showToast('تصویر به عنوان ماسک شیشه بارگذاری شد.', 'success');
+          showToast(t('toast.imageMaskLoaded'), 'success');
         };
         img.src = imgUrl;
       } else {
-        showToast('فرمت مجاز: SVG، Lottie یا تصویر (PNG/JPG/WebP)', 'error');
+        showToast(t('toast.invalidMaskFormat'), 'error');
       }
     }
 
@@ -3573,7 +3922,7 @@
       const ext = (file.name.split('.').pop() || '').toLowerCase();
       const isImage = file.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'svg'].includes(ext);
       if (!isImage) {
-        showToast('لطفاً یک فایل تصویر انتخاب کنید.', 'error');
+        showToast(t('toast.selectImage'), 'error');
         return;
       }
       const imgUrl = URL.createObjectURL(file);
@@ -3600,7 +3949,7 @@
         document.getElementById('overlayControlsBox').classList.remove('hidden');
         syncLayerUIStats();
         URL.revokeObjectURL(imgUrl);
-        showToast('تصویر افزودنی روی بوم قرار گرفت.', 'success');
+        showToast(t('toast.overlayLoaded'), 'success');
       };
       img.src = imgUrl;
     }
@@ -3609,7 +3958,7 @@
       customOverlayImage = null;
       state.hasOverlayImage = false;
       if (state.selectedLayer === 'overlay') state.selectedLayer = 'glass';
-      document.getElementById('overlayFileName').textContent = 'اختیاری';
+      document.getElementById('overlayFileName').textContent = t('assets.optional');
       document.getElementById('btnRemoveOverlay').classList.add('hidden');
       document.getElementById('overlayControlsBox').classList.add('hidden');
       syncLayerUIStats();
@@ -3641,7 +3990,7 @@
           document.getElementById('btnResetBgOnly').classList.remove('hidden');
           document.getElementById('videoPingPongOption').classList.add('hidden');
           document.getElementById('videoSeamlessLoopOption').classList.add('hidden');
-          showToast('تصویر پس‌زمینه بارگذاری شد.', 'success');
+          showToast(t('toast.bgImageLoaded'), 'success');
         };
         img.src = activeBgObjectUrl;
       } else {
@@ -3688,10 +4037,10 @@
         bgVideo.onloadedmetadata = onVideoReady;
         bgVideo.onloadeddata = onVideoReady;
         bgVideo.onerror = () => {
-          showToast('فرمت ویدیو توسط مرورگر پشتیبانی نمی‌شود.', 'error');
+          showToast(t('toast.videoUnsupported'), 'error');
         };
         bgVideo.load();
-        showToast('ویدیو بارگذاری شد.', 'success');
+        showToast(t('toast.videoLoaded'), 'success');
       }
     }
 
@@ -3733,7 +4082,7 @@
       autoAdjustTimelineToLongestObject();
       renderCreamGridBackground(state.width, state.height);
       fitBgLayerToCanvas(state.width, state.height);
-      document.getElementById('bgFileName').textContent = 'شبکه پیش‌فرض';
+      document.getElementById('bgFileName').textContent = t('assets.none');
       document.getElementById('timelineVideoTrackLabel').textContent = 'Background';
       document.getElementById('btnResetBgOnly').classList.add('hidden');
       document.getElementById('videoPingPongOption').classList.add('hidden');
@@ -3819,20 +4168,21 @@
     document.getElementById('btnResetDemo').addEventListener('click', () => {
       pushUndoSnapshot();
       resetBackgroundToGrid();
-      loadSvgAnimation(DEFAULT_ANIMATED_SVG, 'پیش‌فرض');
+      clearGlassLayer();
+      if (typeof removeOverlayImage === 'function') removeOverlayImage();
       state.selectedLayer = 'glass';
       syncLayerUIStats();
-      showToast('بازنشانی شد.', 'info');
+      showToast(t('toast.resetDone'), 'info');
     });
 
     document.querySelectorAll('.aspect-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         pushUndoSnapshot();
         document.querySelectorAll('.aspect-btn').forEach((b) => {
-          b.classList.remove('active', 'bg-white', 'text-black');
+          b.classList.remove('active', 'bg-[#0099ff]', 'text-white');
           b.classList.add('bg-white/[0.04]', 'text-zinc-300');
         });
-        btn.classList.add('active', 'bg-white', 'text-black');
+        btn.classList.add('active', 'bg-[#0099ff]', 'text-white');
         btn.classList.remove('bg-white/[0.04]', 'text-zinc-300');
 
         const ratio = btn.dataset.ratio;
@@ -3842,7 +4192,7 @@
           } else if (state.bgType === 'image' && customBgImage && customBgImage.naturalWidth) {
             setOutputResolution(customBgImage.naturalWidth, customBgImage.naturalHeight);
           } else {
-            showToast('ابتدا یک ویدیو یا تصویر انتخاب کنید.', 'info');
+            showToast(t('toast.selectMediaFirst'), 'info');
           }
         } else {
           setOutputResolution(Number(btn.dataset.w), Number(btn.dataset.h));
@@ -3877,7 +4227,7 @@
 
     function syncOverlayOrderButtonUI() {
       const btn = document.getElementById('btnToggleOverlayOrder');
-      if (btn) btn.textContent = state.overlayAboveGlass ? 'روی شیشه' : 'زیر شیشه';
+      if (btn) btn.textContent = state.overlayAboveGlass ? t('layers.aboveGlass') : t('layers.belowGlass');
     }
 
     document.getElementById('btnToggleOverlayOrder').addEventListener('click', () => {
@@ -4007,14 +4357,14 @@
       const dot = document.getElementById('dotRawMask');
       const txt = document.getElementById('txtRawMask');
       if (state.viewMode === 0) {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
-        txt.textContent = 'نمایش: شیشه مایع';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-[#0099ff]';
+        txt.textContent = t('view.glass');
       } else if (state.viewMode === 1) {
         dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
-        txt.textContent = 'نمایش: ماسک';
+        txt.textContent = t('view.mask');
       } else {
         dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-        txt.textContent = 'نمایش: نقشه SDF';
+        txt.textContent = t('view.sdf');
       }
     });
 
@@ -4098,7 +4448,7 @@
 
     async function exportMP4Video() {
       if (typeof VideoEncoder === 'undefined' || typeof window.Mp4Muxer === 'undefined') {
-        showToast('مرورگر از ساخت MP4 پشتیبانی نمی‌کند.', 'error');
+        showToast(t('toast.mp4Unsupported'), 'error');
         return;
       }
 
@@ -4118,7 +4468,7 @@
       exportProgressBox.classList.remove('hidden');
       exportProgressBar.style.width = '0%';
       exportPercentText.textContent = '0%';
-      exportStatusText.textContent = 'آماده‌سازی...';
+      exportStatusText.textContent = t('export.processing');
 
       state.currentTime = 0;
       updateTimelinePlayheadUI();
@@ -4135,7 +4485,7 @@
       }
       await new Promise((res) => setTimeout(res, 40));
 
-      exportStatusText.textContent = 'در حال ساخت MP4...';
+      exportStatusText.textContent = t('export.processing');
 
       const width = state.width;
       const height = state.height;
@@ -4151,7 +4501,7 @@
         typeof AudioEncoder !== 'undefined'
       ) {
         try {
-          exportStatusText.textContent = 'در حال استخراج صدا...';
+          exportStatusText.textContent = t('export.processing');
           const arrayBuffer = await activeBgFile.arrayBuffer();
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           const audioCtx = new AudioCtx();
@@ -4344,7 +4694,7 @@
         try { encoder.close(); } catch (e) {}
         if (audioEncoder) { try { audioEncoder.close(); } catch (e) {} }
         state.isRendering = false;
-        showToast(state.cancelRenderFlag ? 'لغو شد.' : 'خطا در ساخت ویدیو.', 'error');
+        showToast(state.cancelRenderFlag ? t('toast.renderCancelled') : t('toast.renderError'), 'error');
         exportModal.classList.add('hidden');
         exportModal.classList.remove('flex');
         return;
@@ -4369,10 +4719,10 @@
       state.isPlaying = true;
       document.getElementById('iconPause').classList.remove('hidden');
       document.getElementById('iconPlay').classList.add('hidden');
-      document.getElementById('txtPlayPause').textContent = 'توقف';
+      document.getElementById('txtPlayPause').textContent = t('timeline.pause');
       if (state.bgType === 'video') bgVideo.play().catch(() => {});
 
-      showToast('فایل MP4 دانلود شد.', 'success');
+      showToast(t('toast.mp4Downloaded'), 'success');
       setTimeout(() => {
         exportModal.classList.add('hidden');
         exportModal.classList.remove('flex');
@@ -4381,14 +4731,97 @@
 
     document.getElementById('btnStartRender').addEventListener('click', exportMP4Video);
 
-    // راه‌اندازی اولیه
+    // About modal
+    const aboutModal = document.getElementById('aboutModal');
+    document.getElementById('btnOpenAboutModal').addEventListener('click', () => {
+      aboutModal.classList.remove('hidden');
+      aboutModal.classList.add('flex');
+    });
+    function closeAboutModal() {
+      aboutModal.classList.add('hidden');
+      aboutModal.classList.remove('flex');
+    }
+    document.getElementById('btnCloseAboutModal').addEventListener('click', closeAboutModal);
+    document.getElementById('btnAboutDone').addEventListener('click', closeAboutModal);
+    aboutModal.addEventListener('click', (e) => {
+      if (e.target === aboutModal) closeAboutModal();
+    });
+
+    // Language switcher (default: English)
+    function setLanguage(lang) {
+      currentLang = lang === 'fa' ? 'fa' : 'en';
+      try { localStorage.setItem('lgs_lang', currentLang); } catch (_) {}
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+      document.title = t('docTitle');
+
+      const btnEn = document.getElementById('langBtnEn');
+      const btnFa = document.getElementById('langBtnFa');
+      if (btnEn && btnFa) {
+        btnEn.className = currentLang === 'en'
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.12] text-white transition'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-medium text-zinc-400 hover:text-white transition';
+        btnFa.className = currentLang === 'fa'
+          ? 'px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/[0.12] text-white transition'
+          : 'px-2 py-0.5 rounded-md text-[11px] font-medium text-zinc-400 hover:text-white transition';
+      }
+
+      const toastBox = document.getElementById('toastContainer');
+      if (toastBox) {
+        toastBox.classList.toggle('right-4', currentLang === 'en');
+        toastBox.classList.toggle('left-4', currentLang === 'fa');
+      }
+
+      const kfBar = document.getElementById('keyframeEasingBar');
+      if (kfBar) kfBar.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (key) el.setAttribute('title', t(key));
+      });
+
+      if (state.animType === 'none') {
+        const animFileEl = document.getElementById('animFileName');
+        if (animFileEl) animFileEl.textContent = t('assets.none');
+      }
+      if (state.bgType === 'grid') {
+        const bgFileEl = document.getElementById('bgFileName');
+        if (bgFileEl) bgFileEl.textContent = t('assets.none');
+      }
+      if (!state.hasOverlayImage) {
+        const ovFileEl = document.getElementById('overlayFileName');
+        if (ovFileEl) ovFileEl.textContent = t('assets.optional');
+      }
+
+      const txtPlay = document.getElementById('txtPlayPause');
+      if (txtPlay) txtPlay.textContent = state.isPlaying ? t('timeline.pause') : t('timeline.play');
+
+      const txtRaw = document.getElementById('txtRawMask');
+      if (txtRaw) {
+        txtRaw.textContent = state.viewMode === 0 ? t('view.glass') : (state.viewMode === 1 ? t('view.mask') : t('view.sdf'));
+      }
+
+      syncAudioState();
+      syncOverlayOrderButtonUI();
+      syncLayerUIStats();
+      if (typeof renderKeyframesUI === 'function') renderKeyframesUI();
+    }
+
+    document.getElementById('langBtnEn').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('langBtnFa').addEventListener('click', () => setLanguage('fa'));
+
+    // Initialization (English by default, no test layers)
     setOutputResolution(1080, 1440);
     syncPhysicsLabels();
     syncTimelineRulerLabels();
-    syncAudioState();
+    clearGlassLayer();
     updateUndoButtonUI();
-    loadSvgAnimation(DEFAULT_ANIMATED_SVG, 'پیش‌فرض');
-    syncLayerUIStats();
+    setLanguage(localStorage.getItem('lgs_lang') || 'en');
     requestAnimationFrame(mainLoop);
   </script>
 </body>
