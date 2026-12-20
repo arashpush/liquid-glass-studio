@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <style>
+      @keyframes circlePulse {
+        0%, 100% { transform: scale(1) translateY(0px); }
+        50% { transform: scale(1.09) translateY(-14px); }
+      }
+      .glass-circle {
+        transform-origin: 400px 400px;
+        animation: circlePulse 6s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+  <g class="glass-circle">
+    <circle cx="400" cy="400" r="250" fill="#ffffff" />
+  </g>
+</svg>

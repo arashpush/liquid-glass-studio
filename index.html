@@ -4199,9 +4199,8 @@
 
     document.getElementById('btnResetDemo').addEventListener('click', () => {
       pushUndoSnapshot();
-      resetBackgroundToGrid();
-      clearGlassLayer();
       if (typeof removeOverlayImage === 'function') removeOverlayImage();
+      loadDefaultTestScene();
       state.selectedLayer = 'glass';
       syncLayerUIStats();
       showToast(t('toast.resetDone'), 'info');
@@ -4847,13 +4846,86 @@
     document.getElementById('langBtnEn').addEventListener('click', () => setLanguage('en'));
     document.getElementById('langBtnFa').addEventListener('click', () => setLanguage('fa'));
 
-    // Initialization (English by default, no test layers)
+    const DEFAULT_CIRCLE_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+        <defs>
+          <style>
+            @keyframes circlePulse {
+              0%, 100% { transform: scale(1) translateY(0px); }
+              50% { transform: scale(1.09) translateY(-14px); }
+            }
+            .glass-circle {
+              transform-origin: 400px 400px;
+              animation: circlePulse 6s ease-in-out infinite;
+            }
+          </style>
+        </defs>
+        <g class="glass-circle">
+          <circle cx="400" cy="400" r="250" fill="#ffffff" />
+        </g>
+      </svg>
+    `.trim();
+
+    function loadDefaultTestBackgroundVideo() {
+      const testVideoPath = './assets/test-bg.mp4';
+      bgVideo.pause();
+      bgVideoLoop.pause();
+      hasValidVideoTex = false;
+      hasValidLoopVideoTex = false;
+      activeBgFile = null;
+      bgVideo.removeAttribute('crossorigin');
+      bgVideo.src = testVideoPath;
+      bgVideoLoop.src = testVideoPath;
+      bgVideoLoop.muted = true;
+      bgVideoLoop.load();
+      bgVideo.muted = true;
+      bgVideo.volume = state.volume;
+
+      const onTestVideoReady = () => {
+        if (!bgVideo.videoWidth || !bgVideo.videoHeight) return;
+        customBgImage = null;
+        state.bgType = 'video';
+        fitBgLayerToCanvas(bgVideo.videoWidth, bgVideo.videoHeight);
+
+        if (isFinite(bgVideo.duration) && bgVideo.duration > 0) {
+          const vidDur = Math.min(600, Math.round(bgVideo.duration * 10) / 10);
+          state.bgTrack = { start: 0.0, duration: vidDur, userTrimmed: false };
+          autoAdjustTimelineToLongestObject();
+        }
+
+        if (state.isPlaying && !state.videoPingPong && !state.videoSeamlessLoop) {
+          bgVideo.play().catch(() => {});
+        }
+
+        document.getElementById('bgFileName').textContent = 'test-bg.mp4';
+        document.getElementById('timelineVideoTrackLabel').textContent = 'test-bg.mp4';
+        document.getElementById('btnResetBgOnly').classList.remove('hidden');
+        document.getElementById('videoPingPongOption').classList.remove('hidden');
+        document.getElementById('videoSeamlessLoopOption').classList.remove('hidden');
+      };
+
+      bgVideo.onloadedmetadata = onTestVideoReady;
+      bgVideo.onloadeddata = onTestVideoReady;
+      bgVideo.onerror = () => {
+        // Fallback silently to grid if assets/test-bg.mp4 is unavailable
+      };
+      bgVideo.load();
+    }
+
+    function loadDefaultTestScene() {
+      loadSvgAnimation(DEFAULT_CIRCLE_SVG, 'circle-glass.svg');
+      loadDefaultTestBackgroundVideo();
+      state.selectedLayer = 'glass';
+      syncLayerUIStats();
+    }
+
+    // Initialization (Circle SVG + Colorful Test Video)
     setOutputResolution(1080, 1440);
     syncPhysicsLabels();
     syncTimelineRulerLabels();
-    clearGlassLayer();
     updateUndoButtonUI();
     setLanguage(localStorage.getItem('lgs_lang') || 'en');
+    loadDefaultTestScene();
     requestAnimationFrame(mainLoop);
   </script>
 </body>
